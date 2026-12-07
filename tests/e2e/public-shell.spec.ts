@@ -71,6 +71,21 @@ test("the empty case-study path explains that the page is missing", async ({
   );
 });
 
+test("architecture lab shows synthetic worked examples", async ({ page }) => {
+  await page.goto("/");
+  await page
+    .getByRole("link", { name: "Open the synthetic architecture lab" })
+    .click();
+  await expect(page).toHaveURL(/\/labs\/architecture\/?$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Architecture lab",
+  );
+  await expect(page.getByText("Synthetic data.")).toBeVisible();
+  await expect(
+    page.getByRole("row", { name: /Queue falls behind/ }),
+  ).toContainText("No");
+});
+
 test("unknown addresses explain where to go", async ({ page }) => {
   await page.goto("/missing-page/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(

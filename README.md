@@ -21,7 +21,7 @@ npm run preview
 
 `npm run build` writes a static site to `out/`. `npm run test:e2e` builds nothing by itself; run `npm run build` first. `npm run preview` serves `out/` at `http://127.0.0.1:4173`. Cache Components and the default Next.js image optimizer are off, because a static export cannot use them.
 
-Published routes: `/`, `/projects`, `/experience`, `/capabilities`, `/decisions`, `/contact`. A case-study page is added for each approved project. Until then, static export keeps one disallowed placeholder path because Next.js cannot export a dynamic route with zero pages. The universe is described on the homepage and is not a 3D scene yet.
+Published routes: `/`, `/projects`, `/experience`, `/capabilities`, `/decisions`, `/labs`, `/labs/architecture`, `/contact`. A case-study page is added for each approved project. Until then, static export keeps one disallowed placeholder path because Next.js cannot export a dynamic route with zero pages. The universe is described on the homepage and is not a 3D scene yet.
 
 ## Preview hosting
 

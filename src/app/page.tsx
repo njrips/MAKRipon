@@ -205,6 +205,14 @@ export default function Home() {
             It is not required to read the work, and it is not built yet. Every
             page here works without WebGL.
           </p>
+          <p className="mt-4">
+            <Link
+              href="/labs/architecture"
+              className="text-sm text-ink underline-offset-4 hover:underline"
+            >
+              Open the synthetic architecture lab
+            </Link>
+          </p>
         </div>
       </section>
 

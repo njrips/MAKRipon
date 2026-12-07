@@ -52,6 +52,10 @@ Header focus used the same dark green as the header background, so the ring was 
 
 `npm view next version` on 7 December 2026 still returns 16.5.1. Experience and project dates must be `YYYY`, `YYYY-MM`, or `YYYY-MM-DD`. After `npm run build`, `npm run scan-export` reads HTML, text, XML, and JSON in `out/` and fails if one contains a secret-shaped string or `not-for-publication`. JavaScript chunks are not scanned: the static runtime includes a URL parser that assigns an empty `password` field. Cloudflare `_headers` now also sets same-origin opener and resource policies. A content-security policy is still omitted because the static export cannot nonce Next's inline scripts.
 
+## Sixth pass
+
+`npm view next version` on 7 December 2026 still returns 16.5.1. The architecture lab is a constant-rate comparison, not an M/M/n formula and not a random simulation. The same function feeds the page and the unit tests, and the page states that the inputs are synthetic.
+
 ## Not upgraded
 
 - TypeScript 7. The ESLint config peer range stops before 6.1.

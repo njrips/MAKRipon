@@ -231,6 +231,26 @@ describe("validateContent", () => {
     expect(validateContent(content).join(" ")).toMatch(/YYYY/);
   });
 
+  it("rejects a role that ends before it starts", () => {
+    const content: SiteContent = {
+      ...site,
+      experience: [
+        {
+          id: "role-order",
+          title: "Engineer",
+          organization: "Approved",
+          visibility: "public",
+          start: "2021-01",
+          end: "2020-01",
+          summary: "Fixture.",
+          contribution: ["Fixture contribution."],
+        },
+      ],
+    };
+
+    expect(validateContent(content).join(" ")).toMatch(/ends before it starts/);
+  });
+
   it("rejects duplicate slugs", () => {
     const content = {
       ...site,

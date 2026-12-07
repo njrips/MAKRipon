@@ -3,6 +3,11 @@ import { contentSchema, type SiteContent } from "@/schemas/content";
 const blockedPattern =
   /-----BEGIN |sk_live_|AKIA[0-9A-Z]{16}|password\s*=|api[_-]?key\s*[:=]/i;
 
+function calendarValue(value: string) {
+  const [year, month = "01", day = "01"] = value.split("-");
+  return `${year}-${month}-${day}`;
+}
+
 function known(
   ids: readonly string[],
   catalog: ReadonlySet<string>,
@@ -135,6 +140,9 @@ export function validateContent(input: SiteContent): string[] {
         `Experience ${item.id} is private and cannot ship in the public content module`,
       );
     }
+    if (item.end && calendarValue(item.end) < calendarValue(item.start)) {
+      errors.push(`Experience ${item.id} ends before it starts`);
+    }
   }
 
   for (const item of content.evidence) {
@@ -146,6 +154,14 @@ export function validateContent(input: SiteContent): string[] {
   }
 
   for (const project of content.projects) {
+    if (
+      project.period?.start &&
+      project.period.end &&
+      calendarValue(project.period.end) < calendarValue(project.period.start)
+    ) {
+      errors.push(`Project ${project.id} ends before it starts`);
+    }
+
     if (project.visibility === "private") {
       errors.push(
         `Project ${project.id} is private and cannot ship in the public content module`,
