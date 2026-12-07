@@ -161,6 +161,17 @@ export default function Home() {
           >
             Engineering approach
           </h2>
+          <p className="mt-3 max-w-2xl text-muted">
+            Choices that survive review are written down as decision records.
+          </p>
+          <p className="mt-4">
+            <Link
+              href="/decisions"
+              className="text-sm text-ink underline-offset-4 hover:underline"
+            >
+              Open the decision archive
+            </Link>
+          </p>
           <ol className="mt-8 grid gap-6 lg:grid-cols-5">
             {approach.map((step, index) => (
               <li key={step.title} className="border-t border-line pt-4">

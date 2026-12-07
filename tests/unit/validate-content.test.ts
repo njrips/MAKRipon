@@ -211,6 +211,26 @@ describe("validateContent", () => {
     expect(validateContent(content).join(" ")).toMatch(/unknown technology/);
   });
 
+  it("rejects an experience date that is not a calendar date", () => {
+    const content: SiteContent = {
+      ...site,
+      experience: [
+        {
+          id: "role-date",
+          title: "Engineer",
+          organization: "Approved",
+          visibility: "public",
+          start: "soon",
+          end: null,
+          summary: "Fixture.",
+          contribution: ["Fixture contribution."],
+        },
+      ],
+    };
+
+    expect(validateContent(content).join(" ")).toMatch(/YYYY/);
+  });
+
   it("rejects duplicate slugs", () => {
     const content = {
       ...site,

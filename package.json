@@ -11,6 +11,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "validate-content": "tsx scripts/validate-content.ts",
+    "scan-export": "tsx scripts/scan-export.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "preview": "serve out -l tcp://127.0.0.1:4173"

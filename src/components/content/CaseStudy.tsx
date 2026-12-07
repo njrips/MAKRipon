@@ -128,9 +128,17 @@ export function CaseStudy({ project }: { project: Project }) {
               <li key={outcome.description}>
                 <p className="text-muted">{outcome.description}</p>
                 <ul className="mt-2 list-disc pl-5 text-sm text-muted">
-                  {outcome.evidenceIds.map((id) => (
-                    <li key={id}>{evidenceById.get(id)?.title ?? id}</li>
-                  ))}
+                  {outcome.evidenceIds.map((id) => {
+                    const evidence = evidenceById.get(id);
+                    const label = evidence?.title ?? id;
+                    return (
+                      <li key={id}>
+                        {evidence?.capturedAt
+                          ? `${label} (${evidence.capturedAt})`
+                          : label}
+                      </li>
+                    );
+                  })}
                 </ul>
               </li>
             ))}
@@ -154,6 +162,24 @@ export function CaseStudy({ project }: { project: Project }) {
           href: `/capabilities/#${item.id}`,
           label: item.name,
         }))}
+      />
+      <RelatedList
+        title="Capabilities"
+        items={site.capabilities
+          .filter((item) => project.capabilityIds.includes(item.id))
+          .map((item) => ({ id: item.id, label: item.name }))}
+      />
+      <RelatedList
+        title="Technologies"
+        items={site.technologies
+          .filter((item) => project.technologyIds.includes(item.id))
+          .map((item) => ({ id: item.id, label: item.name }))}
+      />
+      <RelatedList
+        title="Principles"
+        items={site.principles
+          .filter((item) => project.principleIds.includes(item.id))
+          .map((item) => ({ id: item.id, label: item.name }))}
       />
     </article>
   );

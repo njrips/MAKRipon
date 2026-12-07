@@ -13,6 +13,7 @@ npm run typecheck
 npm run test
 npm run test:e2e
 npm run validate-content
+npm run scan-export
 npm run format:check
 npm run build
 npm run preview

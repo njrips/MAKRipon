@@ -47,10 +47,7 @@ test("decision archive stays empty until a record is approved", async ({
   page,
 }) => {
   await page.goto("/");
-  await page
-    .getByRole("navigation", { name: "Footer" })
-    .getByRole("link", { name: "Decisions" })
-    .click();
+  await page.getByRole("link", { name: "Open the decision archive" }).click();
   await expect(page).toHaveURL(/\/decisions\/?$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Decisions");
   await expect(

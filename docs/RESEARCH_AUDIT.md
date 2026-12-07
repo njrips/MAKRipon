@@ -48,6 +48,10 @@ The installed static-export guide allows a dynamic route only when `generateStat
 
 Header focus used the same dark green as the header background, so the ring was hard to see. Keyboard focus in the header now uses the light header text color.
 
+## Fifth pass
+
+`npm view next version` on 7 December 2026 still returns 16.5.1. Experience and project dates must be `YYYY`, `YYYY-MM`, or `YYYY-MM-DD`. After `npm run build`, `npm run scan-export` reads HTML, text, XML, and JSON in `out/` and fails if one contains a secret-shaped string or `not-for-publication`. JavaScript chunks are not scanned: the static runtime includes a URL parser that assigns an empty `password` field. Cloudflare `_headers` now also sets same-origin opener and resource policies. A content-security policy is still omitted because the static export cannot nonce Next's inline scripts.
+
 ## Not upgraded
 
 - TypeScript 7. The ESLint config peer range stops before 6.1.

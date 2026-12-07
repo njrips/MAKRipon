@@ -10,7 +10,7 @@ Written 7 December 2026. This is the build order. It does not invent a name, emp
 - Header, footer, skip link, focus styles, reduced motion, and Cloudflare `_headers`.
 - `robots.txt` with no sitemap URL.
 - JSON-LD limited to a WebSite record.
-- Unit tests, a Playwright journey against `out/`, and CI for lint, types, unit tests, content validation, formatting, the static build, and that journey.
+- Unit tests, a Playwright journey against `out/`, and CI for lint, types, unit tests, content validation, formatting, the static build, an export scan, and that journey.
 - Cursor rules in `.cursor/rules/` for the same concerns as the handoff instruction files.
 - ADR-0001, ADR-0002, and ADR-0003.
 

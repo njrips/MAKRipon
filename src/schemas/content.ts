@@ -1,5 +1,9 @@
 import { z } from "zod";
 
+const isoDateSchema = z
+  .string()
+  .regex(/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/, "Use YYYY, YYYY-MM, or YYYY-MM-DD");
+
 export const visibilitySchema = z.enum(["public", "anonymized", "private"]);
 
 export const approvalStatusSchema = z.enum([
@@ -13,6 +17,7 @@ export const evidenceSchema = z.object({
   type: z.enum(["metric", "screenshot", "diagram", "public-link", "document"]),
   title: z.string().min(1),
   description: z.string().optional(),
+  capturedAt: isoDateSchema.optional(),
   approvalStatus: approvalStatusSchema,
   supports: z.array(z.string().min(1)),
 });
@@ -31,8 +36,8 @@ export const projectSchema = z.object({
   visibility: visibilitySchema,
   period: z
     .object({
-      start: z.string().optional(),
-      end: z.string().optional(),
+      start: isoDateSchema.optional(),
+      end: isoDateSchema.optional(),
     })
     .optional(),
   context: z.string().min(1),
@@ -77,8 +82,8 @@ export const experienceSchema = z.object({
   title: z.string().min(1),
   organization: z.string().min(1),
   visibility: visibilitySchema,
-  start: z.string().min(1),
-  end: z.string().min(1).nullable(),
+  start: isoDateSchema,
+  end: isoDateSchema.nullable(),
   summary: z.string().min(1),
   contribution: z.array(z.string().min(1)).min(1),
 });
