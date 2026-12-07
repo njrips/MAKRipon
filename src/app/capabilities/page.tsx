@@ -20,7 +20,11 @@ export default function CapabilitiesPage() {
       <div className="mx-auto w-full max-w-5xl px-6">
         <ol className="grid gap-px bg-line sm:grid-cols-2">
           {site.districts.map((district, index) => (
-            <li key={district.id} className="bg-paper p-5">
+            <li
+              id={district.id}
+              key={district.id}
+              className="scroll-mt-24 bg-paper p-5"
+            >
               <p className="font-mono text-xs text-muted" aria-hidden="true">
                 {String(index + 1).padStart(2, "0")}
               </p>

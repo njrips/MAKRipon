@@ -1,5 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Main } from "@/components/layout/Main";
+
+export const metadata: Metadata = {
+  title: "Page not found",
+};
 
 export default function NotFound() {
   return (
@@ -10,7 +15,7 @@ export default function NotFound() {
       </h1>
       <p className="mt-4 max-w-xl text-lg text-muted">
         The address does not match a published page. Work, experience,
-        capabilities, and contact are the routes that exist today.
+        capabilities, decisions, and contact are the routes that exist today.
       </p>
       <ul className="mt-8 flex flex-col gap-3 text-sm sm:flex-row sm:gap-6">
         <li>
@@ -37,6 +42,14 @@ export default function NotFound() {
             className="underline-offset-4 hover:underline"
           >
             Capabilities
+          </Link>
+        </li>
+        <li>
+          <Link
+            href="/decisions"
+            className="underline-offset-4 hover:underline"
+          >
+            Decisions
           </Link>
         </li>
         <li>

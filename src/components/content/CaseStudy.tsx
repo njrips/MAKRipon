@@ -1,0 +1,160 @@
+import Link from "next/link";
+import { site } from "@/content/site";
+import { publishedDecisions } from "@/lib/content/publish";
+import type { Project } from "@/schemas/content";
+
+function RelatedList({
+  title,
+  items,
+}: {
+  title: string;
+  items: { id: string; href?: string; label: string }[];
+}) {
+  if (items.length === 0) return null;
+
+  return (
+    <section className="mt-10">
+      <h2 className="text-lg font-semibold tracking-tight">{title}</h2>
+      <ul className="mt-3 flex flex-col gap-2 text-sm">
+        {items.map((item) => (
+          <li key={item.id}>
+            {item.href ? (
+              <Link
+                href={item.href}
+                className="underline-offset-4 hover:underline"
+              >
+                {item.label}
+              </Link>
+            ) : (
+              item.label
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+export function CaseStudy({ project }: { project: Project }) {
+  const evidenceById = new Map(site.evidence.map((item) => [item.id, item]));
+  const decisions = publishedDecisions(site.decisions).filter((item) =>
+    project.decisionIds.includes(item.id),
+  );
+  const districts = site.districts.filter((item) =>
+    project.districtIds.includes(item.id),
+  );
+
+  return (
+    <article className="mx-auto w-full max-w-5xl px-6 pb-16">
+      <header className="pt-16">
+        <p className="text-sm font-medium tracking-wide text-accent">
+          Case study
+          {project.visibility === "anonymized" ? " · Anonymized" : ""}
+        </p>
+        <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+          {project.title}
+        </h1>
+        <p className="mt-4 max-w-2xl text-lg leading-8 text-muted">
+          {project.summary}
+        </p>
+      </header>
+
+      <section className="mt-10 max-w-2xl">
+        <h2 className="text-lg font-semibold tracking-tight">Context</h2>
+        <p className="mt-3 leading-7 text-muted">{project.context}</p>
+        <p className="mt-4 text-sm text-muted">Role: {project.role}</p>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="text-lg font-semibold tracking-tight">Contribution</h2>
+        <ul className="mt-3 max-w-2xl list-disc space-y-2 pl-5 text-muted">
+          {project.contribution.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mt-10 max-w-2xl">
+        <h2 className="text-lg font-semibold tracking-tight">Solution</h2>
+        <p className="mt-3 leading-7 text-muted">{project.solution}</p>
+      </section>
+
+      {project.architecture ? (
+        <section className="mt-10 max-w-2xl">
+          <h2 className="text-lg font-semibold tracking-tight">Architecture</h2>
+          <p className="mt-3 leading-7 text-muted">{project.architecture}</p>
+        </section>
+      ) : null}
+
+      {decisions.length > 0 ? (
+        <section className="mt-10">
+          <h2 className="text-lg font-semibold tracking-tight">Decisions</h2>
+          <ul className="mt-3 max-w-2xl space-y-4">
+            {decisions.map((item) => (
+              <li key={item.id}>
+                <h3 className="font-medium">
+                  <Link
+                    href={`/decisions/#${item.id}`}
+                    className="underline-offset-4 hover:underline"
+                  >
+                    {item.title}
+                  </Link>
+                </h3>
+                <p className="mt-1 text-sm leading-6 text-muted">
+                  {item.decision}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {project.validation.length > 0 ? (
+        <section className="mt-10">
+          <h2 className="text-lg font-semibold tracking-tight">Validation</h2>
+          <ul className="mt-3 max-w-2xl list-disc space-y-2 pl-5 text-muted">
+            {project.validation.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {project.outcomes.length > 0 ? (
+        <section className="mt-10">
+          <h2 className="text-lg font-semibold tracking-tight">Outcomes</h2>
+          <ul className="mt-3 max-w-2xl space-y-4">
+            {project.outcomes.map((outcome) => (
+              <li key={outcome.description}>
+                <p className="text-muted">{outcome.description}</p>
+                <ul className="mt-2 list-disc pl-5 text-sm text-muted">
+                  {outcome.evidenceIds.map((id) => (
+                    <li key={id}>{evidenceById.get(id)?.title ?? id}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      <section className="mt-10">
+        <h2 className="text-lg font-semibold tracking-tight">Lessons</h2>
+        <ul className="mt-3 max-w-2xl list-disc space-y-2 pl-5 text-muted">
+          {project.lessons.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </section>
+
+      <RelatedList
+        title="Districts"
+        items={districts.map((item) => ({
+          id: item.id,
+          href: `/capabilities/#${item.id}`,
+          label: item.name,
+        }))}
+      />
+    </article>
+  );
+}

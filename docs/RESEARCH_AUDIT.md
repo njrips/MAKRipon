@@ -40,6 +40,14 @@ Private projects and roles are rejected by validation and also filtered before r
 
 The capability index is a real route, `/capabilities`, fed by the same district records as the homepage. The root segment has a loading state and an error state that does not print the underlying error. Cursor rules in `.cursor/rules/` cover frontend, content, simulation, universe, and security. Playwright runs the public journey against the static `out/` directory. CI also checks formatting.
 
+## Fourth pass
+
+`npm view next version` on 7 December 2026 still returns 16.5.1. The 15 December security release is not published, so the pin stays.
+
+The installed static-export guide allows a dynamic route only when `generateStaticParams` is present and `dynamicParams` is not true. This Next.js build also rejects an empty parameter list under `output: "export"`. The case-study route therefore emits one placeholder path, `/projects/_placeholder`, which renders the not-found page. `robots.txt` disallows that path. A real case study replaces it.
+
+Header focus used the same dark green as the header background, so the ring was hard to see. Keyboard focus in the header now uses the light header text color.
+
 ## Not upgraded
 
 - TypeScript 7. The ESLint config peer range stops before 6.1.

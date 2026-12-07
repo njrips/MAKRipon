@@ -43,6 +43,37 @@ test("recruiter can read the public shell without invented history", async ({
   ).toBeVisible();
 });
 
+test("decision archive stays empty until a record is approved", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByRole("navigation", { name: "Footer" })
+    .getByRole("link", { name: "Decisions" })
+    .click();
+  await expect(page).toHaveURL(/\/decisions\/?$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Decisions");
+  await expect(
+    page.getByText("No decision records are approved yet."),
+  ).toBeVisible();
+});
+
+test("capability names link to a stable section", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Systems Architecture" }).click();
+  await expect(page).toHaveURL(/\/capabilities\/#systems$/);
+  await expect(page.locator("#systems")).toBeVisible();
+});
+
+test("the empty case-study path explains that the page is missing", async ({
+  page,
+}) => {
+  await page.goto("/projects/_placeholder/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "This page is not on the site",
+  );
+});
+
 test("unknown addresses explain where to go", async ({ page }) => {
   await page.goto("/missing-page/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(

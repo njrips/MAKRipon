@@ -188,6 +188,29 @@ describe("validateContent", () => {
     expect(messages).toMatch(/missing evidence/);
   });
 
+  it("rejects a published project without architecture", () => {
+    const content = withProject(site, {
+      ...sampleProject,
+      id: "project-anon",
+      slug: "anon-system",
+      visibility: "anonymized",
+      architecture: undefined,
+    });
+
+    expect(validateContent(content).join(" ")).toMatch(/needs an architecture/);
+  });
+
+  it("rejects an unknown technology", () => {
+    const content = withProject(site, {
+      ...sampleProject,
+      id: "project-tech",
+      slug: "tech-system",
+      technologyIds: ["not-a-technology"],
+    });
+
+    expect(validateContent(content).join(" ")).toMatch(/unknown technology/);
+  });
+
   it("rejects duplicate slugs", () => {
     const content = {
       ...site,

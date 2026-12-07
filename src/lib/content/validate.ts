@@ -3,6 +3,20 @@ import { contentSchema, type SiteContent } from "@/schemas/content";
 const blockedPattern =
   /-----BEGIN |sk_live_|AKIA[0-9A-Z]{16}|password\s*=|api[_-]?key\s*[:=]/i;
 
+function known(
+  ids: readonly string[],
+  catalog: ReadonlySet<string>,
+  owner: string,
+  label: string,
+  errors: string[],
+) {
+  for (const id of ids) {
+    if (!catalog.has(id)) {
+      errors.push(`${owner} cites unknown ${label} ${id}`);
+    }
+  }
+}
+
 function unique(values: string[], label: string, errors: string[]) {
   const seen = new Set<string>();
   for (const value of values) {
@@ -74,10 +88,28 @@ export function validateContent(input: SiteContent): string[] {
     "decision id",
     errors,
   );
+  unique(
+    content.capabilities.map((item) => item.id),
+    "capability id",
+    errors,
+  );
+  unique(
+    content.technologies.map((item) => item.id),
+    "technology id",
+    errors,
+  );
+  unique(
+    content.principles.map((item) => item.id),
+    "principle id",
+    errors,
+  );
 
   const evidenceById = new Map(content.evidence.map((item) => [item.id, item]));
   const districtIds = new Set(content.districts.map((district) => district.id));
   const decisionIds = new Set(content.decisions.map((item) => item.id));
+  const capabilityIds = new Set(content.capabilities.map((item) => item.id));
+  const technologyIds = new Set(content.technologies.map((item) => item.id));
+  const principleIds = new Set(content.principles.map((item) => item.id));
 
   for (const item of content.decisions) {
     if (item.visibility === "private") {
@@ -121,17 +153,40 @@ export function validateContent(input: SiteContent): string[] {
       continue;
     }
 
-    if (project.visibility === "public" && !project.architecture) {
-      errors.push(`Public project ${project.id} needs an architecture section`);
+    if (!project.architecture) {
+      errors.push(
+        `Published project ${project.id} needs an architecture section`,
+      );
     }
 
-    for (const districtId of project.districtIds) {
-      if (!districtIds.has(districtId)) {
-        errors.push(
-          `Project ${project.id} cites unknown district ${districtId}`,
-        );
-      }
-    }
+    known(
+      project.districtIds,
+      districtIds,
+      `Project ${project.id}`,
+      "district",
+      errors,
+    );
+    known(
+      project.capabilityIds,
+      capabilityIds,
+      `Project ${project.id}`,
+      "capability",
+      errors,
+    );
+    known(
+      project.technologyIds,
+      technologyIds,
+      `Project ${project.id}`,
+      "technology",
+      errors,
+    );
+    known(
+      project.principleIds,
+      principleIds,
+      `Project ${project.id}`,
+      "principle",
+      errors,
+    );
 
     for (const decisionId of project.decisionIds) {
       const decision = content.decisions.find((item) => item.id === decisionId);

@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { publishedExperience, publishedProjects } from "@/lib/content/publish";
-import type { Experience, Project } from "@/schemas/content";
+import {
+  projectStaticParams,
+  publishedDecisions,
+  publishedExperience,
+  publishedProjects,
+} from "@/lib/content/publish";
+import type { Decision, Experience, Project } from "@/schemas/content";
 
 const project = {
   id: "project-sample",
@@ -52,5 +57,36 @@ describe("published records", () => {
     ]);
 
     expect(visible.map((item) => item.id)).toEqual(["role-public"]);
+  });
+
+  it("hides private decisions and builds only public project paths", () => {
+    const decision = {
+      id: "decision-public",
+      title: "Choose static export",
+      context: "Fixture.",
+      decision: "Export HTML.",
+      rationale: "The pages are known.",
+      visibility: "public",
+    } satisfies Decision;
+
+    expect(
+      publishedDecisions([
+        decision,
+        { ...decision, id: "decision-private", visibility: "private" },
+      ]).map((item) => item.id),
+    ).toEqual(["decision-public"]);
+
+    expect(
+      projectStaticParams([
+        project,
+        {
+          ...project,
+          id: "hidden",
+          slug: "hidden-system",
+          visibility: "private",
+        },
+      ]),
+    ).toEqual([{ slug: "sample-system" }]);
+    expect(projectStaticParams([])).toEqual([{ slug: "_placeholder" }]);
   });
 });

@@ -4,7 +4,7 @@ import type { SiteContent } from "@/schemas/content";
  * Public content only. Identity fields stay empty until the owner approves
  * them. Do not fill name, role, employers, dates, or outcomes from guesses.
  */
-export const site = {
+export const site: SiteContent = {
   profile: {
     id: "owner",
     name: null,
@@ -17,6 +17,9 @@ export const site = {
   evidence: [],
   experience: [],
   decisions: [],
+  capabilities: [],
+  technologies: [],
+  principles: [],
   districts: [
     {
       id: "core",
@@ -55,7 +58,7 @@ export const site = {
         "System design, mentoring, collaboration, technical decisions, and the decision archive.",
     },
   ],
-} satisfies SiteContent;
+};
 
 export const approach = [
   {

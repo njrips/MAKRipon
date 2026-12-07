@@ -132,7 +132,14 @@ export default function Home() {
                 <p className="font-mono text-xs text-muted" aria-hidden="true">
                   {String(index + 1).padStart(2, "0")}
                 </p>
-                <h3 className="mt-3 font-medium">{district.name}</h3>
+                <h3 className="mt-3 font-medium">
+                  <Link
+                    href={`/capabilities/#${district.id}`}
+                    className="underline-offset-4 hover:underline"
+                  >
+                    {district.name}
+                  </Link>
+                </h3>
                 <p className="mt-2 text-sm leading-6 text-muted">
                   {district.summary}
                 </p>

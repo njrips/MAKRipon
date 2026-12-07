@@ -5,7 +5,7 @@ Status: Accepted
 
 ## Decision
 
-One TypeScript module, `src/content/site.ts`, is the public copy of portfolio facts. Zod parses it at validation time. Projects point at decisions with `decisionIds`. A decision is its own record: context, the choice, the rationale, and optional constraints, options, trade-offs, consequences, evidence ids, and a retrospective.
+One TypeScript module, `src/content/site.ts`, is the public copy of portfolio facts. Zod parses it at validation time. Projects point at decisions with `decisionIds`. A decision is its own record: context, the choice, the rationale, and optional constraints, options, trade-offs, consequences, evidence ids, and a retrospective. Capability, technology, and principle catalogs start empty. A project may cite them only after the catalog entry exists.
 
 ## Why
 

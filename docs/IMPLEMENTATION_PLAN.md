@@ -5,7 +5,7 @@ Written 7 December 2026. This is the build order. It does not invent a name, emp
 ## Done in the repository
 
 - Next.js 16.5.1 static export, TypeScript 5.9, Tailwind 4.3, Zod 4, Vitest, ESLint, Prettier.
-- Public routes: home, work, experience, capabilities, contact, and a not-found page. Loading and error states exist for the root segment.
+- Public routes: home, work, experience, capabilities, decisions, contact, and a not-found page. The case-study route is wired for static export. Until a project is approved, its only built path is a disallowed placeholder that shows the not-found page. Loading and error states exist for the root segment.
 - Content schema and a failing-closed validator, including decision records.
 - Header, footer, skip link, focus styles, reduced motion, and Cloudflare `_headers`.
 - `robots.txt` with no sitemap URL.
@@ -31,7 +31,7 @@ These stay empty or undone until you supply the fact or the approval.
 ## Next engineering, after those facts exist
 
 1. Add the approved records to `src/content/site.ts` and keep `npm run validate-content` green.
-2. Generate one page per published project from that module.
+2. Fill case-study pages from approved project records. The route is already generated at build time.
 3. Add a sitemap only after the domain is real.
 4. Add a Person JSON-LD record only after the name is real.
 5. Open ADR-0004 before any contact form or Worker.

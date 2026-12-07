@@ -66,6 +66,12 @@ export const districtSchema = z.object({
   summary: z.string().min(1),
 });
 
+export const catalogEntrySchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  summary: z.string().min(1),
+});
+
 export const experienceSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),
@@ -99,6 +105,9 @@ export const contentSchema = z.object({
   experience: z.array(experienceSchema),
   decisions: z.array(decisionSchema),
   districts: z.array(districtSchema).min(1),
+  capabilities: z.array(catalogEntrySchema),
+  technologies: z.array(catalogEntrySchema),
+  principles: z.array(catalogEntrySchema),
 });
 
 export type SiteContent = z.infer<typeof contentSchema>;
@@ -106,3 +115,4 @@ export type Project = z.infer<typeof projectSchema>;
 export type Evidence = z.infer<typeof evidenceSchema>;
 export type Experience = z.infer<typeof experienceSchema>;
 export type Decision = z.infer<typeof decisionSchema>;
+export type CatalogEntry = z.infer<typeof catalogEntrySchema>;

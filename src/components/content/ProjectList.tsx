@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { publishedProjects } from "@/lib/content/publish";
 import type { Project } from "@/schemas/content";
 
@@ -17,8 +18,16 @@ export function ProjectList({ projects }: { projects: readonly Project[] }) {
       {visible.map((project) => (
         <li key={project.id} className="py-6">
           <h2 className="text-xl font-semibold tracking-tight">
-            {project.title}
+            <Link
+              href={`/projects/${project.slug}`}
+              className="underline-offset-4 hover:underline"
+            >
+              {project.title}
+            </Link>
           </h2>
+          {project.visibility === "anonymized" ? (
+            <p className="mt-2 text-sm text-muted">Anonymized record</p>
+          ) : null}
           <p className="mt-2 max-w-2xl text-muted">{project.summary}</p>
           <p className="mt-3 text-sm text-muted">Role: {project.role}</p>
         </li>

@@ -25,6 +25,11 @@ export function ExperienceList({ items }: { items: readonly Experience[] }) {
             {item.end ?? "Present"}
           </p>
           <p className="mt-3 max-w-2xl text-muted">{item.summary}</p>
+          <ul className="mt-3 max-w-2xl list-disc space-y-1 pl-5 text-sm text-muted">
+            {item.contribution.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
         </li>
       ))}
     </ol>
