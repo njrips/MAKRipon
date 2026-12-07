@@ -1,0 +1,13 @@
+---
+description: Accessible professional pages stay independent of WebGL
+globs: src/app/**/*.{ts,tsx},src/components/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Frontend
+
+- Write semantic HTML before visual effects. Include one h1, a main landmark with id `content`, and a visible focus style.
+- Keep professional pages usable with no WebGL. Do not add a cinematic intro, scroll hijacking, or hover-only controls.
+- Prefer server components. Add `"use client"` only for a small island such as the current-page nav.
+- Every route needs an empty state when its content array is empty, and the root segment keeps `loading.tsx` and `error.tsx`.
+- Do not invent a name, role, employer, date, metric, or contact address in a component. Read `src/content/site.ts`.

@@ -1,0 +1,12 @@
+---
+description: Public content stays canonical, verified, and free of secrets
+globs: src/content/**/*.ts,src/schemas/**/*.ts,src/lib/content/**/*.ts
+alwaysApply: false
+---
+
+# Content
+
+- `src/content/site.ts` is the only public copy of portfolio facts. Do not repeat those facts inside JSX.
+- Run `npm run validate-content` after a content change. Private records, unpublished evidence, unverified public outcomes, and unknown ids must fail.
+- Technology names do not prove a capability. Separate individual contribution from team outcomes.
+- Leave name, role, contact, experience, and projects empty until the owner supplies approved text.

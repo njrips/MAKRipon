@@ -1,0 +1,12 @@
+---
+description: Simulation engines stay pure, deterministic, and labeled synthetic
+globs: src/features/simulations/**/*.ts
+alwaysApply: false
+---
+
+# Simulations
+
+- Keep the engine free of React and Three.js imports. UI lives in `src/components`.
+- Accept a seed where a result uses randomness, and cover normal, boundary, and invalid inputs.
+- State assumptions and units next to the result. Label the data as synthetic.
+- Do not present a lab result as a business metric or a production capacity number.

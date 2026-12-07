@@ -1,0 +1,12 @@
+---
+description: The 3D scene renders only after an explicit visit and does not own content
+globs: src/features/universe/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Universe
+
+- Load the scene only after the visitor chooses it. The professional pages must render with WebGL unavailable.
+- React Three Fiber owns the canvas. Routing and canonical copy stay in HTML. The scene emits events; it does not store projects.
+- Pause when hidden, dispose GPU resources, and keep a keyboard path plus a 2D fallback.
+- Do not make WebGPU a requirement. Stay on React Three Fiber 9 until a later decision says otherwise.

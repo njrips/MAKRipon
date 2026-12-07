@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NEXUS
 
-## Getting Started
+Personal engineering portfolio. The professional site is the default. The 3D universe is a later, optional layer over the same content.
 
-First, run the development server:
+Identity, employers, dates, and outcomes are empty until they are verified. Do not invent them.
+
+## Scripts
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run lint
+npm run typecheck
+npm run test
+npm run test:e2e
+npm run validate-content
+npm run format:check
+npm run build
+npm run preview
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`npm run build` writes a static site to `out/`. `npm run test:e2e` builds nothing by itself; run `npm run build` first. `npm run preview` serves `out/` at `http://127.0.0.1:4173`. Cache Components and the default Next.js image optimizer are off, because a static export cannot use them.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Published routes: `/`, `/projects`, `/experience`, `/capabilities`, `/contact`. The universe is described on the homepage and is not a 3D scene yet.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Preview hosting
 
-## Learn More
+When a deploy is approved, Cloudflare Pages can use the Next.js static HTML preset: build command `npm run build`, output directory `out`. No Worker is part of this site. Do not deploy from this repository until that approval is explicit.
 
-To learn more about Next.js, take a look at the following resources:
+## Notes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Canonical copy for this phase lives in `src/content/site.ts` and is checked by Zod.
+- The planning documents are in `docs/handoff/`. The build order is `docs/IMPLEMENTATION_PLAN.md`.
+- Architecture decisions are in `docs/decisions/`.
+- Version decisions from 7 December 2026 are in `docs/RESEARCH_AUDIT.md`.

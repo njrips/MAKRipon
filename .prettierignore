@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+coverage
+package-lock.json
+docs/handoff
+public
+test-results
+playwright-report
+blob-report

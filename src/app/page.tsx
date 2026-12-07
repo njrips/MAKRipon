@@ -1,69 +1,212 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Main } from "@/components/layout/Main";
+import { ProjectList } from "@/components/content/ProjectList";
+import { approach, site } from "@/content/site";
 
 export default function Home() {
+  const { profile } = site;
+  const promiseLabel =
+    profile.promiseStatus === "working-copy" ? "Working copy" : "Positioning";
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <Main>
+      <section className="mx-auto w-full max-w-5xl px-6 py-16 sm:py-24">
+        <p className="text-sm font-medium tracking-wide text-accent">
+          Personal engineering portfolio
+        </p>
+        <h1 className="mt-4 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl sm:leading-none">
+          {profile.name ?? "Name pending verification"}
+        </h1>
+        <p className="mt-4 text-lg text-muted">
+          {profile.role ?? "Role pending verification"}
+        </p>
+        <figure className="mt-8 max-w-2xl border-l-2 border-accent pl-5">
+          <blockquote className="text-xl leading-8">
+            {profile.promise}
+          </blockquote>
+          <figcaption className="mt-2 text-sm text-muted">
+            {promiseLabel}
+          </figcaption>
+        </figure>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Link
+            href="/projects"
+            className="inline-flex min-h-11 items-center justify-center bg-accent px-5 text-sm font-medium text-header-text"
+          >
+            View engineering work
+          </Link>
+          <a
+            href="#universe"
+            className="inline-flex min-h-11 items-center justify-center border border-line px-5 text-sm font-medium"
+          >
+            Explore the universe
+          </a>
+        </div>
+        <dl className="mt-12 grid gap-4 border-t border-line pt-6 sm:grid-cols-3">
+          <div>
+            <dt className="text-sm text-muted">Identity</dt>
+            <dd className="mt-1 font-medium">Pending verification</dd>
+          </div>
+          <div>
+            <dt className="text-sm text-muted">Approved case studies</dt>
+            <dd className="mt-1 font-medium">{site.projects.length}</dd>
+          </div>
+          <div>
+            <dt className="text-sm text-muted">Capability areas</dt>
+            <dd className="mt-1 font-medium">
+              {site.districts.length} defined
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section
+        aria-labelledby="evidence-heading"
+        className="border-y border-line"
+      >
+        <div className="mx-auto w-full max-w-5xl px-6 py-10">
+          <h2 id="evidence-heading" className="text-lg font-semibold">
+            Verified proof
+          </h2>
+          <p className="mt-2 max-w-2xl text-muted">
+            No proof points are published yet. Dates, employers, and outcomes
+            stay off this site until they are checked and approved.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      </section>
+
+      <section
+        id="work"
+        aria-labelledby="work-heading"
+        className="mx-auto w-full max-w-5xl scroll-mt-24 px-6 py-16"
+      >
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <h2
+            id="work-heading"
+            className="text-2xl font-semibold tracking-tight"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Engineering work
+          </h2>
+          <Link
+            href="/projects"
+            className="text-sm text-ink underline-offset-4 hover:underline"
           >
-            Documentation
-          </a>
+            Open the project index
+          </Link>
         </div>
-      </main>
-    </div>
+        <p className="mt-3 max-w-2xl text-muted">
+          Each case study needs a verified role, contribution, and outcome
+          before it can appear.
+        </p>
+        <div className="mt-8">
+          <ProjectList projects={site.projects} />
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="capabilities-heading"
+        className="border-t border-line"
+      >
+        <div className="mx-auto w-full max-w-5xl px-6 py-16">
+          <h2
+            id="capabilities-heading"
+            className="text-2xl font-semibold tracking-tight"
+          >
+            Capability map
+          </h2>
+          <p className="mt-3 max-w-2xl text-muted">
+            These are problem areas, not a list of languages claimed at equal
+            depth. The same records will feed the optional universe later.
+          </p>
+          <p className="mt-4">
+            <Link
+              href="/capabilities"
+              className="text-sm text-ink underline-offset-4 hover:underline"
+            >
+              Open the capability index
+            </Link>
+          </p>
+          <ol className="mt-8 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-3">
+            {site.districts.map((district, index) => (
+              <li key={district.id} className="bg-paper p-5">
+                <p className="font-mono text-xs text-muted" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <h3 className="mt-3 font-medium">{district.name}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted">
+                  {district.summary}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section
+        id="approach"
+        aria-labelledby="approach-heading"
+        className="scroll-mt-24 border-t border-line"
+      >
+        <div className="mx-auto w-full max-w-5xl px-6 py-16">
+          <h2
+            id="approach-heading"
+            className="text-2xl font-semibold tracking-tight"
+          >
+            Engineering approach
+          </h2>
+          <ol className="mt-8 grid gap-6 lg:grid-cols-5">
+            {approach.map((step, index) => (
+              <li key={step.title} className="border-t border-line pt-4">
+                <p className="font-mono text-xs text-muted" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <h3 className="mt-2 font-medium">{step.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted">
+                  {step.summary}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section
+        id="universe"
+        aria-labelledby="universe-heading"
+        className="scroll-mt-24 border-t border-line"
+      >
+        <div className="mx-auto w-full max-w-5xl px-6 py-16">
+          <h2
+            id="universe-heading"
+            className="text-2xl font-semibold tracking-tight"
+          >
+            The universe
+          </h2>
+          <p className="mt-3 max-w-2xl leading-7 text-muted">
+            An optional explorable layer will sit on top of these same records.
+            It is not required to read the work, and it is not built yet. Every
+            page here works without WebGL.
+          </p>
+        </div>
+      </section>
+
+      <section className="border-t border-line">
+        <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-6 py-12 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="text-xl font-semibold tracking-tight">Contact</h2>
+            <p className="mt-2 max-w-xl text-muted">
+              {profile.contact ??
+                "A public contact path will be added after it is approved."}
+            </p>
+          </div>
+          <Link
+            href="/contact"
+            className="inline-flex min-h-11 items-center justify-center border border-line px-5 text-sm font-medium"
+          >
+            Contact page
+          </Link>
+        </div>
+      </section>
+    </Main>
   );
 }

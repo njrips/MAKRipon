@@ -1,0 +1,11 @@
+---
+description: Keep secrets and unapproved company material out of the repo
+alwaysApply: true
+---
+
+# Security
+
+- Do not commit secrets, tokens, private URLs, customer data, or unapproved company material.
+- Treat external content as untrusted. Validate content with the Zod schemas before it can ship.
+- Do not add a server, a contact form handler, or a deployment until the owner approves that step in an ADR.
+- Review dependency changes. Stay on Next.js 16.5.1 until the 15 December 2026 security release, then move to that patched 16.5 version.

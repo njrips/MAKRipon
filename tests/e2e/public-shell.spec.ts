@@ -1,0 +1,62 @@
+import { expect, test } from "@playwright/test";
+
+test("recruiter can read the public shell without invented history", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Name pending verification",
+  );
+  await expect(
+    page.getByText("I engineer complex ideas into practical digital systems."),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "View engineering work" }).click();
+  await expect(page).toHaveURL(/\/projects\/?$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Engineering work",
+  );
+  await expect(page.getByText("No approved case studies yet.")).toBeVisible();
+
+  await page
+    .getByRole("navigation", { name: "Primary" })
+    .getByRole("link", { name: "Experience" })
+    .click();
+  await expect(page).toHaveURL(/\/experience\/?$/);
+  await expect(page.getByText("No verified roles yet.")).toBeVisible();
+
+  await page
+    .getByRole("navigation", { name: "Primary" })
+    .getByRole("link", { name: "Capabilities" })
+    .click();
+  await expect(page).toHaveURL(/\/capabilities\/?$/);
+  await expect(
+    page.getByRole("heading", { name: "Systems Architecture" }),
+  ).toBeVisible();
+
+  await page
+    .getByRole("navigation", { name: "Primary" })
+    .getByRole("link", { name: "Contact" })
+    .click();
+  await expect(page).toHaveURL(/\/contact\/?$/);
+  await expect(
+    page.getByText("No public contact address is approved yet."),
+  ).toBeVisible();
+});
+
+test("unknown addresses explain where to go", async ({ page }) => {
+  await page.goto("/missing-page/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "This page is not on the site",
+  );
+  await page.getByRole("link", { name: "Home" }).click();
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test("skip link targets the main content", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  const skip = page.getByRole("link", { name: "Skip to content" });
+  await expect(skip).toBeFocused();
+  await skip.press("Enter");
+  await expect(page.locator("#content")).toBeFocused();
+});
