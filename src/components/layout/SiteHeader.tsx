@@ -13,7 +13,7 @@ function navClass(current: "page" | "true" | undefined) {
 
 function markClass(current: "page" | "true" | undefined) {
   return [
-    "inline-flex min-h-11 items-center text-sm font-semibold tracking-[0.18em] underline-offset-4 decoration-2",
+    "inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline-offset-4 decoration-2",
     current ? "underline" : "",
   ].join(" ");
 }
@@ -25,7 +25,7 @@ const links = [
   { href: "/contact", label: "Contact" },
 ];
 
-export function SiteHeader() {
+export function SiteHeader({ brand }: { brand: string }) {
   const pathname = usePathname() || "/";
 
   return (
@@ -36,7 +36,19 @@ export function SiteHeader() {
           aria-current={navigationCurrent(pathname, "/")}
           className={markClass(navigationCurrent(pathname, "/"))}
         >
-          NEXUS
+          <svg
+            viewBox="0 0 32 32"
+            className="h-5 w-5 shrink-0"
+            aria-hidden="true"
+          >
+            <path
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              d="M16 4.5 26.5 10.5v11L16 27.5 5.5 21.5v-11Z"
+            />
+          </svg>
+          {brand}
         </Link>
         <nav aria-label="Primary">
           <ul className="flex flex-wrap items-center gap-x-5 text-sm">

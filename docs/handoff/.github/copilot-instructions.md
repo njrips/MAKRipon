@@ -1,1 +1,0 @@
-Follow `AGENTS.md` and the project handoff. Never invent portfolio facts or publish confidential material. Preserve static-first architecture, progressive enhancement, accessible HTML equivalents, the R3F/HTML boundary, and independent simulation logic. Add tests and document material decisions.

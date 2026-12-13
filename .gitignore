@@ -24,15 +24,14 @@
 # production
 /build
 
-# local handoff copies; the committed spec lives in docs/handoff
-/NEXUS_Cursor_Handoff/
-/NEXUS_Cursor_Handoff_v2.1.zip
-/NEXUS_CONSOLIDATED_HANDOFF.md
+# local notes, research, decisions, and personal documents
+/docs/
 
-# personal drops at the repo root; project docs stay in docs/, README.md, and AGENTS.md
+# personal drops at the repo root; README.md and AGENTS.md stay tracked
 /*.md
 !/README.md
 !/AGENTS.md
+/*.txt
 /*.pdf
 /*.doc
 /*.docx
@@ -42,9 +41,27 @@
 /*.pages
 /*.xls
 /*.xlsx
+/*.csv
+/*.tsv
+/*.numbers
 /*.ppt
 /*.pptx
+/*.key
 /*.zip
+/*.html
+/*.htm
+/*.jpg
+/*.jpeg
+/*.png
+/*.gif
+/*.webp
+/*.heic
+/*.svg
+/*.mov
+/*.mp4
+/*.vcf
+/*.ics
+/*.log
 
 # misc
 .DS_Store

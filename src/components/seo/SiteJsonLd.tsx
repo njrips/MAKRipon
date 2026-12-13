@@ -28,7 +28,7 @@ export function SiteJsonLd() {
   const data = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "NEXUS",
+    name: site.profile.name ?? "Profile",
     description: site.profile.promise,
     inLanguage: "en",
   };

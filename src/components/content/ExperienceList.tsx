@@ -21,9 +21,13 @@ export function ExperienceList({
   }
 
   return (
-    <ol className="divide-y divide-line border-y border-line">
+    <ol className="border-l border-accent">
       {visible.map((item) => (
-        <li key={item.id} className="py-6">
+        <li key={item.id} className="relative border-b border-line py-6 pl-6">
+          <span
+            aria-hidden="true"
+            className="absolute top-8 -left-[5px] size-2 bg-accent"
+          />
           <Title className="text-xl font-semibold tracking-tight">
             {item.title}
           </Title>

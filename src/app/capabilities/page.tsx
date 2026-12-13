@@ -1,21 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DistrictMap } from "@/components/content/DistrictMap";
+import { DistrictSilhouette } from "@/components/content/DistrictSilhouette";
 import { PageIntro } from "@/components/content/PageIntro";
 import { Main } from "@/components/layout/Main";
+import { districtActions } from "@/content/districtActions";
 import { site } from "@/content/site";
-
-const districtActions: Record<string, { href: string; label: string }> = {
-  core: { href: "/experience", label: "Open the career record" },
-  systems: { href: "/labs/architecture", label: "Open the architecture lab" },
-  product: { href: "/projects", label: "Open the project index" },
-  commerce: {
-    href: "/labs/experimentation",
-    label: "Open the experimentation lab",
-  },
-  automation: { href: "/labs/automation", label: "Open the automation lab" },
-  leadership: { href: "/decisions", label: "Open the decision archive" },
-};
 
 export const metadata: Metadata = {
   title: "Capabilities",
@@ -38,9 +28,15 @@ export default function CapabilitiesPage() {
             const action = districtActions[district.id];
             return (
               <li id={district.id} key={district.id} className="bg-paper p-5">
-                <p className="font-mono text-xs text-muted" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </p>
+                <div className="flex items-center justify-between gap-3">
+                  <p
+                    className="font-mono text-xs text-muted"
+                    aria-hidden="true"
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <DistrictSilhouette id={district.id} />
+                </div>
                 <h2 className="mt-3 text-lg font-medium">{district.name}</h2>
                 <p className="mt-2 text-sm leading-6 text-muted">
                   {district.summary}

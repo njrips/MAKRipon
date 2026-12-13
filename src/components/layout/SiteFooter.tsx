@@ -14,15 +14,15 @@ const links = [
   { href: "/contact", label: "Contact" },
 ];
 
-export function SiteFooter() {
+export function SiteFooter({ brand }: { brand: string }) {
   const pathname = usePathname() || "/";
 
   return (
-    <footer className="mt-auto border-t border-line">
+    <footer className="mt-auto border-t border-white/10 bg-header text-header-text">
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-6 py-8 text-sm sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-medium text-ink">NEXUS</p>
-          <p className="mt-2 max-w-md text-muted">
+          <p className="font-medium">{brand}</p>
+          <p className="site-hero-quiet mt-2 max-w-md">
             The engineering universe is optional. These pages are the record.
           </p>
         </div>
@@ -37,7 +37,7 @@ export function SiteFooter() {
                       href={link.href}
                       aria-current={current}
                       className={[
-                        "inline-flex min-h-11 items-center text-ink underline-offset-4 decoration-2",
+                        "inline-flex min-h-11 items-center text-header-text underline-offset-4 decoration-2",
                         current ? "underline" : "hover:underline",
                       ].join(" ")}
                     >
@@ -50,7 +50,7 @@ export function SiteFooter() {
           </nav>
           <a
             href="#top"
-            className="inline-flex min-h-11 items-center text-ink underline underline-offset-4 print:hidden"
+            className="inline-flex min-h-11 items-center text-header-text underline underline-offset-4 print:hidden"
           >
             Back to top
           </a>

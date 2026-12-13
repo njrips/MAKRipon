@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 test("recruiter can read the public shell without invented history", async ({
   page,
@@ -12,7 +12,7 @@ test("recruiter can read the public shell without invented history", async ({
     page.getByText("I engineer complex ideas into practical digital systems."),
   ).toBeVisible();
   await expect(
-    page.getByRole("link", { name: "NEXUS", exact: true }),
+    page.getByRole("link", { name: "M.A.K. Ripon", exact: true }),
   ).toHaveAttribute("aria-current", "page");
   await expect(page.getByRole("heading", { name: "Experience" })).toBeVisible();
   await expect(page.getByText("EchoLogyx LTD")).toBeVisible();
@@ -62,7 +62,10 @@ test("decision archive stays empty until a record is approved", async ({
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "Open the decision archive" }).click();
+  await page
+    .locator("#approach")
+    .getByRole("link", { name: "Open the decision archive" })
+    .click();
   await expect(page).toHaveURL(/\/decisions\/?$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Decisions");
   await expect(
@@ -72,7 +75,10 @@ test("decision archive stays empty until a record is approved", async ({
 
 test("capability names link to a stable section", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "Systems Architecture" }).click();
+  await page
+    .locator("#capabilities")
+    .getByRole("link", { name: "Systems Architecture", exact: true })
+    .click();
   await expect(page).toHaveURL(/\/capabilities\/#systems$/);
   await expect(page.locator("#systems")).toBeVisible();
   await expect(
@@ -146,14 +152,29 @@ test("automation lab keeps a bounded trace", async ({ page }) => {
   await expect(page.getByText("The condition matches.")).toBeVisible();
 });
 
+async function openMissingPage(page: Page) {
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      await page.goto("/missing-page/", { waitUntil: "domcontentloaded" });
+      return;
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      if (attempt === 1 || !message.includes("net::ERR_ABORTED")) throw error;
+    }
+  }
+}
+
 test("unknown addresses explain where to go", async ({ page }) => {
-  await page.goto("/missing-page/", { waitUntil: "domcontentloaded" });
+  await openMissingPage(page);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "This page is not on the site",
   );
   await page.getByRole("link", { name: "Home" }).click();
   await expect(page).toHaveURL(/\/$/);
-  await page.goto("/missing-page/", { waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "M.A.K. Ripon",
+  );
+  await openMissingPage(page);
   const labs = page
     .getByRole("main")
     .getByRole("link", { name: "Labs", exact: true });
@@ -297,7 +318,9 @@ test("an empty contact page points at the published record", async ({
 
 test("a section link meets the enhanced target size", async ({ page }) => {
   await page.goto("/");
-  const link = page.getByRole("link", { name: "Open the project index" });
+  const link = page
+    .locator("#work")
+    .getByRole("link", { name: "Open the project index" });
   const box = await link.boundingBox();
   expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
 });
@@ -314,6 +337,84 @@ test("a narrow lab keeps the decision on the screen", async ({ page }) => {
       document.documentElement.clientWidth,
   );
   expect(overflow).toBeLessThanOrEqual(1);
+});
+
+const districtNames = [
+  "Nexus Core",
+  "Systems Architecture",
+  "Product Engineering",
+  "Commerce & Experimentation",
+  "Automation & Intelligence",
+  "Engineering Leadership",
+];
+
+async function disableWebgl(page: Page) {
+  await page.addInitScript(() => {
+    const prototype = HTMLCanvasElement.prototype as unknown as {
+      getContext: (type: string, attributes?: unknown) => unknown;
+    };
+    const original = prototype.getContext;
+    prototype.getContext = function (type: string, attributes?: unknown) {
+      if (String(type).includes("webgl")) return null;
+      return original.call(this, type, attributes);
+    };
+  });
+}
+
+test("the universe fallback keeps every district on the keyboard path", async ({
+  page,
+}) => {
+  await disableWebgl(page);
+  await page.goto("/universe/");
+  await expect(page.getByText("District map", { exact: true })).toBeVisible();
+  for (const name of districtNames) {
+    await expect(page.getByRole("option", { name, exact: true })).toBeVisible();
+  }
+  const record = page.getByRole("region", { name: "District record" });
+  await record.getByRole("option", { name: "Systems Architecture" }).focus();
+  await page.keyboard.press("Enter");
+  const lab = record.getByRole("link", { name: "Open the architecture lab" });
+  await lab.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/labs\/architecture\/?$/);
+});
+
+test("reduced motion leaves the universe record readable", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/universe/");
+  const record = page.getByRole("region", { name: "District record" });
+  await expect(
+    record.getByRole("heading", { name: "Nexus Core" }),
+  ).toBeVisible();
+  await expect(
+    record.getByRole("button", { name: "Hold the camera still" }),
+  ).toHaveAttribute("aria-pressed", "true");
+});
+
+test("a narrow universe page stays on the screen", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/universe/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Universe");
+  const overflow = await page.evaluate(
+    () =>
+      document.documentElement.scrollWidth -
+      document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});
+
+test("the homepage does not load the universe canvas", async ({ page }) => {
+  await page.goto("/");
+  const sources = await page
+    .locator("script[src]")
+    .evaluateAll((nodes) =>
+      nodes.map((node) => node.getAttribute("src") ?? ""),
+    );
+  for (const source of sources) {
+    const response = await page.request.get(source);
+    const body = await response.text();
+    expect(body).not.toContain("WebGLRenderer");
+  }
 });
 
 test("skip link targets the main content", async ({ page }) => {

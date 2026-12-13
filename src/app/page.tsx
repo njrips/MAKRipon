@@ -1,10 +1,13 @@
 import Link from "next/link";
 import { Main } from "@/components/layout/Main";
 import { ContactAddress } from "@/components/content/ContactAddress";
+import { DistrictMap } from "@/components/content/DistrictMap";
+import { DistrictSilhouette } from "@/components/content/DistrictSilhouette";
 import { ExperienceList } from "@/components/content/ExperienceList";
 import { PageContents } from "@/components/content/PageContents";
 import { ProjectList } from "@/components/content/ProjectList";
 import { PersonJsonLd } from "@/components/seo/SiteJsonLd";
+import { districtActions } from "@/content/districtActions";
 import { approach, site } from "@/content/site";
 
 export default function Home() {
@@ -15,58 +18,66 @@ export default function Home() {
   return (
     <Main>
       <PersonJsonLd />
-      <section className="mx-auto w-full max-w-5xl px-6 py-16 sm:py-24">
-        <p className="text-sm font-medium tracking-wide text-accent">
-          Personal engineering portfolio
-        </p>
-        <h1 className="mt-4 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl sm:leading-none">
-          {profile.name ?? "Name pending verification"}
-        </h1>
-        <p className="mt-4 text-lg text-muted">
-          {profile.role ?? "Role pending verification"}
-        </p>
-        <figure className="mt-8 max-w-2xl border-l-2 border-accent pl-5">
-          <blockquote className="text-xl leading-8">
-            {profile.promise}
-          </blockquote>
-          <figcaption className="mt-2 text-sm text-muted">
-            {promiseLabel}
-          </figcaption>
-        </figure>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <Link
-            href="/projects"
-            className="inline-flex min-h-11 items-center justify-center bg-accent px-5 text-sm font-medium text-header-text"
-          >
-            View engineering work
-          </Link>
-          <a
-            href="#universe"
-            className="inline-flex min-h-11 items-center justify-center border border-line px-5 text-sm font-medium"
-          >
-            Explore the universe
-          </a>
+      <section className="site-hero relative">
+        <div className="site-hero-corners" aria-hidden="true" />
+        <div className="relative mx-auto grid w-full max-w-5xl gap-12 px-6 py-16 sm:py-20 lg:grid-cols-2 lg:items-center">
+          <div>
+            <p className="font-mono text-xs tracking-widest text-header-text">
+              Personal engineering portfolio
+            </p>
+            <h1 className="mt-5 max-w-4xl text-5xl font-semibold tracking-tight text-header-text sm:text-7xl sm:leading-[0.92]">
+              {profile.name ?? "Name pending verification"}
+            </h1>
+            <p className="mt-5 text-lg text-header-text">
+              {profile.role ?? "Role pending verification"}
+            </p>
+            <figure className="mt-8 max-w-2xl border-l-2 border-accent pl-5">
+              <blockquote className="text-xl leading-8 text-header-text">
+                {profile.promise}
+              </blockquote>
+              <figcaption className="site-hero-quiet mt-2 text-sm">
+                {promiseLabel}
+              </figcaption>
+            </figure>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link
+                href="/projects"
+                className="inline-flex min-h-11 items-center justify-center bg-accent px-5 text-sm font-medium text-header-text"
+              >
+                View engineering work
+              </Link>
+              <Link
+                href="/universe"
+                className="inline-flex min-h-11 items-center justify-center border border-header-text/40 px-5 text-sm font-medium text-header-text"
+              >
+                Explore the universe
+              </Link>
+            </div>
+            <dl className="mt-8 grid grid-cols-2 gap-px border border-header-text/20">
+              <div className="p-3">
+                <dt className="site-hero-quiet text-xs">Case studies</dt>
+                <dd className="mt-1 font-mono text-lg text-header-text">
+                  {site.projects.length}
+                </dd>
+              </div>
+              <div className="p-3">
+                <dt className="site-hero-quiet text-xs">Districts</dt>
+                <dd className="mt-1 font-mono text-lg text-header-text">
+                  {site.districts.length}
+                </dd>
+              </div>
+            </dl>
+          </div>
+          <DistrictMap
+            districts={site.districts}
+            actions={districtActions}
+            variant="stage"
+          />
         </div>
-        <PageContents />
-        <dl className="mt-12 grid gap-4 border-t border-line pt-6 sm:grid-cols-3">
-          <div>
-            <dt className="text-sm text-muted">Identity</dt>
-            <dd className="mt-1 font-medium">
-              {profile.name ?? "Pending verification"}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-sm text-muted">Approved case studies</dt>
-            <dd className="mt-1 font-medium">{site.projects.length}</dd>
-          </div>
-          <div>
-            <dt className="text-sm text-muted">Capability areas</dt>
-            <dd className="mt-1 font-medium">
-              {site.districts.length} defined
-            </dd>
-          </div>
-        </dl>
       </section>
+      <div className="mx-auto w-full max-w-5xl px-6">
+        <PageContents />
+      </div>
 
       <section
         id="evidence"
@@ -126,7 +137,7 @@ export default function Home() {
           </h2>
           <p className="mt-3 max-w-2xl text-muted">
             These are problem areas, not a list of languages claimed at equal
-            depth. The same records will feed the optional universe later.
+            depth. The same records are the optional universe.
           </p>
           <p className="mt-4">
             <Link
@@ -142,9 +153,15 @@ export default function Home() {
                 key={district.id}
                 className="relative bg-paper p-5 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent"
               >
-                <p className="font-mono text-xs text-muted" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </p>
+                <div className="flex items-center justify-between gap-3">
+                  <p
+                    className="font-mono text-xs text-muted"
+                    aria-hidden="true"
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <DistrictSilhouette id={district.id} />
+                </div>
                 <h3 className="mt-3 font-medium">
                   <Link
                     href={`/capabilities/#${district.id}`}
@@ -187,8 +204,11 @@ export default function Home() {
           </p>
           <ol className="mt-8 grid gap-6 lg:grid-cols-5">
             {approach.map((step, index) => (
-              <li key={step.title} className="border-t border-line pt-4">
-                <p className="font-mono text-xs text-muted" aria-hidden="true">
+              <li key={step.title} className="border-t-2 border-accent pt-4">
+                <p
+                  className="inline-flex size-11 items-center justify-center border border-accent font-mono text-xs text-accent"
+                  aria-hidden="true"
+                >
                   {String(index + 1).padStart(2, "0")}
                 </p>
                 <h3 className="mt-2 font-medium">{step.title}</h3>
@@ -244,9 +264,9 @@ export default function Home() {
             The universe
           </h2>
           <p className="mt-3 max-w-2xl leading-7 text-muted">
-            An optional explorable layer will sit on top of these same records.
-            It is not required to read the work, and it is not built yet. Every
-            page here works without WebGL.
+            An optional spatial view of these same six districts sits on its own
+            page. It is not required to read the work. Every page here works
+            without WebGL.
           </p>
           <h3 className="mt-8 text-lg font-medium">Reading order</h3>
           <ol className="mt-3 max-w-2xl list-decimal space-y-2 pl-5 text-sm leading-6 text-muted">

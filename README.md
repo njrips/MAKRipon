@@ -30,6 +30,4 @@ When a deploy is approved, Cloudflare Pages can use the Next.js static HTML pres
 ## Notes
 
 - Canonical copy for this phase lives in `src/content/site.ts` and is checked by Zod.
-- The planning documents are in `docs/handoff/`. The build order is `docs/IMPLEMENTATION_PLAN.md`.
-- Architecture decisions are in `docs/decisions/`.
-- Version decisions from 7 December 2026 are in `docs/RESEARCH_AUDIT.md`.
+- Planning notes, architecture decisions, and research audits live in `docs/` on this machine. That folder is not part of the repository.
