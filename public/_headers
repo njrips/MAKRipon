@@ -1,3 +1,6 @@
+# Security headers apply to every static file. HTML revalidates.
+# A later rule must detach Cache-Control before replacing it. Cloudflare joins
+# duplicate values instead of letting the more specific path win.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
@@ -5,3 +8,9 @@
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Cache-Control: no-cache
+
+# Next.js content hashes live in the filename, so these files can stay cached.
+/_next/static/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable

@@ -56,6 +56,18 @@ Header focus used the same dark green as the header background, so the ring was 
 
 `npm view next version` on 7 December 2026 still returns 16.5.1. The architecture lab is a constant-rate comparison, not an M/M/n formula and not a random simulation. The same function feeds the page and the unit tests, and the page states that the inputs are synthetic.
 
+## Seventh pass
+
+The root `loading.tsx` boundary was removed. On the static export it rendered “Loading” in the visible HTML and left the page inside a hidden container until client JavaScript revealed it. With JavaScript disabled, the article never appeared. The error page remains, and it still does not print the underlying error.
+
+## Eighth pass
+
+`npm view next version` on 8 December 2026 still returns 16.5.1. `@types/node` 26 and TypeScript 7 are newer and stay uninstalled. Each lab page now has a contents list whose labels match its headings. Standalone links use a 44px target. Links that sit inside a sentence stay inline, which is the exception in WCAG 2.5.8.
+
+## Ninth pass
+
+On 8 December 2026 the owner approved the public name M.A.K. Ripon, the role Software Engineer, the email njrips@gmail.com, and the seven roles printed on the 4 November 2022 resume. EchoLogyx stays open because that resume prints the end as DATE. Phone, home address, date of birth, marital status, and outcome counts stay unpublished. `npm view next version` is still 16.5.1.
+
 ## Not upgraded
 
 - TypeScript 7. The ESLint config peer range stops before 6.1.

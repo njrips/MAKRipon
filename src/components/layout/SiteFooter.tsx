@@ -1,4 +1,8 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { navigationCurrent } from "@/lib/navigation/current";
 
 const links = [
   { href: "/projects", label: "Work" },
@@ -11,6 +15,8 @@ const links = [
 ];
 
 export function SiteFooter() {
+  const pathname = usePathname() || "/";
+
   return (
     <footer className="mt-auto border-t border-line">
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-6 py-8 text-sm sm:flex-row sm:items-end sm:justify-between">
@@ -20,20 +26,35 @@ export function SiteFooter() {
             The engineering universe is optional. These pages are the record.
           </p>
         </div>
-        <nav aria-label="Footer">
-          <ul className="flex flex-wrap gap-x-5 gap-y-2">
-            {links.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="inline-flex min-h-11 items-center text-ink underline-offset-4 hover:underline"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className="flex flex-col gap-2 sm:items-end">
+          <nav aria-label="Footer">
+            <ul className="flex flex-wrap gap-x-5 gap-y-2">
+              {links.map((link) => {
+                const current = navigationCurrent(pathname, link.href);
+                return (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      aria-current={current}
+                      className={[
+                        "inline-flex min-h-11 items-center text-ink underline-offset-4 decoration-2",
+                        current ? "underline" : "hover:underline",
+                      ].join(" ")}
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+          <a
+            href="#top"
+            className="inline-flex min-h-11 items-center text-ink underline underline-offset-4 print:hidden"
+          >
+            Back to top
+          </a>
+        </div>
       </div>
     </footer>
   );

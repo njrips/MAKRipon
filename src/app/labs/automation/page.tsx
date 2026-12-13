@@ -1,0 +1,24 @@
+import type { Metadata } from "next";
+import { PageIntro } from "@/components/content/PageIntro";
+import { AutomationExamples } from "@/components/labs/AutomationExamples";
+import { Main } from "@/components/layout/Main";
+
+export const metadata: Metadata = {
+  title: "Automation lab",
+  description:
+    "Synthetic workflow trace with a bounded retry and a human approval. Not a production system.",
+};
+
+export default function AutomationLabPage() {
+  return (
+    <Main className="pb-16">
+      <PageIntro
+        crumbs={[{ href: "/labs", label: "Labs" }]}
+        eyebrow="Synthetic model"
+        title="Automation lab"
+        lede="A check or a condition can stop an event, a retry can run out, and a successful call can still wait for a person."
+      />
+      <AutomationExamples />
+    </Main>
+  );
+}

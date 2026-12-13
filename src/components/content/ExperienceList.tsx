@@ -1,7 +1,14 @@
 import { publishedExperience } from "@/lib/content/publish";
 import type { Experience } from "@/schemas/content";
 
-export function ExperienceList({ items }: { items: readonly Experience[] }) {
+export function ExperienceList({
+  items,
+  heading = "h2",
+}: {
+  items: readonly Experience[];
+  heading?: "h2" | "h3";
+}) {
+  const Title = heading;
   const visible = publishedExperience(items);
 
   if (visible.length === 0) {
@@ -17,12 +24,14 @@ export function ExperienceList({ items }: { items: readonly Experience[] }) {
     <ol className="divide-y divide-line border-y border-line">
       {visible.map((item) => (
         <li key={item.id} className="py-6">
-          <h2 className="text-xl font-semibold tracking-tight">{item.title}</h2>
+          <Title className="text-xl font-semibold tracking-tight">
+            {item.title}
+          </Title>
           <p className="mt-1 text-muted">{item.organization}</p>
           <p className="mt-2 font-mono text-xs text-muted">
             {item.start}
             {" — "}
-            {item.end ?? "Present"}
+            {item.end ?? "Open"}
           </p>
           <p className="mt-3 max-w-2xl text-muted">{item.summary}</p>
           <ul className="mt-3 max-w-2xl list-disc space-y-1 pl-5 text-sm text-muted">

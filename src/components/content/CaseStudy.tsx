@@ -1,7 +1,21 @@
 import Link from "next/link";
+import { DecisionDetails } from "@/components/content/DecisionDetails";
 import { site } from "@/content/site";
 import { publishedDecisions } from "@/lib/content/publish";
 import type { Project } from "@/schemas/content";
+
+function PeriodLine({
+  period,
+}: {
+  period: { start?: string; end?: string } | undefined;
+}) {
+  const dates = [period?.start, period?.end].filter((value): value is string =>
+    Boolean(value),
+  );
+  if (dates.length === 0) return null;
+
+  return <p className="mt-2 text-sm text-muted">Period: {dates.join(" — ")}</p>;
+}
 
 function RelatedList({
   title,
@@ -21,7 +35,7 @@ function RelatedList({
             {item.href ? (
               <Link
                 href={item.href}
-                className="underline-offset-4 hover:underline"
+                className="inline-flex min-h-11 items-center underline underline-offset-4"
               >
                 {item.label}
               </Link>
@@ -63,6 +77,7 @@ export function CaseStudy({ project }: { project: Project }) {
         <h2 className="text-lg font-semibold tracking-tight">Context</h2>
         <p className="mt-3 leading-7 text-muted">{project.context}</p>
         <p className="mt-4 text-sm text-muted">Role: {project.role}</p>
+        <PeriodLine period={project.period} />
       </section>
 
       <section className="mt-10">
@@ -95,14 +110,12 @@ export function CaseStudy({ project }: { project: Project }) {
                 <h3 className="font-medium">
                   <Link
                     href={`/decisions/#${item.id}`}
-                    className="underline-offset-4 hover:underline"
+                    className="inline-flex min-h-11 items-center underline underline-offset-4"
                   >
                     {item.title}
                   </Link>
                 </h3>
-                <p className="mt-1 text-sm leading-6 text-muted">
-                  {item.decision}
-                </p>
+                <DecisionDetails decision={item} heading="h4" />
               </li>
             ))}
           </ul>

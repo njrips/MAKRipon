@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { Main } from "@/components/layout/Main";
+import { ContactAddress } from "@/components/content/ContactAddress";
+import { ExperienceList } from "@/components/content/ExperienceList";
+import { PageContents } from "@/components/content/PageContents";
 import { ProjectList } from "@/components/content/ProjectList";
+import { PersonJsonLd } from "@/components/seo/SiteJsonLd";
 import { approach, site } from "@/content/site";
 
 export default function Home() {
@@ -10,6 +14,7 @@ export default function Home() {
 
   return (
     <Main>
+      <PersonJsonLd />
       <section className="mx-auto w-full max-w-5xl px-6 py-16 sm:py-24">
         <p className="text-sm font-medium tracking-wide text-accent">
           Personal engineering portfolio
@@ -42,10 +47,13 @@ export default function Home() {
             Explore the universe
           </a>
         </div>
+        <PageContents />
         <dl className="mt-12 grid gap-4 border-t border-line pt-6 sm:grid-cols-3">
           <div>
             <dt className="text-sm text-muted">Identity</dt>
-            <dd className="mt-1 font-medium">Pending verification</dd>
+            <dd className="mt-1 font-medium">
+              {profile.name ?? "Pending verification"}
+            </dd>
           </div>
           <div>
             <dt className="text-sm text-muted">Approved case studies</dt>
@@ -61,6 +69,7 @@ export default function Home() {
       </section>
 
       <section
+        id="evidence"
         aria-labelledby="evidence-heading"
         className="border-y border-line"
       >
@@ -69,8 +78,8 @@ export default function Home() {
             Verified proof
           </h2>
           <p className="mt-2 max-w-2xl text-muted">
-            No proof points are published yet. Dates, employers, and outcomes
-            stay off this site until they are checked and approved.
+            No measured outcomes are published yet. The career record lists the
+            approved roles. Outcome counts stay off until they are checked.
           </p>
         </div>
       </section>
@@ -78,7 +87,7 @@ export default function Home() {
       <section
         id="work"
         aria-labelledby="work-heading"
-        className="mx-auto w-full max-w-5xl scroll-mt-24 px-6 py-16"
+        className="mx-auto w-full max-w-5xl px-6 py-16"
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <h2
@@ -89,7 +98,7 @@ export default function Home() {
           </h2>
           <Link
             href="/projects"
-            className="text-sm text-ink underline-offset-4 hover:underline"
+            className="inline-flex min-h-11 items-center text-sm text-ink underline underline-offset-4"
           >
             Open the project index
           </Link>
@@ -99,11 +108,12 @@ export default function Home() {
           before it can appear.
         </p>
         <div className="mt-8">
-          <ProjectList projects={site.projects} />
+          <ProjectList projects={site.projects} heading="h3" />
         </div>
       </section>
 
       <section
+        id="capabilities"
         aria-labelledby="capabilities-heading"
         className="border-t border-line"
       >
@@ -121,21 +131,24 @@ export default function Home() {
           <p className="mt-4">
             <Link
               href="/capabilities"
-              className="text-sm text-ink underline-offset-4 hover:underline"
+              className="inline-flex min-h-11 items-center text-sm text-ink underline underline-offset-4"
             >
               Open the capability index
             </Link>
           </p>
           <ol className="mt-8 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-3">
             {site.districts.map((district, index) => (
-              <li key={district.id} className="bg-paper p-5">
+              <li
+                key={district.id}
+                className="relative bg-paper p-5 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent"
+              >
                 <p className="font-mono text-xs text-muted" aria-hidden="true">
                   {String(index + 1).padStart(2, "0")}
                 </p>
                 <h3 className="mt-3 font-medium">
                   <Link
                     href={`/capabilities/#${district.id}`}
-                    className="underline-offset-4 hover:underline"
+                    className="underline underline-offset-4 after:absolute after:inset-0"
                   >
                     {district.name}
                   </Link>
@@ -152,7 +165,7 @@ export default function Home() {
       <section
         id="approach"
         aria-labelledby="approach-heading"
-        className="scroll-mt-24 border-t border-line"
+        className="border-t border-line"
       >
         <div className="mx-auto w-full max-w-5xl px-6 py-16">
           <h2
@@ -167,7 +180,7 @@ export default function Home() {
           <p className="mt-4">
             <Link
               href="/decisions"
-              className="text-sm text-ink underline-offset-4 hover:underline"
+              className="inline-flex min-h-11 items-center text-sm text-ink underline underline-offset-4"
             >
               Open the decision archive
             </Link>
@@ -189,9 +202,39 @@ export default function Home() {
       </section>
 
       <section
+        id="experience"
+        aria-labelledby="experience-heading"
+        className="border-t border-line"
+      >
+        <div className="mx-auto w-full max-w-5xl px-6 py-16">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <h2
+              id="experience-heading"
+              className="text-2xl font-semibold tracking-tight"
+            >
+              Experience
+            </h2>
+            <Link
+              href="/experience"
+              className="inline-flex min-h-11 items-center text-sm text-ink underline underline-offset-4"
+            >
+              Open the career record
+            </Link>
+          </div>
+          <p className="mt-3 max-w-2xl text-muted">
+            Roles appear after the organization, the dates, and the individual
+            contribution are verified.
+          </p>
+          <div className="mt-8">
+            <ExperienceList items={site.experience} heading="h3" />
+          </div>
+        </div>
+      </section>
+
+      <section
         id="universe"
         aria-labelledby="universe-heading"
-        className="scroll-mt-24 border-t border-line"
+        className="border-t border-line"
       >
         <div className="mx-auto w-full max-w-5xl px-6 py-16">
           <h2
@@ -205,25 +248,83 @@ export default function Home() {
             It is not required to read the work, and it is not built yet. Every
             page here works without WebGL.
           </p>
-          <p className="mt-4">
-            <Link
-              href="/labs/architecture"
-              className="text-sm text-ink underline-offset-4 hover:underline"
-            >
-              Open the synthetic architecture lab
-            </Link>
-          </p>
+          <h3 className="mt-8 text-lg font-medium">Reading order</h3>
+          <ol className="mt-3 max-w-2xl list-decimal space-y-2 pl-5 text-sm leading-6 text-muted">
+            <li>
+              <a
+                href="#capabilities"
+                className="text-ink underline underline-offset-4"
+              >
+                Overview
+              </a>
+              . The six districts on this page.
+            </li>
+            <li>
+              <Link
+                href="/capabilities"
+                className="text-ink underline underline-offset-4"
+              >
+                One district
+              </Link>
+              . The same record, with a link to its lab, its work, or its
+              decisions.
+            </li>
+            <li>
+              The detail. A lab, a case study, or a decision record. Those pages
+              stay available if the optional scene is never opened.
+            </li>
+          </ol>
+          <ul className="mt-4 space-y-2 text-sm">
+            <li>
+              <Link
+                href="/labs/architecture"
+                className="inline-flex min-h-11 items-center text-ink underline underline-offset-4"
+              >
+                Open the synthetic architecture lab
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/labs/experimentation"
+                className="inline-flex min-h-11 items-center text-ink underline underline-offset-4"
+              >
+                Open the synthetic experimentation lab
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/labs/automation"
+                className="inline-flex min-h-11 items-center text-ink underline underline-offset-4"
+              >
+                Open the synthetic automation lab
+              </Link>
+            </li>
+          </ul>
         </div>
       </section>
 
-      <section className="border-t border-line">
+      <section
+        id="contact"
+        aria-labelledby="contact-heading"
+        className="border-t border-line"
+      >
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-6 py-12 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-xl font-semibold tracking-tight">Contact</h2>
-            <p className="mt-2 max-w-xl text-muted">
-              {profile.contact ??
-                "A public contact path will be added after it is approved."}
-            </p>
+            <h2
+              id="contact-heading"
+              className="text-xl font-semibold tracking-tight"
+            >
+              Contact
+            </h2>
+            {profile.contact ? (
+              <p className="mt-2">
+                <ContactAddress contact={profile.contact} />
+              </p>
+            ) : (
+              <p className="mt-2 max-w-xl text-muted">
+                A public contact path will be added after it is approved.
+              </p>
+            )}
           </div>
           <Link
             href="/contact"

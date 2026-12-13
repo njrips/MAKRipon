@@ -29,7 +29,14 @@
 
 html {
   color-scheme: light;
-  scroll-padding-top: 5rem;
+  /* The sticky header wraps to 165px at 320px wide. Keep jumped targets below it. */
+  scroll-padding-top: 12rem;
+}
+
+@media (min-width: 640px) {
+  html {
+    scroll-padding-top: 5.5rem;
+  }
 }
 
 body {
@@ -38,7 +45,13 @@ body {
   font-family: var(--font-sans);
 }
 
-#content:focus {
+h1,
+h2,
+blockquote {
+  text-wrap: balance;
+}
+
+#content:focus:not(:focus-visible) {
   outline: none;
 }
 
@@ -47,7 +60,7 @@ body {
   outline-offset: 3px;
 }
 
-header :focus-visible {
+body > header :focus-visible {
   outline-color: var(--header-text);
 }
 
@@ -64,6 +77,44 @@ header :focus-visible {
 
 .skip-link:focus {
   transform: translateY(0.75rem);
+}
+
+section:target > h2,
+section:target > div > h2,
+section:target > div > div > h2,
+li:target > h2 {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
+
+@media print {
+  .skip-link,
+  body > header,
+  footer nav,
+  nav[aria-label="On this page"] {
+    display: none;
+  }
+
+  body {
+    background: white;
+    color: var(--ink);
+  }
+
+  /* Utility colors would otherwise leave the accent button as cream type. */
+  body a {
+    color: var(--ink) !important;
+    background: none !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  tr {
+    break-inside: avoid;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

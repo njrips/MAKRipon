@@ -39,7 +39,7 @@ const sampleProject: SiteContent["projects"][number] = {
 };
 
 describe("validateContent", () => {
-  it("accepts the published placeholder site", () => {
+  it("accepts the published site", () => {
     expect(validateContent(site)).toEqual([]);
   });
 

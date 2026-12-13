@@ -19,14 +19,16 @@ const labs = [
   {
     href: "/labs/experimentation",
     title: "Experimentation",
-    summary: "Not built yet.",
-    available: false,
+    summary:
+      "A sample-size plan, a 95% interval, and a sample-ratio check on synthetic counts.",
+    available: true,
   },
   {
     href: "/labs/automation",
     title: "Automation",
-    summary: "Not built yet.",
-    available: false,
+    summary:
+      "A fixed trace with a condition, a bounded retry, an error handler, and a human approval.",
+    available: true,
   },
 ];
 
@@ -40,12 +42,15 @@ export default function LabsPage() {
       />
       <ul className="mx-auto w-full max-w-5xl divide-y divide-line border-y border-line px-6">
         {labs.map((lab) => (
-          <li key={lab.title} className="py-6">
+          <li
+            key={lab.title}
+            className="relative py-6 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent"
+          >
             <h2 className="text-xl font-semibold tracking-tight">
               {lab.available ? (
                 <Link
                   href={lab.href}
-                  className="underline-offset-4 hover:underline"
+                  className="inline-flex min-h-11 items-center underline underline-offset-4 after:absolute after:inset-0"
                 >
                   {lab.title}
                 </Link>

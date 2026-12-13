@@ -13,7 +13,7 @@ The professional site has to explain the model without WebGL, and the result has
 
 ## Consequences
 
-The experimentation lab and the automation lab are not built. A later lab must keep the same boundary: deterministic core, visible units, and no claim that the output is a production measurement.
+ADR-0005 adds the experimentation and automation labs on this same boundary. A later lab must keep a deterministic core, visible units, and no claim that the output is a production measurement.
 
 ## What would change this
 

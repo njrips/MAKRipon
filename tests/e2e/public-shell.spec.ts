@@ -5,24 +5,39 @@ test("recruiter can read the public shell without invented history", async ({
 }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Name pending verification",
+    "M.A.K. Ripon",
   );
+  await expect(page.getByText("Software Engineer").first()).toBeVisible();
   await expect(
     page.getByText("I engineer complex ideas into practical digital systems."),
   ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "NEXUS", exact: true }),
+  ).toHaveAttribute("aria-current", "page");
+  await expect(page.getByRole("heading", { name: "Experience" })).toBeVisible();
+  await expect(page.getByText("EchoLogyx LTD")).toBeVisible();
   await page.getByRole("link", { name: "View engineering work" }).click();
   await expect(page).toHaveURL(/\/projects\/?$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Engineering work",
   );
   await expect(page.getByText("No approved case studies yet.")).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "What a published study contains" }),
+  ).toBeVisible();
 
   await page
     .getByRole("navigation", { name: "Primary" })
     .getByRole("link", { name: "Experience" })
     .click();
   await expect(page).toHaveURL(/\/experience\/?$/);
-  await expect(page.getByText("No verified roles yet.")).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Software Engineer" }),
+  ).toBeVisible();
+  await expect(page.getByText("2021-08 — Open")).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "What a published role contains" }),
+  ).toHaveCount(0);
 
   await page
     .getByRole("navigation", { name: "Primary" })
@@ -39,8 +54,8 @@ test("recruiter can read the public shell without invented history", async ({
     .click();
   await expect(page).toHaveURL(/\/contact\/?$/);
   await expect(
-    page.getByText("No public contact address is approved yet."),
-  ).toBeVisible();
+    page.getByRole("link", { name: "njrips@gmail.com" }),
+  ).toHaveAttribute("href", "mailto:njrips@gmail.com");
 });
 
 test("decision archive stays empty until a record is approved", async ({
@@ -60,6 +75,11 @@ test("capability names link to a stable section", async ({ page }) => {
   await page.getByRole("link", { name: "Systems Architecture" }).click();
   await expect(page).toHaveURL(/\/capabilities\/#systems$/);
   await expect(page.locator("#systems")).toBeVisible();
+  await expect(
+    page.locator("#systems").getByRole("link", {
+      name: "Open the architecture lab",
+    }),
+  ).toHaveAttribute("href", /\/labs\/architecture\/?$/);
 });
 
 test("the empty case-study path explains that the page is missing", async ({
@@ -80,10 +100,50 @@ test("architecture lab shows synthetic worked examples", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Architecture lab",
   );
+  await expect(
+    page.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", {
+      name: "Labs",
+    }),
+  ).toBeVisible();
   await expect(page.getByText("Synthetic data.")).toBeVisible();
   await expect(
     page.getByRole("row", { name: /Queue falls behind/ }),
   ).toContainText("No");
+});
+
+test("experimentation lab withholds an early read", async ({ page }) => {
+  await page.goto("/labs/experimentation/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Experimentation lab",
+  );
+  await expect(page.getByText("Synthetic data.")).toBeVisible();
+  await expect(
+    page.getByRole("row", { name: /Same counts, read early/ }),
+  ).toContainText("Withheld");
+  await expect(
+    page.getByRole("row", { name: /Short run, read at the end/ }),
+  ).toContainText("Below the plan");
+  await expect(page.getByText("includes no difference")).toBeVisible();
+  await expect(
+    page.getByRole("row", { name: /Uneven assignment/ }),
+  ).toContainText("Sample ratio");
+});
+
+test("automation lab keeps a bounded trace", async ({ page }) => {
+  await page.goto("/labs/automation/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Automation lab",
+  );
+  await expect(
+    page.getByRole("row", { name: /Unsafe action is not replayed/ }),
+  ).toContainText("Not replayed");
+  await expect(
+    page.getByRole("row", { name: /Retries run out/ }),
+  ).toContainText("Dead letter");
+  await expect(
+    page.getByRole("row", { name: /Condition filters the event/ }),
+  ).toContainText("Filtered");
+  await expect(page.getByText("The condition matches.")).toBeVisible();
 });
 
 test("unknown addresses explain where to go", async ({ page }) => {
@@ -93,6 +153,130 @@ test("unknown addresses explain where to go", async ({ page }) => {
   );
   await page.getByRole("link", { name: "Home" }).click();
   await expect(page).toHaveURL(/\/$/);
+  await page.goto("/missing-page/");
+  const labs = page
+    .getByRole("main")
+    .getByRole("link", { name: "Labs", exact: true });
+  const box = await labs.boundingBox();
+  expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+  await labs.click();
+  await expect(page).toHaveURL(/\/labs\/?$/);
+});
+
+test("a narrow capability anchor clears the sticky header", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/capabilities/#systems");
+  const targetTop = await page.evaluate(() => {
+    const header = document.querySelector("body > header");
+    const target = document.getElementById("systems");
+    if (!header || !target) return -1;
+    return (
+      target.getBoundingClientRect().top - header.getBoundingClientRect().bottom
+    );
+  });
+  expect(targetTop).toBeGreaterThanOrEqual(0);
+});
+
+test("menus name the current page", async ({ page }) => {
+  await page.goto("/capabilities/");
+  const capabilities = page
+    .getByRole("navigation", { name: "Primary" })
+    .getByRole("link", { name: "Capabilities" });
+  await expect(capabilities).toHaveAttribute("aria-current", "page");
+  await expect(capabilities).toHaveCSS("text-decoration-line", "underline");
+
+  await page.goto("/labs/architecture/");
+  await expect(
+    page
+      .getByRole("navigation", { name: "Footer" })
+      .getByRole("link", { name: "Labs" }),
+  ).toHaveAttribute("aria-current", "true");
+});
+
+test("homepage contents open a named section", async ({ page }) => {
+  await page.goto("/");
+  const contentsLink = page
+    .getByRole("navigation", { name: "On this page" })
+    .getByRole("link", { name: "Capability map" });
+  const box = await contentsLink.boundingBox();
+  expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+  await contentsLink.click();
+  await expect(page).toHaveURL(/#capabilities$/);
+  await expect(page.locator("#capabilities")).toBeVisible();
+  await expect(page.locator("#capabilities-heading")).toHaveCSS(
+    "outline-style",
+    "solid",
+  );
+  await expect(contentsLink).toHaveAttribute("aria-current", "true");
+  await expect(
+    page.locator('link[rel="icon"][type="image/svg+xml"]'),
+  ).toHaveCount(1);
+});
+
+test("a printed page leaves the sticky header off the paper", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator("body > header")).toBeHidden();
+  await expect(
+    page.getByRole("heading", { name: "M.A.K. Ripon" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "View engineering work" }),
+  ).toHaveCSS("color", "rgb(26, 25, 22)");
+});
+
+test("a lab page lists its sections", async ({ page }) => {
+  await page.goto("/labs/architecture/");
+  const assumptions = page
+    .getByRole("navigation", { name: "On this page" })
+    .getByRole("link", { name: "Assumptions" });
+  const box = await assumptions.boundingBox();
+  expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+  await assumptions.click();
+  await expect(page).toHaveURL(/#assumptions$/);
+  await expect(page.locator("#assumptions-heading")).toHaveCSS(
+    "outline-style",
+    "solid",
+  );
+  await expect(assumptions).toHaveAttribute("aria-current", "true");
+});
+
+test("an empty contact page points at the published record", async ({
+  page,
+}) => {
+  await page.goto("/contact/");
+  const work = page
+    .getByRole("main")
+    .getByRole("link", { name: "Work", exact: true });
+  const box = await work.boundingBox();
+  expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+  await work.click();
+  await expect(page).toHaveURL(/\/projects\/?$/);
+});
+
+test("a section link meets the enhanced target size", async ({ page }) => {
+  await page.goto("/");
+  const link = page.getByRole("link", { name: "Open the project index" });
+  const box = await link.boundingBox();
+  expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+});
+
+test("a narrow lab keeps the decision on the screen", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/labs/experimentation/");
+  await expect(
+    page.getByRole("definition").filter({ hasText: "Below the plan" }),
+  ).toBeVisible();
+  const overflow = await page.evaluate(
+    () =>
+      document.documentElement.scrollWidth -
+      document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
 });
 
 test("skip link targets the main content", async ({ page }) => {
@@ -101,5 +285,7 @@ test("skip link targets the main content", async ({ page }) => {
   const skip = page.getByRole("link", { name: "Skip to content" });
   await expect(skip).toBeFocused();
   await skip.press("Enter");
-  await expect(page.locator("#content")).toBeFocused();
+  const content = page.locator("#content");
+  await expect(content).toBeFocused();
+  await expect(content).toHaveCSS("outline-style", "solid");
 });
