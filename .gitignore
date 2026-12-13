@@ -29,6 +29,23 @@
 /NEXUS_Cursor_Handoff_v2.1.zip
 /NEXUS_CONSOLIDATED_HANDOFF.md
 
+# personal drops at the repo root; project docs stay in docs/, README.md, and AGENTS.md
+/*.md
+!/README.md
+!/AGENTS.md
+/*.pdf
+/*.doc
+/*.docx
+/*.docm
+/*.odt
+/*.rtf
+/*.pages
+/*.xls
+/*.xlsx
+/*.ppt
+/*.pptx
+/*.zip
+
 # misc
 .DS_Store
 *.pem

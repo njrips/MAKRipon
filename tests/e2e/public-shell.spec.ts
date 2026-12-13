@@ -147,13 +147,13 @@ test("automation lab keeps a bounded trace", async ({ page }) => {
 });
 
 test("unknown addresses explain where to go", async ({ page }) => {
-  await page.goto("/missing-page/");
+  await page.goto("/missing-page/", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "This page is not on the site",
   );
   await page.getByRole("link", { name: "Home" }).click();
   await expect(page).toHaveURL(/\/$/);
-  await page.goto("/missing-page/");
+  await page.goto("/missing-page/", { waitUntil: "domcontentloaded" });
   const labs = page
     .getByRole("main")
     .getByRole("link", { name: "Labs", exact: true });
@@ -177,6 +177,43 @@ test("a narrow capability anchor clears the sticky header", async ({
     );
   });
   expect(targetTop).toBeGreaterThanOrEqual(0);
+});
+
+test("the district map opens a lab from the keyboard", async ({ page }) => {
+  await page.goto("/capabilities/");
+  await expect(page.getByText("District map", { exact: true })).toBeVisible();
+  const systems = page.getByRole("link", {
+    name: "Systems Architecture. Open the architecture lab",
+  });
+  await systems.focus();
+  await expect(systems).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/labs\/architecture\/?$/);
+});
+
+test("a narrow district map keeps labels on the screen", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/capabilities/");
+  await expect(page.getByText("District map")).toBeVisible();
+  const overflow = await page.evaluate(
+    () =>
+      document.documentElement.scrollWidth -
+      document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});
+
+test("reduced motion leaves district labels fully visible", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/capabilities/");
+  const opacity = await page.evaluate(() => {
+    const node = document.querySelector(".district-map-node");
+    if (!node) return -1;
+    return Number.parseFloat(getComputedStyle(node).opacity);
+  });
+  expect(opacity).toBe(1);
 });
 
 test("menus name the current page", async ({ page }) => {

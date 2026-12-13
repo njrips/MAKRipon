@@ -19,6 +19,7 @@ Written 7 December 2026. This is the build order. It does not invent a name, emp
 - Each lab page lists its headings and jumps to them. A standalone link, including the routes on the contact page, is 44px tall. A lab row and a published study title use the whole row as the hit area.
 - The homepage shows the approved name, role, and email. The career record lists the seven roles from the 4 November 2022 resume. EchoLogyx has no printed end date, so the page leaves it open. Outcome counts stay off. The homepage JSON-LD adds a Person record with the same name, role, and email a reader can see.
 - The work index lists the nine parts a published study must contain, from the product brief. An empty decision archive lists the record shape from the content model, and a published record renders constraints, options, trade-offs, consequences, evidence, and a retrospective when those fields exist. Each district on the capability index links to the lab, the work index, the career record, or the decision archive named in the brief.
+- The capability index shows a labeled SVG district map whose links match those district actions. A short text list under the figure keeps the same facts available without the drawing. Any map motion is compositor-only, gated by reduced-motion preference and scroll-timeline support, and never starts from hidden text.
 
 ## Blocked on the owner
 

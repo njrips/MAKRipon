@@ -117,6 +117,36 @@ li:target > h2 {
   }
 }
 
+.district-map-node {
+  opacity: 1;
+  transform: none;
+}
+
+.district-map-node:focus-visible path {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes district-map-rise {
+      from {
+        transform: translateY(0.5rem);
+      }
+
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    .district-map-node {
+      animation: district-map-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

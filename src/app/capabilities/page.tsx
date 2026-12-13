@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DistrictMap } from "@/components/content/DistrictMap";
 import { PageIntro } from "@/components/content/PageIntro";
 import { Main } from "@/components/layout/Main";
 import { site } from "@/content/site";
@@ -31,6 +32,7 @@ export default function CapabilitiesPage() {
         lede="These areas describe kinds of problems. A technology mention inside one of them is not a claim of equal depth."
       />
       <div className="mx-auto w-full max-w-5xl px-6">
+        <DistrictMap districts={site.districts} actions={districtActions} />
         <ol className="grid gap-px bg-line sm:grid-cols-2">
           {site.districts.map((district, index) => {
             const action = districtActions[district.id];

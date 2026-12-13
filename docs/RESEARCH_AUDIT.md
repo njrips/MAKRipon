@@ -68,8 +68,13 @@ The root `loading.tsx` boundary was removed. On the static export it rendered â€
 
 On 8 December 2026 the owner approved the public name M.A.K. Ripon, the role Software Engineer, the email njrips@gmail.com, and the seven roles printed on the 4 November 2022 resume. EchoLogyx stays open because that resume prints the end as DATE. Phone, home address, date of birth, marital status, and outcome counts stay unpublished. `npm view next version` is still 16.5.1.
 
+## Tenth pass
+
+Checked 13 December 2026. Scroll-driven CSS animations are Baseline newly available since 27 October 2026. The capability index gains a labeled SVG district map whose links match the district cards. Motion on that map is limited to `transform` under `prefers-reduced-motion: no-preference` and `@supports` for `animation-timeline: view()`. Labels stay at full opacity by default. `npm view next version` still returns 16.5.1. The [15 December 2026 security release](https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026) is not published yet, so the pin stays.
+
 ## Not upgraded
 
 - TypeScript 7. The ESLint config peer range stops before 6.1.
 - React Three Fiber 10. Its default renderer is WebGPU. Fiber 9 stays the later choice.
 - vinext / OpenNext. The site is a static export.
+- Next.js beyond 16.5.1 until the patched 16.5 security release ships.

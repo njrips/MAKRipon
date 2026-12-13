@@ -120,4 +120,5 @@ export type Project = z.infer<typeof projectSchema>;
 export type Evidence = z.infer<typeof evidenceSchema>;
 export type Experience = z.infer<typeof experienceSchema>;
 export type Decision = z.infer<typeof decisionSchema>;
+export type District = z.infer<typeof districtSchema>;
 export type CatalogEntry = z.infer<typeof catalogEntrySchema>;
