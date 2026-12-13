@@ -17,6 +17,7 @@ export default function AutomationLabPage() {
         eyebrow="Synthetic model"
         title="Automation lab"
         lede="A check or a condition can stop an event, a retry can run out, and a successful call can still wait for a person."
+        mark="automation"
       />
       <AutomationExamples />
     </Main>

@@ -30,6 +30,26 @@
     sans-serif;
 }
 
+@view-transition {
+  navigation: auto;
+}
+
+.brand-mark {
+  background-color: currentColor;
+  -webkit-mask-image: url("/brand/mark.png");
+  mask-image: url("/brand/mark.png");
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.site-mark {
+  view-transition-name: site-mark;
+}
+
 html {
   color-scheme: light;
   /* The sticky header wraps to 165px at 320px wide. Keep jumped targets below it. */
@@ -72,8 +92,17 @@ body > header :focus-visible,
 .site-hero :focus-visible,
 .page-mast :focus-visible,
 footer :focus-visible,
+.universe-stage :focus-visible,
 .universe-option[aria-selected="true"]:focus-visible {
   outline-color: var(--header-text);
+}
+
+.district-stage {
+  view-transition-name: district-stage;
+}
+
+.universe-stage .universe-option[aria-selected="true"]:focus-visible {
+  outline-color: var(--focus);
 }
 
 .site-hero {
@@ -120,6 +149,46 @@ footer :focus-visible,
   color: #d4cfc4;
 }
 
+.field-ledger {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 2.75rem,
+    rgb(217 211 199 / 0.85) 2.75rem,
+    rgb(217 211 199 / 0.85) calc(2.75rem + 1px)
+  );
+}
+
+.field-grid {
+  background-image:
+    linear-gradient(to right, rgb(26 25 22 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(26 25 22 / 0.05) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+}
+
+.field-close {
+  background-image: linear-gradient(
+    to bottom,
+    transparent,
+    rgb(29 78 58 / 0.08)
+  );
+}
+
+.page-mast {
+  background-image:
+    radial-gradient(
+      ellipse 55% 80% at 100% 0%,
+      rgb(29 78 58 / 0.5),
+      transparent 60%
+    ),
+    linear-gradient(to right, rgb(247 245 240 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(247 245 240 / 0.07) 1px, transparent 1px);
+  background-size:
+    auto,
+    3rem 3rem,
+    3rem 3rem;
+}
+
 .skip-link {
   position: absolute;
   left: 1rem;
@@ -144,6 +213,10 @@ li:target > h2 {
 }
 
 @media print {
+  .capability-record[hidden] {
+    display: block !important;
+  }
+
   .skip-link,
   body > header,
   footer nav,
@@ -151,8 +224,19 @@ li:target > h2 {
     display: none;
   }
 
+  .home-frame {
+    display: block;
+  }
+
+  .home-index {
+    display: none;
+  }
+
   body,
   .site-hero,
+  .field-ledger,
+  .field-grid,
+  .field-close,
   .page-mast,
   footer,
   .district-map-field {
@@ -161,7 +245,9 @@ li:target > h2 {
     background-image: none !important;
   }
 
-  .site-hero-corners {
+  .site-hero-corners,
+  .portrait-wash,
+  .portrait-band {
     display: none;
   }
 
@@ -234,15 +320,37 @@ li:target > h2 {
       }
     }
 
-    .district-map-node {
+    .district-map-node,
+    .section-rise,
+    .approach-step {
       animation: district-map-rise linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 30%;
+    }
+
+    .approach-step:nth-child(2) {
+      animation-range: entry 4% cover 34%;
+    }
+
+    .approach-step:nth-child(3) {
+      animation-range: entry 8% cover 38%;
+    }
+
+    .approach-step:nth-child(4) {
+      animation-range: entry 12% cover 40%;
+    }
+
+    .approach-step:nth-child(5) {
+      animation-range: entry 16% cover 40%;
     }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
   *,
   *::before,
   *::after {

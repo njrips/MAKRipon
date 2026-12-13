@@ -22,6 +22,7 @@ const links = [
   { href: "/projects", label: "Work" },
   { href: "/experience", label: "Experience" },
   { href: "/capabilities", label: "Capabilities" },
+  { href: "/cv", label: "CV" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -30,24 +31,16 @@ export function SiteHeader({ brand }: { brand: string }) {
 
   return (
     <header className="sticky top-0 z-10 border-b border-white/10 bg-header text-header-text">
-      <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-6 py-3">
+      <div className="mx-auto flex w-full max-w-[76rem] flex-wrap items-center justify-between gap-x-6 gap-y-1 px-6 py-3">
         <Link
           href="/"
           aria-current={navigationCurrent(pathname, "/")}
           className={markClass(navigationCurrent(pathname, "/"))}
         >
-          <svg
-            viewBox="0 0 32 32"
-            className="h-5 w-5 shrink-0"
+          <span
+            className="brand-mark site-mark inline-block h-8 w-8 shrink-0"
             aria-hidden="true"
-          >
-            <path
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.75"
-              d="M16 4.5 26.5 10.5v11L16 27.5 5.5 21.5v-11Z"
-            />
-          </svg>
+          />
           {brand}
         </Link>
         <nav aria-label="Primary">

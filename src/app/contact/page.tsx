@@ -2,15 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactAddress } from "@/components/content/ContactAddress";
 import { PageIntro } from "@/components/content/PageIntro";
+import { SectionMark } from "@/components/content/SectionMark";
 import { Main } from "@/components/layout/Main";
 import { site } from "@/content/site";
 
 const routes = [
-  { href: "/projects", label: "Work" },
-  { href: "/experience", label: "Experience" },
-  { href: "/capabilities", label: "Capabilities" },
-  { href: "/decisions", label: "Decisions" },
-  { href: "/labs", label: "Labs" },
+  { href: "/projects", label: "Work", mark: "work" },
+  { href: "/experience", label: "Experience", mark: "experience" },
+  { href: "/capabilities", label: "Capabilities", mark: "capabilities" },
+  { href: "/decisions", label: "Decisions", mark: "decisions" },
+  { href: "/labs", label: "Labs", mark: "labs" },
 ];
 
 export const metadata: Metadata = {
@@ -26,8 +27,9 @@ export default function ContactPage() {
         eyebrow="Reach"
         title="Contact"
         lede="This page does not collect messages. A static site has no server to receive them."
+        mark="contact"
       />
-      <div className="mx-auto w-full max-w-5xl px-6">
+      <div className="field-close mx-auto w-full max-w-[76rem] px-6 py-10">
         {site.profile.contact ? (
           <ContactAddress contact={site.profile.contact} />
         ) : (
@@ -46,8 +48,9 @@ export default function ContactPage() {
             <li key={route.href}>
               <Link
                 href={route.href}
-                className="inline-flex min-h-11 items-center text-ink underline underline-offset-4"
+                className="inline-flex min-h-11 items-center gap-2 text-ink underline underline-offset-4"
               >
+                <SectionMark id={route.mark} />
                 {route.label}
               </Link>
             </li>

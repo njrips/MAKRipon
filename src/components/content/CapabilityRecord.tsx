@@ -1,0 +1,117 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
+import type { KeyboardEvent } from "react";
+import Link from "next/link";
+import { DistrictSilhouette } from "@/components/content/DistrictSilhouette";
+import type { District } from "@/schemas/content";
+
+type DistrictAction = { href: string; label: string };
+
+function subscribe(onChange: () => void) {
+  window.addEventListener("hashchange", onChange);
+  return () => window.removeEventListener("hashchange", onChange);
+}
+
+function currentHash() {
+  return window.location.hash.replace(/^#/, "");
+}
+
+export function CapabilityRecord({
+  districts,
+  actions,
+}: {
+  districts: readonly District[];
+  actions: Record<string, DistrictAction>;
+}) {
+  const hash = useSyncExternalStore(subscribe, currentHash, () => "");
+  const selectedId = districts.some((district) => district.id === hash)
+    ? hash
+    : (districts[0]?.id ?? "");
+
+  function onListKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    const ids = districts.map((district) => district.id);
+    const index = ids.indexOf(selectedId);
+    const next =
+      event.key === "ArrowDown" || event.key === "ArrowRight"
+        ? ids[(index + 1) % ids.length]
+        : event.key === "ArrowUp" || event.key === "ArrowLeft"
+          ? ids[(index - 1 + ids.length) % ids.length]
+          : event.key === "Home"
+            ? ids[0]
+            : event.key === "End"
+              ? ids[ids.length - 1]
+              : undefined;
+    if (!next) return;
+    event.preventDefault();
+    if (next === selectedId) return;
+    window.location.hash = next;
+    document.getElementById(`capability-option-${next}`)?.focus();
+  }
+
+  return (
+    <div className="min-w-0">
+      <div
+        role="listbox"
+        aria-label="Districts"
+        className="grid gap-1"
+        onKeyDown={onListKeyDown}
+      >
+        {districts.map((district) => {
+          const current = district.id === selectedId;
+          return (
+            <a
+              key={district.id}
+              id={`capability-option-${district.id}`}
+              href={`#${district.id}`}
+              role="option"
+              aria-selected={current}
+              tabIndex={current ? 0 : -1}
+              className={[
+                "universe-option inline-flex min-h-11 items-center px-3 text-left text-sm",
+                current ? "bg-header text-header-text" : "text-ink",
+              ].join(" ")}
+            >
+              {district.name}
+            </a>
+          );
+        })}
+      </div>
+      <div className="capability-set">
+        {districts.map((district) => {
+          const action = actions[district.id];
+          return (
+            <section
+              key={district.id}
+              id={district.id}
+              hidden={district.id !== selectedId}
+              className="capability-record mt-6 border-t border-line pt-6"
+              aria-labelledby={`${district.id}-title`}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <h2
+                  id={`${district.id}-title`}
+                  className="text-2xl font-semibold tracking-tight"
+                >
+                  {district.name}
+                </h2>
+                <DistrictSilhouette id={district.id} />
+              </div>
+              <p className="mt-3 max-w-xl text-muted">{district.summary}</p>
+              {action ? (
+                <p className="mt-4">
+                  <Link
+                    href={action.href}
+                    className="inline-flex min-h-11 items-center text-sm text-ink underline underline-offset-4"
+                  >
+                    {action.label}
+                  </Link>
+                </p>
+              ) : null}
+            </section>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

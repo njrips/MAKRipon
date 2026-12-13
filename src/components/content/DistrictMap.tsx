@@ -26,10 +26,15 @@ export function DistrictMap({
   districts,
   actions,
   variant = "panel",
+  linkMode = "route",
+  note,
 }: {
   districts: readonly District[];
   actions: Record<string, DistrictAction>;
   variant?: "panel" | "stage";
+  /** `record` keeps the visitor on this page and shows the matching district. */
+  linkMode?: "route" | "record";
+  note?: string;
 }) {
   const entries = districts.flatMap((district) => {
     const layout = districtLayouts[district.id];
@@ -65,9 +70,12 @@ export function DistrictMap({
             : "mt-2 max-w-2xl text-sm text-muted"
         }
       >
-        {stage
-          ? "Each shape opens that district. The cards further down name the same six areas."
-          : "Six problem areas around Nexus Core. Each shape opens the same route as the card below. Shape, label, and position identify a district; color alone does not."}
+        {note ??
+          (stage
+            ? "Each shape opens that district. The cards further down name the same six areas."
+            : linkMode === "record"
+              ? "Each shape shows that district in the record. Shape, label, and position identify a district; color alone does not."
+              : "Six problem areas around Nexus Core. Each shape opens the same route as the card below. Shape, label, and position identify a district; color alone does not.")}
       </p>
       <div
         className={
@@ -108,9 +116,13 @@ export function DistrictMap({
           {entries.map(({ district, layout, action }) => (
             <a
               key={district.id}
-              href={action.href}
+              href={linkMode === "record" ? `#${district.id}` : action.href}
               className="district-map-node focus:outline-none"
-              aria-label={`${district.name}. ${action.label}`}
+              aria-label={
+                linkMode === "record"
+                  ? `${district.name}. Show this record`
+                  : `${district.name}. ${action.label}`
+              }
             >
               <g transform={`translate(${layout.x} ${layout.y})`}>
                 <path
@@ -131,7 +143,7 @@ export function DistrictMap({
           ))}
         </svg>
       </div>
-      {stage ? null : (
+      {stage || linkMode === "record" ? null : (
         <ol className="mt-6 grid gap-2 text-sm sm:grid-cols-2">
           {entries.map(({ district, action }, index) => (
             <li

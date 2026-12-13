@@ -2,16 +2,17 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { SectionMark } from "@/components/content/SectionMark";
 import { navigationCurrent } from "@/lib/navigation/current";
 
 const links = [
-  { href: "/projects", label: "Work" },
-  { href: "/experience", label: "Experience" },
-  { href: "/capabilities", label: "Capabilities" },
-  { href: "/decisions", label: "Decisions" },
-  { href: "/labs", label: "Labs" },
-  { href: "/#approach", label: "Approach" },
-  { href: "/contact", label: "Contact" },
+  { href: "/projects", label: "Work", mark: "work" },
+  { href: "/experience", label: "Experience", mark: "experience" },
+  { href: "/capabilities", label: "Capabilities", mark: "capabilities" },
+  { href: "/decisions", label: "Decisions", mark: "decisions" },
+  { href: "/labs", label: "Labs", mark: "labs" },
+  { href: "/#approach", label: "Approach", mark: "approach" },
+  { href: "/contact", label: "Contact", mark: "contact" },
 ];
 
 export function SiteFooter({ brand }: { brand: string }) {
@@ -19,9 +20,15 @@ export function SiteFooter({ brand }: { brand: string }) {
 
   return (
     <footer className="mt-auto border-t border-white/10 bg-header text-header-text">
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-6 py-8 text-sm sm:flex-row sm:items-end sm:justify-between">
+      <div className="mx-auto flex w-full max-w-[76rem] flex-col gap-6 px-6 py-8 text-sm sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-medium">{brand}</p>
+          <p className="flex items-center gap-2 font-medium">
+            <span
+              className="brand-mark inline-block h-8 w-8 shrink-0"
+              aria-hidden="true"
+            />
+            {brand}
+          </p>
           <p className="site-hero-quiet mt-2 max-w-md">
             The engineering universe is optional. These pages are the record.
           </p>
@@ -37,10 +44,11 @@ export function SiteFooter({ brand }: { brand: string }) {
                       href={link.href}
                       aria-current={current}
                       className={[
-                        "inline-flex min-h-11 items-center text-header-text underline-offset-4 decoration-2",
+                        "inline-flex min-h-11 items-center gap-2 text-header-text underline-offset-4 decoration-2",
                         current ? "underline" : "hover:underline",
                       ].join(" ")}
                     >
+                      <SectionMark id={link.mark} />
                       {link.label}
                     </Link>
                   </li>

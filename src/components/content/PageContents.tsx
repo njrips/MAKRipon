@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { SectionMark } from "@/components/content/SectionMark";
 
 const homeSections = [
   { id: "evidence", label: "Verified proof" },
@@ -14,8 +15,10 @@ const homeSections = [
 
 export function PageContents({
   sections = homeSections,
+  rail = false,
 }: {
   sections?: readonly { id: string; label: string }[];
+  rail?: boolean;
 }) {
   const [active, setActive] = useState<string | null>(null);
 
@@ -58,9 +61,17 @@ export function PageContents({
   }, [sections]);
 
   return (
-    <nav aria-label="On this page" className="mt-10">
+    <nav
+      aria-label="On this page"
+      className={rail ? "lg:sticky lg:top-[5.5rem]" : "mt-10"}
+    >
       <p className="text-sm font-medium">On this page</p>
-      <ol className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+      <ol
+        className={[
+          "mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm",
+          rail ? "lg:flex-col lg:gap-0" : "",
+        ].join(" ")}
+      >
         {sections.map((section) => {
           const current = active === section.id;
           return (
@@ -69,11 +80,12 @@ export function PageContents({
                 href={`#${section.id}`}
                 aria-current={current ? "true" : undefined}
                 className={[
-                  "inline-flex min-h-11 items-center text-ink underline-offset-4 decoration-2",
+                  "inline-flex min-h-11 items-center gap-2 text-ink underline-offset-4 decoration-2",
                   current ? "underline" : "hover:underline",
                 ].join(" ")}
                 onClick={() => setActive(section.id)}
               >
+                <SectionMark id={section.id} />
                 {section.label}
               </a>
             </li>

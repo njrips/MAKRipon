@@ -7,6 +7,9 @@ test("recruiter can read the public shell without invented history", async ({
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "M.A.K. Ripon",
   );
+  await expect(
+    page.getByRole("img", { name: "Portrait of M.A.K. Ripon" }),
+  ).toBeVisible();
   await expect(page.getByText("Software Engineer").first()).toBeVisible();
   await expect(
     page.getByText("I engineer complex ideas into practical digital systems."),
@@ -44,8 +47,9 @@ test("recruiter can read the public shell without invented history", async ({
     .getByRole("link", { name: "Capabilities" })
     .click();
   await expect(page).toHaveURL(/\/capabilities\/?$/);
+  await expect(page.getByRole("heading", { name: "Nexus Core" })).toBeVisible();
   await expect(
-    page.getByRole("heading", { name: "Systems Architecture" }),
+    page.getByRole("option", { name: "Systems Architecture" }),
   ).toBeVisible();
 
   await page
@@ -56,6 +60,45 @@ test("recruiter can read the public shell without invented history", async ({
   await expect(
     page.getByRole("link", { name: "njrips@gmail.com" }),
   ).toHaveAttribute("href", "mailto:njrips@gmail.com");
+});
+
+test("the CV repeats the published roles and leaves private facts off", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const cv = page
+    .getByRole("navigation", { name: "Primary" })
+    .getByRole("link", { name: "CV", exact: true });
+  await cv.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/cv\/?$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("CV");
+  await expect(page.getByText("EchoLogyx LTD")).toBeVisible();
+  await expect(page.getByText("2021-08 — Open")).toBeVisible();
+  const text = await page.locator("main").innerText();
+  expect(text).not.toContain("1911");
+  expect(text).not.toContain("Uttara");
+  expect(text).not.toMatch(/1\s+December\s+1991|1991-12-01|December 1, 1991/i);
+});
+
+test("a narrow CV page stays on the screen", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/cv/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("CV");
+  const measure = await page.evaluate(() => {
+    const header = document.querySelector("body > header");
+    return {
+      overflow:
+        document.documentElement.scrollWidth -
+        document.documentElement.clientWidth,
+      header: header?.getBoundingClientRect().height ?? 0,
+      padding: Number.parseFloat(
+        getComputedStyle(document.documentElement).scrollPaddingTop,
+      ),
+    };
+  });
+  expect(measure.overflow).toBeLessThanOrEqual(1);
+  expect(measure.padding).toBeGreaterThanOrEqual(measure.header);
 });
 
 test("decision archive stays empty until a record is approved", async ({
@@ -200,16 +243,69 @@ test("a narrow capability anchor clears the sticky header", async ({
   expect(targetTop).toBeGreaterThanOrEqual(0);
 });
 
-test("the district map opens a lab from the keyboard", async ({ page }) => {
+test("the district map selects a record before the lab", async ({ page }) => {
   await page.goto("/capabilities/");
   await expect(page.getByText("District map", { exact: true })).toBeVisible();
   const systems = page.getByRole("link", {
-    name: "Systems Architecture. Open the architecture lab",
+    name: "Systems Architecture. Show this record",
   });
   await systems.focus();
   await expect(systems).toBeFocused();
   await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/capabilities\/#systems$/);
+  const lab = page.locator("#systems").getByRole("link", {
+    name: "Open the architecture lab",
+  });
+  await expect(lab).toBeVisible();
+  await lab.focus();
+  await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/labs\/architecture\/?$/);
+});
+
+test("the capability list selects a record from the keyboard", async ({
+  page,
+}) => {
+  await page.goto("/capabilities/");
+  const list = page.getByRole("listbox", { name: "Districts" });
+  await list.getByRole("option", { name: "Nexus Core" }).focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(page).toHaveURL(/\/capabilities\/#systems$/);
+  await expect(page.locator("#systems")).toBeVisible();
+  const lab = page.locator("#systems").getByRole("link", {
+    name: "Open the architecture lab",
+  });
+  await lab.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/labs\/architecture\/?$/);
+});
+
+test("reduced motion still shows the next page", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page
+    .getByRole("navigation", { name: "Primary" })
+    .getByRole("link", { name: "Experience" })
+    .click();
+  await expect(page).toHaveURL(/\/experience\/?$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Experience",
+  );
+  await expect(page.getByText("EchoLogyx LTD")).toBeVisible();
+});
+
+test("a narrow experience page and architecture lab stay on the screen", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  for (const path of ["/experience/", "/labs/architecture/"]) {
+    await page.goto(path);
+    const overflow = await page.evaluate(
+      () =>
+        document.documentElement.scrollWidth -
+        document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(1);
+  }
 });
 
 test("a narrow district map keeps labels on the screen", async ({ page }) => {
@@ -379,6 +475,38 @@ test("the universe fallback keeps every district on the keyboard path", async ({
   await expect(page).toHaveURL(/\/labs\/architecture\/?$/);
 });
 
+test("a district hash opens that record", async ({ page }) => {
+  await page.goto("/universe/#systems");
+  const record = page.getByRole("region", { name: "District record" });
+  await expect(
+    record.getByRole("heading", { name: "Systems Architecture" }),
+  ).toBeVisible();
+  await page.goto("/universe/#missing");
+  await expect(
+    record.getByRole("heading", { name: "Nexus Core" }),
+  ).toBeVisible();
+});
+
+test("the district reading waits to be started", async ({ page }) => {
+  await page.goto("/universe/");
+  await expect(
+    page.getByRole("button", { name: "Read the districts" }),
+  ).toBeVisible();
+  await expect(page).not.toHaveURL(/#/);
+});
+
+test("reduced motion steps one district", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/universe/");
+  await page.getByRole("button", { name: "Read the districts" }).click();
+  await expect(page).toHaveURL(/#systems$/);
+  const record = page.getByRole("region", { name: "District record" });
+  await expect(
+    record.getByRole("heading", { name: "Systems Architecture" }),
+  ).toBeVisible();
+  await expect(page.getByRole("button", { name: "Stop" })).toHaveCount(0);
+});
+
 test("reduced motion leaves the universe record readable", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/universe/");
@@ -414,6 +542,7 @@ test("the homepage does not load the universe canvas", async ({ page }) => {
     const response = await page.request.get(source);
     const body = await response.text();
     expect(body).not.toContain("WebGLRenderer");
+    expect(body).not.toContain("WebGPURenderer");
   }
 });
 

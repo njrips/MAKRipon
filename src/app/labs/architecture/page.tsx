@@ -17,6 +17,7 @@ export default function ArchitectureLabPage() {
         eyebrow="Synthetic model"
         title="Architecture lab"
         lede="Demand either waits in a queue or is rejected when workers cannot keep up. The figures below are calculated from fixed examples."
+        mark="architecture"
       />
       <ArchitectureExamples />
     </Main>

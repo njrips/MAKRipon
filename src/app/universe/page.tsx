@@ -32,6 +32,7 @@ export default function UniversePage() {
         eyebrow="Optional"
         title="Universe"
         lede="A spatial view of the same six districts. The list is the record, and it stays available when the scene cannot load."
+        mark="universe"
       />
       <UniverseStage districts={districts} />
     </Main>

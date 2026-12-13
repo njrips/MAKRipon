@@ -2,7 +2,30 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { EdgesGeometry, ExtrudeGeometry, Shape, Vector3 } from "three";
+import {
+  BufferGeometry,
+  CircleGeometry,
+  EdgesGeometry,
+  ExtrudeGeometry,
+  Fog,
+  LineBasicMaterial,
+  MeshBasicMaterial,
+  MeshStandardMaterial,
+  PlaneGeometry,
+  Shape,
+  Vector3,
+} from "three";
+import { MeshStandardNodeMaterial } from "three/webgpu";
+import {
+  abs,
+  color,
+  dot,
+  mix,
+  normalView,
+  oneMinus,
+  positionViewDirection,
+  pow,
+} from "three/tsl";
 import {
   DISTRICT_SCALE,
   districtLayouts,
@@ -12,15 +35,16 @@ import {
 
 const overviewPosition: [number, number, number] = [0, 1.4, 15];
 const overviewLook: [number, number, number] = [0, 0.7, 0];
+const lightHome = new Vector3(4, 6, 5);
 
 function SceneGuards({ onLost }: { onLost: () => void }) {
-  const gl = useThree((state) => state.gl);
+  const renderer = useThree((state) => state.renderer);
   const camera = useThree((state) => state.camera);
   const invalidate = useThree((state) => state.invalidate);
   const setFrameloop = useThree((state) => state.setFrameloop);
 
   useEffect(() => {
-    gl.setClearColor("#141311");
+    renderer.setClearColor("#141311");
     camera.lookAt(...overviewLook);
     invalidate();
 
@@ -32,14 +56,22 @@ function SceneGuards({ onLost }: { onLost: () => void }) {
       setFrameloop(document.hidden ? "never" : "demand");
       if (!document.hidden) invalidate();
     };
+    const previousLost = renderer.onDeviceLost.bind(renderer);
+    // WebGPU reports device loss through this callback. There is no event to subscribe to.
+    // eslint-disable-next-line react-hooks/immutability -- the renderer owns this hook
+    renderer.onDeviceLost = (info) => {
+      previousLost(info);
+      onLost();
+    };
 
-    gl.domElement.addEventListener("webglcontextlost", lost);
+    renderer.domElement.addEventListener("webglcontextlost", lost);
     document.addEventListener("visibilitychange", onVisibility);
     return () => {
-      gl.domElement.removeEventListener("webglcontextlost", lost);
+      renderer.onDeviceLost = previousLost;
+      renderer.domElement.removeEventListener("webglcontextlost", lost);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [camera, gl, invalidate, onLost, setFrameloop]);
+  }, [camera, invalidate, onLost, renderer, setFrameloop]);
 
   return null;
 }
@@ -47,15 +79,22 @@ function SceneGuards({ onLost }: { onLost: () => void }) {
 function CameraRig({
   focus,
   calm,
+  onArrive,
 }: {
   focus: [number, number, number] | null;
   calm: boolean;
+  onArrive: () => void;
 }) {
   const camera = useThree((state) => state.camera);
   const invalidate = useThree((state) => state.invalidate);
   const goal = useRef(new Vector3(...overviewPosition));
   const look = useRef(new Vector3(...overviewLook));
   const animating = useRef(false);
+  const arrive = useRef(onArrive);
+
+  useEffect(() => {
+    arrive.current = onArrive;
+  }, [onArrive]);
 
   useEffect(() => {
     if (focus) {
@@ -71,6 +110,7 @@ function CameraRig({
       camera.lookAt(look.current);
       animating.current = false;
       invalidate();
+      if (focus) arrive.current();
       return;
     }
 
@@ -86,12 +126,82 @@ function CameraRig({
       camera.position.copy(goal.current);
       camera.lookAt(look.current);
       animating.current = false;
+      if (focus) arrive.current();
       return;
     }
     invalidate();
   });
 
   return null;
+}
+
+function SelectionLight({
+  focus,
+  calm,
+}: {
+  focus: [number, number, number] | null;
+  calm: boolean;
+}) {
+  const invalidate = useThree((state) => state.invalidate);
+  const light = useRef<import("three").DirectionalLight>(null);
+  const goal = useRef(lightHome.clone());
+  const animating = useRef(false);
+
+  useEffect(() => {
+    if (focus) goal.current.set(focus[0] + 2, focus[1] + 4, focus[2] + 3);
+    else goal.current.copy(lightHome);
+
+    const current = light.current;
+    if (!current) return;
+    if (calm) {
+      current.position.copy(goal.current);
+      animating.current = false;
+      invalidate();
+      return;
+    }
+    animating.current = true;
+    invalidate();
+  }, [calm, focus, invalidate]);
+
+  useFrame(() => {
+    const current = light.current;
+    if (!animating.current || !current) return;
+    current.position.lerp(goal.current, 0.18);
+    if (current.position.distanceTo(goal.current) < 0.02) {
+      current.position.copy(goal.current);
+      animating.current = false;
+      return;
+    }
+    invalidate();
+  });
+
+  return <directionalLight ref={light} position={[4, 6, 5]} intensity={1.15} />;
+}
+
+function useSolid(selected: boolean) {
+  const material = useMemo(() => {
+    if (!selected) {
+      return new MeshStandardMaterial({
+        color: "#1d4e3a",
+        roughness: 0.72,
+        metalness: 0.04,
+      });
+    }
+    const node = new MeshStandardNodeMaterial({
+      color: "#1d4e3a",
+      roughness: 0.55,
+      metalness: 0.08,
+    });
+    const rim = pow(oneMinus(abs(dot(normalView, positionViewDirection))), 2.2);
+    node.emissiveNode = mix(color("#14382c"), color("#f7f5f0"), rim);
+    return node;
+  }, [selected]);
+
+  useEffect(() => {
+    return () => material.dispose();
+  }, [material]);
+
+  return material;
 }
 
 function DistrictMesh({
@@ -104,6 +214,7 @@ function DistrictMesh({
   onSelect: (id: string) => void;
 }) {
   const layout = districtLayouts[id];
+  const material = useSolid(selected);
   const geometry = useMemo(() => {
     const points = silhouettePoints(layout?.path ?? "");
     const shape = new Shape();
@@ -114,7 +225,10 @@ function DistrictMesh({
     });
     const extruded = new ExtrudeGeometry(shape, {
       depth: 12,
-      bevelEnabled: false,
+      bevelEnabled: true,
+      bevelThickness: 2,
+      bevelSize: 1,
+      bevelSegments: 1,
     });
     extruded.computeVertexNormals();
     return extruded;
@@ -135,21 +249,113 @@ function DistrictMesh({
     <group position={[x, y, selected ? z + 0.12 : z]} scale={DISTRICT_SCALE}>
       <mesh
         geometry={geometry}
+        material={material}
         onClick={(event) => {
           event.stopPropagation();
           onSelect(id);
         }}
-      >
-        <meshStandardMaterial
-          color="#1d4e3a"
-          roughness={0.72}
-          metalness={0.04}
-        />
-      </mesh>
+      />
       <lineSegments geometry={edges} scale={selected ? 1.06 : 1}>
         <lineBasicMaterial color={selected ? "#f7f5f0" : "#d4cfc4"} />
       </lineSegments>
     </group>
+  );
+}
+
+function ContactDisc({ id, selected }: { id: string; selected: boolean }) {
+  const layout = districtLayouts[id];
+  const geometry = useMemo(
+    () => new CircleGeometry(selected ? 1.45 : 1.1, 24),
+    [selected],
+  );
+  const material = useMemo(
+    () => new MeshBasicMaterial({ color: "#0e0d0c" }),
+    [],
+  );
+
+  useEffect(() => {
+    return () => {
+      geometry.dispose();
+      material.dispose();
+    };
+  }, [geometry, material]);
+
+  if (!layout) return null;
+  const [x, , z] = districtWorld(layout.x, layout.y);
+
+  return (
+    <mesh
+      geometry={geometry}
+      material={material}
+      position={[x, -2.55, z]}
+      rotation={[-Math.PI / 2, 0, 0]}
+    />
+  );
+}
+
+function CoreLinks({ ids }: { ids: readonly string[] }) {
+  const geometry = useMemo(() => {
+    const core = districtLayouts.core;
+    if (!core) return null;
+    const origin = new Vector3(...districtWorld(core.x, core.y));
+    const points: Vector3[] = [];
+    for (const id of ids) {
+      if (id === "core") continue;
+      const layout = districtLayouts[id];
+      if (!layout) continue;
+      points.push(
+        origin.clone(),
+        new Vector3(...districtWorld(layout.x, layout.y)),
+      );
+    }
+    return new BufferGeometry().setFromPoints(points);
+  }, [ids]);
+  const material = useMemo(
+    () =>
+      new LineBasicMaterial({
+        color: "#d4cfc4",
+        transparent: true,
+        opacity: 0.45,
+      }),
+    [],
+  );
+
+  useEffect(() => {
+    return () => {
+      geometry?.dispose();
+      material.dispose();
+    };
+  }, [geometry, material]);
+
+  if (!geometry) return null;
+  return <lineSegments geometry={geometry} material={material} />;
+}
+
+function Ground() {
+  const geometry = useMemo(() => new PlaneGeometry(20, 20), []);
+  const material = useMemo(
+    () =>
+      new MeshStandardMaterial({
+        color: "#0e0d0c",
+        roughness: 1,
+        metalness: 0,
+      }),
+    [],
+  );
+  useEffect(() => {
+    return () => {
+      geometry.dispose();
+      material.dispose();
+    };
+  }, [geometry, material]);
+
+  return (
+    <mesh
+      geometry={geometry}
+      material={material}
+      position={[0, -2.6, 0]}
+      rotation={[-Math.PI / 2, 0, 0]}
+    />
   );
 }
 
@@ -160,6 +366,7 @@ export type UniverseCanvasProps = {
   calm: boolean;
   onSelect: (id: string) => void;
   onContextLost: () => void;
+  onArrive: () => void;
 };
 
 export function UniverseCanvas({
@@ -169,6 +376,7 @@ export function UniverseCanvas({
   calm,
   onSelect,
   onContextLost,
+  onArrive,
 }: UniverseCanvasProps) {
   const framed = framedId ? districtLayouts[framedId] : undefined;
   const focus = useMemo(
@@ -176,6 +384,7 @@ export function UniverseCanvas({
     [framed],
   );
   const frame = useRef<HTMLDivElement>(null);
+  const fog = useMemo(() => new Fog("#141311", 8, 22), []);
 
   useEffect(() => {
     const canvas = frame.current?.querySelector("canvas");
@@ -183,22 +392,28 @@ export function UniverseCanvas({
   }, []);
 
   return (
-    <div
-      ref={frame}
-      className="aspect-[640/468] w-full bg-header"
-      aria-hidden="true"
-    >
+    <div ref={frame} className="h-full w-full bg-header" aria-hidden="true">
       <Canvas
         className="h-full w-full"
         frameloop="demand"
         dpr={[1, 1.5]}
         camera={{ position: overviewPosition, fov: 35 }}
-        gl={{ antialias: true, powerPreference: "low-power" }}
+        renderer={{ antialias: true }}
+        scene={{ fog }}
       >
         <SceneGuards onLost={onContextLost} />
-        <CameraRig focus={focus} calm={calm} />
+        <CameraRig focus={focus} calm={calm} onArrive={onArrive} />
         <ambientLight intensity={0.65} />
-        <directionalLight position={[4, 6, 5]} intensity={1.15} />
+        <SelectionLight focus={focus} calm={calm} />
+        <Ground />
+        <CoreLinks ids={ids} />
+        {ids.map((id) => (
+          <ContactDisc
+            key={`${id}-disc`}
+            id={id}
+            selected={id === selectedId}
+          />
+        ))}
         {ids.map((id) => (
           <DistrictMesh
             key={id}

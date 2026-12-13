@@ -18,8 +18,9 @@ export default function ProjectsPage() {
         eyebrow="Case studies"
         title="Engineering work"
         lede="This index lists only records that are approved for publication. Empty means nothing has cleared that bar yet."
+        mark="work"
       />
-      <div className="mx-auto w-full max-w-5xl px-6">
+      <div className="field-grid mx-auto w-full max-w-[76rem] px-6 py-10">
         <ProjectList projects={site.projects} />
         <RecordOutline
           title="What a published study contains"

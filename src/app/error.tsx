@@ -9,7 +9,7 @@ export default function Error({
   reset: () => void;
 }) {
   return (
-    <Main className="mx-auto w-full max-w-5xl px-6 py-16">
+    <Main className="mx-auto w-full max-w-[76rem] px-6 py-16">
       <h1 className="text-3xl font-semibold tracking-tight">
         This page failed to load
       </h1>

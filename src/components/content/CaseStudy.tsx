@@ -59,7 +59,7 @@ export function CaseStudy({ project }: { project: Project }) {
   );
 
   return (
-    <article className="mx-auto w-full max-w-5xl px-6 pb-16">
+    <article className="mx-auto w-full max-w-[76rem] px-6 pb-16">
       <header className="pt-16">
         <p className="text-sm font-medium tracking-wide text-accent">
           Case study

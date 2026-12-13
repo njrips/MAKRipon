@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageIntro } from "@/components/content/PageIntro";
+import { SectionMark } from "@/components/content/SectionMark";
 import { Main } from "@/components/layout/Main";
 
 export const metadata: Metadata = {
@@ -12,12 +13,14 @@ export const metadata: Metadata = {
 const labs = [
   {
     href: "/labs/architecture",
+    mark: "architecture",
     title: "Architecture",
     summary: "A constant-rate comparison of a queue and a synchronous service.",
     available: true,
   },
   {
     href: "/labs/experimentation",
+    mark: "experimentation",
     title: "Experimentation",
     summary:
       "A sample-size plan, a 95% interval, and a sample-ratio check on synthetic counts.",
@@ -25,6 +28,7 @@ const labs = [
   },
   {
     href: "/labs/automation",
+    mark: "automation",
     title: "Automation",
     summary:
       "A fixed trace with a condition, a bounded retry, an error handler, and a human approval.",
@@ -39,8 +43,9 @@ export default function LabsPage() {
         eyebrow="Synthetic"
         title="Labs"
         lede="These models explain a mechanism with made-up inputs. They do not describe a client system or a measured outcome."
+        mark="labs"
       />
-      <ul className="mx-auto w-full max-w-5xl divide-y divide-line border-y border-line px-6">
+      <ul className="field-grid mx-auto w-full max-w-[76rem] divide-y divide-line border-y border-line px-6">
         {labs.map((lab) => (
           <li
             key={lab.title}
@@ -50,8 +55,9 @@ export default function LabsPage() {
               {lab.available ? (
                 <Link
                   href={lab.href}
-                  className="inline-flex min-h-11 items-center underline underline-offset-4 after:absolute after:inset-0"
+                  className="inline-flex min-h-11 items-center gap-3 underline underline-offset-4 after:absolute after:inset-0"
                 >
+                  <SectionMark id={lab.mark} className="size-5 shrink-0" />
                   {lab.title}
                 </Link>
               ) : (

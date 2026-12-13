@@ -17,6 +17,7 @@ export default function ExperimentationLabPage() {
         eyebrow="Synthetic model"
         title="Experimentation lab"
         lede="The page sizes a test and then shows a short count that does not meet that size. Stopping early is not part of the calculation."
+        mark="experimentation"
       />
       <ExperimentExamples />
     </Main>

@@ -21,8 +21,9 @@ export default function DecisionsPage() {
         eyebrow="Record"
         title="Decisions"
         lede="Each record states the choice and why it won. Empty means no decision has been approved for publication."
+        mark="decisions"
       />
-      <div className="mx-auto w-full max-w-5xl px-6">
+      <div className="field-ledger mx-auto w-full max-w-[76rem] px-6 py-10">
         {decisions.length === 0 ? (
           <p className="border border-dashed border-line px-5 py-8 text-sm text-muted">
             No decision records are approved yet.

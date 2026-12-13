@@ -1,4 +1,6 @@
 import { PageContents } from "@/components/content/PageContents";
+import { SectionMark } from "@/components/content/SectionMark";
+import { ComparisonTables } from "@/components/labs/ComparisonTables";
 import { NarrowRecords } from "@/components/labs/NarrowRecords";
 import {
   compareProportions,
@@ -41,9 +43,37 @@ export function ExperimentExamples() {
     (row) => row.result.ok && row.result.sampleRatioMismatch,
   );
   const family = perComparisonBar(5);
+  const recordRows = rows.flatMap((row) =>
+    row.result.ok
+      ? [
+          {
+            title: row.title,
+            fields: [
+              {
+                label: "Difference",
+                value: percent(row.result.absoluteDifference),
+              },
+              {
+                label: "95% interval",
+                value: `${points(row.result.intervalLow)} to ${points(row.result.intervalHigh)}`,
+              },
+              { label: "z", value: row.result.z.toFixed(2) },
+              {
+                label: "Two-sided p",
+                value: row.result.twoSidedP.toFixed(3),
+              },
+              {
+                label: "Decision",
+                value: decisionLabel[row.result.decision],
+              },
+            ],
+          },
+        ]
+      : [],
+  );
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-6">
+    <div className="mx-auto w-full max-w-[76rem] px-6">
       <PageContents sections={sections} />
       <section
         id="examples"
@@ -52,8 +82,9 @@ export function ExperimentExamples() {
       >
         <h2
           id="examples-heading"
-          className="text-lg font-semibold tracking-tight"
+          className="flex items-center gap-3 text-lg font-semibold tracking-tight"
         >
+          <SectionMark id="examples" />
           Worked examples
         </h2>
         <p className="mt-3 max-w-2xl text-sm text-muted">
@@ -101,98 +132,18 @@ export function ExperimentExamples() {
             interpreted.
           </p>
         ) : null}
-        <NarrowRecords
-          rows={rows.flatMap((row) =>
-            row.result.ok
-              ? [
-                  {
-                    title: row.title,
-                    fields: [
-                      {
-                        label: "Difference",
-                        value: percent(row.result.absoluteDifference),
-                      },
-                      {
-                        label: "95% interval",
-                        value: `${points(row.result.intervalLow)} to ${points(row.result.intervalHigh)}`,
-                      },
-                      { label: "z", value: row.result.z.toFixed(2) },
-                      {
-                        label: "Two-sided p",
-                        value: row.result.twoSidedP.toFixed(3),
-                      },
-                      {
-                        label: "Decision",
-                        value: decisionLabel[row.result.decision],
-                      },
-                    ],
-                  },
-                ]
-              : [],
-          )}
+        <NarrowRecords rows={recordRows} />
+        <ComparisonTables
+          caption="Synthetic two-proportion examples with the absolute difference, the 95% Wald interval, the z statistic, the two-sided p-value, and whether a decision is withheld."
+          rows={recordRows}
         />
-        <div className="mt-8 hidden overflow-x-auto sm:block">
-          <table className="w-full min-w-[48rem] border-collapse text-left text-sm">
-            <caption className="sr-only">
-              Synthetic two-proportion examples with the absolute difference,
-              the 95% Wald interval, the z statistic, the two-sided p-value, and
-              whether a decision is withheld.
-            </caption>
-            <thead>
-              <tr className="border-b border-line text-muted">
-                <th scope="col" className="py-3 pr-4 font-medium">
-                  Example
-                </th>
-                <th scope="col" className="py-3 pr-4 font-medium">
-                  Difference
-                </th>
-                <th scope="col" className="py-3 pr-4 font-medium">
-                  95% interval
-                </th>
-                <th scope="col" className="py-3 pr-4 font-medium">
-                  z
-                </th>
-                <th scope="col" className="py-3 pr-4 font-medium">
-                  Two-sided p
-                </th>
-                <th scope="col" className="py-3 font-medium">
-                  Decision
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) =>
-                row.result.ok ? (
-                  <tr key={row.title} className="border-b border-line">
-                    <th scope="row" className="py-4 pr-4 font-medium">
-                      {row.title}
-                    </th>
-                    <td className="py-4 pr-4">
-                      {percent(row.result.absoluteDifference)}
-                    </td>
-                    <td className="py-4 pr-4">
-                      {points(row.result.intervalLow)} to{" "}
-                      {points(row.result.intervalHigh)}
-                    </td>
-                    <td className="py-4 pr-4">{row.result.z.toFixed(2)}</td>
-                    <td className="py-4 pr-4">
-                      {row.result.twoSidedP.toFixed(3)}
-                    </td>
-                    <td className="py-4">
-                      {decisionLabel[row.result.decision]}
-                    </td>
-                  </tr>
-                ) : null,
-              )}
-            </tbody>
-          </table>
-        </div>
       </section>
       <section id="assumptions" aria-labelledby="assumptions-heading">
         <h2
           id="assumptions-heading"
-          className="mt-10 text-lg font-semibold tracking-tight"
+          className="mt-10 flex items-center gap-3 text-lg font-semibold tracking-tight"
         >
+          <SectionMark id="assumptions" />
           Assumptions
         </h2>
         <ul className="mt-3 max-w-2xl list-disc space-y-2 pl-5 text-sm text-muted">
