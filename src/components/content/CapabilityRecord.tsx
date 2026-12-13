@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import type { KeyboardEvent } from "react";
 import Link from "next/link";
 import { DistrictSilhouette } from "@/components/content/DistrictSilhouette";
@@ -28,6 +28,18 @@ export function CapabilityRecord({
   const selectedId = districts.some((district) => district.id === hash)
     ? hash
     : (districts[0]?.id ?? "");
+
+  useEffect(() => {
+    if (selectedId !== currentHash()) return;
+    const node = document.getElementById(selectedId);
+    const header = document.querySelector("body > header");
+    if (!node || !header) return;
+    if (
+      node.getBoundingClientRect().top < header.getBoundingClientRect().bottom
+    ) {
+      node.scrollIntoView({ block: "start" });
+    }
+  }, [selectedId]);
 
   function onListKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     const ids = districts.map((district) => district.id);

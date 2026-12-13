@@ -232,15 +232,20 @@ test("a narrow capability anchor clears the sticky header", async ({
 }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto("/capabilities/#systems");
-  const targetTop = await page.evaluate(() => {
-    const header = document.querySelector("body > header");
-    const target = document.getElementById("systems");
-    if (!header || !target) return -1;
-    return (
-      target.getBoundingClientRect().top - header.getBoundingClientRect().bottom
-    );
-  });
-  expect(targetTop).toBeGreaterThanOrEqual(0);
+  await expect(page.locator("#systems")).toBeVisible();
+  await expect
+    .poll(async () =>
+      page.evaluate(() => {
+        const header = document.querySelector("body > header");
+        const target = document.getElementById("systems");
+        if (!header || !target) return -1;
+        return (
+          target.getBoundingClientRect().top -
+          header.getBoundingClientRect().bottom
+        );
+      }),
+    )
+    .toBeGreaterThanOrEqual(0);
 });
 
 test("the district map selects a record before the lab", async ({ page }) => {
@@ -365,7 +370,7 @@ test("homepage contents open a named section", async ({ page }) => {
   );
   await expect(contentsLink).toHaveAttribute("aria-current", "true");
   await expect(
-    page.locator('link[rel="icon"][type="image/svg+xml"]'),
+    page.locator('link[rel="icon"][href*="favicon.ico"]'),
   ).toHaveCount(1);
 });
 
