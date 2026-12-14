@@ -8,13 +8,13 @@ import { SectionMark } from "@/components/content/SectionMark";
 import { navigationCurrent } from "@/lib/navigation/current";
 
 const links = [
-  { href: "/projects", label: "Work", mark: "work" },
-  { href: "/experience", label: "Experience", mark: "experience" },
-  { href: "/capabilities", label: "Capabilities", mark: "capabilities" },
-  { href: "/decisions", label: "Decisions", mark: "decisions" },
+  { href: "/experience", label: "About", mark: "experience" },
+  { href: "/projects", label: "Projects", mark: "work" },
   { href: "/labs", label: "Labs", mark: "labs" },
-  { href: "/#approach", label: "Approach", mark: "approach" },
+  { href: "/#evidence", label: "Insights", mark: "evidence" },
   { href: "/contact", label: "Contact", mark: "contact" },
+  { href: "/capabilities", label: "Capabilities", mark: "capabilities" },
+  { href: "/cv", label: "CV", mark: "cv" },
 ];
 
 export function SiteFooter({ brand }: { brand: string }) {
@@ -29,10 +29,13 @@ export function SiteFooter({ brand }: { brand: string }) {
               className="brand-mark inline-block h-8 w-8 shrink-0"
               aria-hidden="true"
             />
-            {brand}
+            NEXUS
           </p>
           <p className="site-hero-quiet mt-2 max-w-md">
-            The engineering universe is optional. These pages are the record.
+            Engineering Beyond Code
+          </p>
+          <p className="site-hero-quiet mt-2 text-xs">
+            © {new Date().getFullYear()} {brand}. All rights reserved.
           </p>
         </div>
         <div className="flex flex-col gap-2 sm:items-end">

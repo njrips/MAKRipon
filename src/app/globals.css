@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f7f5f0;
-  --ink: #1a1916;
-  --muted: #4a463f;
-  --accent: #1d4e3a;
-  --line: #d9d3c7;
-  --focus: #1d4e3a;
-  --header: #141311;
-  --header-text: #f7f5f0;
-  --background: var(--paper);
+  --paper: #0c1828;
+  --ink: #e7f0fb;
+  --muted: #b7c9de;
+  --accent: #5ad4f0;
+  --line: #1c3148;
+  --focus: #8eebff;
+  --header: #050a14;
+  --header-text: #e7f0fb;
+  --background: #07111f;
   --foreground: var(--ink);
 }
 
@@ -51,7 +51,7 @@
 }
 
 html {
-  color-scheme: light;
+  color-scheme: dark;
   /* The sticky header wraps to 205px at 320px wide and 117px at 640px. */
   scroll-padding-top: 14.5rem;
 }
@@ -63,7 +63,19 @@ html {
 }
 
 body {
-  background: var(--paper);
+  background-color: var(--background);
+  background-image:
+    radial-gradient(
+      ellipse 70% 45% at 85% -10%,
+      rgb(28 96 150 / 0.45),
+      transparent 55%
+    ),
+    linear-gradient(to right, rgb(90 190 220 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(90 190 220 / 0.05) 1px, transparent 1px);
+  background-size:
+    auto,
+    3rem 3rem,
+    3rem 3rem;
   color: var(--ink);
   font-family: var(--font-sans);
   line-height: 1.6;
@@ -111,17 +123,44 @@ footer :focus-visible,
   background-color: var(--header);
   background-image:
     radial-gradient(
-      ellipse 70% 55% at 72% 42%,
-      rgb(29 78 58 / 0.55),
-      transparent 60%
+      ellipse 70% 55% at 78% 40%,
+      rgb(40 140 190 / 0.45),
+      transparent 62%
     ),
-    linear-gradient(to right, rgb(247 245 240 / 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(247 245 240 / 0.07) 1px, transparent 1px);
+    linear-gradient(to right, rgb(120 210 240 / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(120 210 240 / 0.08) 1px, transparent 1px);
   background-size:
     auto,
     3rem 3rem,
     3rem 3rem;
   color: var(--header-text);
+}
+
+.hero-stage {
+  background-color: #07111f;
+  background-image:
+    radial-gradient(
+      ellipse 48% 62% at 74% 42%,
+      rgb(18 110 180 / 0.55),
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 28% 40% at 68% 58%,
+      rgb(80 210 240 / 0.16),
+      transparent 70%
+    );
+  background-size: auto;
+}
+
+.hero-portrait {
+  -webkit-mask-image:
+    linear-gradient(to top, transparent 0%, #000 22%),
+    linear-gradient(to right, transparent 0%, #000 16%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to top, transparent 0%, #000 22%),
+    linear-gradient(to right, transparent 0%, #000 16%);
+  mask-composite: intersect;
 }
 
 .site-hero-corners {
@@ -148,7 +187,7 @@ footer :focus-visible,
 }
 
 .site-hero-quiet {
-  color: #d4cfc4;
+  color: #c5d4e8;
 }
 
 .field-ledger {
@@ -156,15 +195,15 @@ footer :focus-visible,
     to bottom,
     transparent,
     transparent 2.75rem,
-    rgb(217 211 199 / 0.85) 2.75rem,
-    rgb(217 211 199 / 0.85) calc(2.75rem + 1px)
+    rgb(90 190 220 / 0.18) 2.75rem,
+    rgb(90 190 220 / 0.18) calc(2.75rem + 1px)
   );
 }
 
 .field-grid {
   background-image:
-    linear-gradient(to right, rgb(26 25 22 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(26 25 22 / 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgb(90 190 220 / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(90 190 220 / 0.08) 1px, transparent 1px);
   background-size: 3rem 3rem;
 }
 
@@ -172,7 +211,7 @@ footer :focus-visible,
   background-image: linear-gradient(
     to bottom,
     transparent,
-    rgb(29 78 58 / 0.08)
+    rgb(40 140 190 / 0.16)
   );
 }
 
@@ -180,11 +219,11 @@ footer :focus-visible,
   background-image:
     radial-gradient(
       ellipse 55% 80% at 100% 0%,
-      rgb(29 78 58 / 0.5),
+      rgb(40 140 190 / 0.45),
       transparent 60%
     ),
-    linear-gradient(to right, rgb(247 245 240 / 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(247 245 240 / 0.07) 1px, transparent 1px);
+    linear-gradient(to right, rgb(120 210 240 / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(120 210 240 / 0.08) 1px, transparent 1px);
   background-size:
     auto,
     3rem 3rem,
@@ -197,8 +236,8 @@ footer :focus-visible,
   top: 0;
   z-index: 20;
   transform: translateY(-120%);
-  background: var(--header-text);
-  color: var(--ink);
+  background: #e7f0fb;
+  color: #041018;
   padding: 0.5rem 0.75rem;
 }
 
@@ -257,7 +296,7 @@ li:target > h2 {
   footer,
   .district-map-field {
     background: white !important;
-    color: var(--ink) !important;
+    color: #1a1916 !important;
     background-image: none !important;
   }
 
@@ -269,22 +308,22 @@ li:target > h2 {
 
   .site-hero-quiet,
   footer p {
-    color: var(--muted) !important;
+    color: #4a463f !important;
   }
 
   .district-map-field rect,
   .district-map-node path {
     fill: white !important;
-    stroke: var(--ink) !important;
+    stroke: #1a1916 !important;
   }
 
   .district-map-node text {
-    fill: var(--ink) !important;
+    fill: #1a1916 !important;
   }
 
   /* Utility colors would otherwise leave the accent button as cream type. */
   body a {
-    color: var(--ink) !important;
+    color: #1a1916 !important;
     background: none !important;
   }
 

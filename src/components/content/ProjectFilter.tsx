@@ -72,7 +72,7 @@ function FilterButton({
       onClick={onClick}
       className={[
         "inline-flex min-h-11 items-center border px-3 text-sm",
-        pressed ? "border-accent bg-accent text-header-text" : "border-line",
+        pressed ? "border-accent bg-accent text-[#041018]" : "border-line",
       ].join(" ")}
     >
       {children}

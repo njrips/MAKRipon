@@ -15,7 +15,7 @@ export function PersonJsonLd() {
     jobTitle: role,
     email: `mailto:${contact}`,
     url: "https://makripon.com/",
-    image: "https://makripon.com/portraits/hero.jpg",
+    image: "https://makripon.com/portraits/hero.png",
     knowsAbout: [
       "Backend systems",
       "ERP",

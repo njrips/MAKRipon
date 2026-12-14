@@ -60,7 +60,7 @@ export function DistrictMap({
     <figure
       className={
         stage
-          ? "border border-header-text/25 p-4 sm:p-5"
+          ? "rounded-2xl border border-header-text/20 bg-header/40 p-4 sm:p-6"
           : "mb-10 border border-line p-4 sm:p-6"
       }
     >
@@ -68,7 +68,7 @@ export function DistrictMap({
         id="district-map-title"
         className={
           stage
-            ? "font-mono text-xs tracking-widest text-header-text"
+            ? "font-mono text-xs uppercase tracking-widest text-accent"
             : "text-lg font-semibold"
         }
       >
@@ -77,7 +77,7 @@ export function DistrictMap({
       <p
         className={
           stage
-            ? "site-hero-quiet mt-2 max-w-md text-sm"
+            ? "site-hero-quiet mt-2 max-w-xl text-sm"
             : "mt-2 max-w-2xl text-sm text-muted"
         }
       >
@@ -91,103 +91,121 @@ export function DistrictMap({
       <div
         className={
           stage
-            ? "district-map-field mt-4"
-            : "district-map-field mt-6 bg-header p-3 sm:p-6"
+            ? "mt-5 grid gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:items-center lg:gap-8"
+            : ""
         }
       >
-        <svg
-          className="district-map h-auto w-full max-w-3xl"
-          viewBox="0 -28 640 440"
-          aria-labelledby="district-map-title district-map-desc"
+        <div
+          className={
+            stage
+              ? "district-map-field overflow-hidden rounded-xl border border-header-text/15 bg-header p-2 sm:p-4"
+              : "district-map-field mt-6 bg-header p-3 sm:p-6"
+          }
         >
-          <desc id="district-map-desc">
-            Nexus Core in the center, connected to Systems, Product, Commerce,
-            Automation, and Leadership. Each district is a link.
-          </desc>
-          <rect
-            y="-28"
-            width="640"
-            height="440"
-            className="fill-header"
-            aria-hidden="true"
-          />
-          <g
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            className="text-header-text opacity-40"
-            aria-hidden="true"
+          <svg
+            className="district-map h-auto w-full max-w-3xl"
+            viewBox="0 -28 640 440"
+            aria-labelledby="district-map-title district-map-desc"
           >
-            <line x1="320" y1="200" x2="320" y2="86" />
-            <line x1="320" y1="200" x2="468" y2="146" />
-            <line x1="320" y1="200" x2="468" y2="254" />
-            <line x1="320" y1="200" x2="172" y2="254" />
-            <line x1="320" y1="200" x2="172" y2="146" />
-          </g>
-          {entries.map(({ district, layout, action }) => (
-            <a
-              key={district.id}
-              href={linkMode === "record" ? `#${district.id}` : action.href}
-              className="district-map-node focus:outline-none"
-              aria-label={
-                linkMode === "record"
-                  ? `${district.name}. Show this record`
-                  : `${district.name}. ${action.label}`
-              }
-              onFocus={() => setActiveId(district.id)}
-              onMouseEnter={() => setActiveId(district.id)}
+            <desc id="district-map-desc">
+              Nexus Core in the center, connected to Systems, Product, Commerce,
+              Automation, and Leadership. Each district is a link.
+            </desc>
+            <rect
+              y="-28"
+              width="640"
+              height="440"
+              className="fill-header"
+              aria-hidden="true"
+            />
+            <g
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              className="text-header-text opacity-40"
+              aria-hidden="true"
             >
-              <g transform={`translate(${layout.x} ${layout.y})`}>
-                <path
-                  d={layout.path}
-                  className="fill-accent stroke-header-text"
-                  strokeWidth="1.5"
-                />
-                <text
-                  y={labelOffset[district.id] ?? 48}
-                  textAnchor="middle"
-                  className="fill-header-text"
-                  style={{ fontSize: "13px", fontWeight: 600 }}
-                >
-                  {shortLabels[district.id] ?? district.name}
-                </text>
-              </g>
-            </a>
-          ))}
-        </svg>
-      </div>
-      {active ? (
-        <div className={stage ? "mt-4 max-w-md" : "mt-4 max-w-2xl"}>
-          <p
+              <line x1="320" y1="200" x2="320" y2="86" />
+              <line x1="320" y1="200" x2="468" y2="146" />
+              <line x1="320" y1="200" x2="468" y2="254" />
+              <line x1="320" y1="200" x2="172" y2="254" />
+              <line x1="320" y1="200" x2="172" y2="146" />
+            </g>
+            {entries.map(({ district, layout, action }) => (
+              <a
+                key={district.id}
+                href={linkMode === "record" ? `#${district.id}` : action.href}
+                className="district-map-node focus:outline-none"
+                aria-label={
+                  linkMode === "record"
+                    ? `${district.name}. Show this record`
+                    : `${district.name}. ${action.label}`
+                }
+                onFocus={() => setActiveId(district.id)}
+                onMouseEnter={() => setActiveId(district.id)}
+              >
+                <g transform={`translate(${layout.x} ${layout.y})`}>
+                  <path
+                    d={layout.path}
+                    className="fill-accent stroke-header-text"
+                    strokeWidth="1.5"
+                  />
+                  <text
+                    y={labelOffset[district.id] ?? 48}
+                    textAnchor="middle"
+                    className="fill-header-text"
+                    style={{ fontSize: "13px", fontWeight: 600 }}
+                  >
+                    {shortLabels[district.id] ?? district.name}
+                  </text>
+                </g>
+              </a>
+            ))}
+          </svg>
+        </div>
+        {active ? (
+          <div
             className={
-              stage ? "font-medium text-header-text" : "font-medium text-ink"
+              stage
+                ? "rounded-xl border border-header-text/15 bg-paper/75 p-5"
+                : "mt-4 max-w-2xl"
             }
           >
-            {active.district.name}
-          </p>
-          <p
-            className={
-              stage ? "site-hero-quiet mt-1 text-sm" : "mt-1 text-sm text-muted"
-            }
-          >
-            {active.district.summary}
-          </p>
-          <p className="mt-1">
-            <a
-              href={
-                evidence ? `/projects/${evidence.slug}/` : active.action.href
-              }
+            <p
               className={
                 stage
-                  ? "inline-flex min-h-11 items-center text-sm text-header-text underline underline-offset-4"
-                  : "inline-flex min-h-11 items-center text-sm text-ink underline underline-offset-4"
+                  ? "text-lg font-semibold text-header-text"
+                  : "font-medium text-ink"
               }
             >
-              {evidence ? evidence.title : active.action.label}
-            </a>
-          </p>
-        </div>
-      ) : null}
+              {active.district.name}
+            </p>
+            <p
+              className={
+                stage
+                  ? "site-hero-quiet mt-2 text-sm leading-6"
+                  : "mt-1 text-sm text-muted"
+              }
+            >
+              {active.district.summary}
+            </p>
+            <p className="mt-3">
+              <a
+                href={
+                  evidence ? `/projects/${evidence.slug}/` : active.action.href
+                }
+                className={
+                  stage
+                    ? "inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4 hover:text-header-text"
+                    : "inline-flex min-h-11 items-center text-sm text-ink underline underline-offset-4"
+                }
+              >
+                {evidence ? evidence.title : active.action.label}
+              </a>
+            </p>
+          </div>
+        ) : null}
+      </div>
       {stage || linkMode === "record" ? null : (
         <ol className="mt-6 grid gap-2 text-sm sm:grid-cols-2">
           {entries.map(({ district, action }, index) => (

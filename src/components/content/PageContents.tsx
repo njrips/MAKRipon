@@ -4,13 +4,14 @@ import { useEffect, useState } from "react";
 import { SectionMark } from "@/components/content/SectionMark";
 
 const homeSections = [
-  { id: "work", label: "Engineering work" },
+  { id: "work", label: "Featured Case Studies" },
+  { id: "capabilities", label: "Technical Capabilities" },
+  { id: "experience", label: "My Career Journey" },
+  { id: "labs", label: "Engineering Labs" },
+  { id: "universe", label: "Step into the NEXUS Universe" },
   { id: "evidence", label: "Evidence ledger" },
-  { id: "capabilities", label: "Capability map" },
   { id: "approach", label: "Engineering approach" },
-  { id: "experience", label: "Experience" },
-  { id: "universe", label: "The universe" },
-  { id: "contact", label: "Contact" },
+  { id: "contact", label: "Let's Connect" },
 ] as const;
 
 export function PageContents({

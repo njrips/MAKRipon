@@ -49,7 +49,7 @@ export function ProjectList({
     <ul
       className={
         layout === "cards"
-          ? "grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-3"
+          ? "grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
           : "divide-y divide-line border-y border-line"
       }
     >
@@ -58,10 +58,16 @@ export function ProjectList({
           key={project.id}
           className={
             layout === "cards"
-              ? "relative bg-paper p-5 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent"
+              ? "relative flex flex-col overflow-hidden rounded-2xl border border-accent/25 bg-paper p-5 transition-colors hover:border-accent/60 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent"
               : "relative py-6 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent"
           }
         >
+          {layout === "cards" ? (
+            <div
+              aria-hidden="true"
+              className="mb-4 h-24 rounded-xl border border-accent/20 bg-[radial-gradient(circle_at_30%_20%,rgba(90,212,240,0.35),transparent_55%),linear-gradient(160deg,#12304a,#07111f)]"
+            />
+          ) : null}
           <Title className="text-xl font-semibold tracking-tight">
             <Link
               href={`/projects/${project.slug}`}
@@ -79,8 +85,10 @@ export function ProjectList({
             <p className="mt-2 text-sm text-muted">Anonymized record</p>
           ) : null}
           <p className="mt-2 max-w-2xl text-muted">{project.summary}</p>
-          <p className="mt-3 text-sm text-muted">Role: {project.role}</p>
-          <StackNames project={project} />
+          {layout === "list" ? (
+            <p className="mt-3 text-sm text-muted">Role: {project.role}</p>
+          ) : null}
+          {layout === "list" ? <StackNames project={project} /> : null}
         </li>
       ))}
     </ul>

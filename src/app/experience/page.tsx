@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ExperienceList } from "@/components/content/ExperienceList";
 import { RoleAnchorScroll } from "@/components/content/RoleAnchorScroll";
@@ -26,6 +27,15 @@ export default function ExperiencePage() {
       />
       <RoleAnchorScroll />
       <div className="field-ledger mx-auto w-full max-w-[76rem] px-6 py-8">
+        <figure className="mb-8 max-w-xs overflow-hidden rounded-2xl border border-accent/25">
+          <Image
+            src={portraits.desk.src}
+            alt={portraits.desk.alt}
+            width={portraits.desk.width}
+            height={portraits.desk.height}
+            className="aspect-[3/4] w-full object-cover object-top"
+          />
+        </figure>
         <p>
           <Link
             href="/cv"
