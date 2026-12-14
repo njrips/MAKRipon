@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { CommandPalette } from "@/components/layout/CommandPalette";
+import { MotionToggle } from "@/components/layout/MotionToggle";
 import { SectionMark } from "@/components/content/SectionMark";
 import { navigationCurrent } from "@/lib/navigation/current";
 
@@ -38,24 +40,38 @@ export function SiteFooter({ brand }: { brand: string }) {
             <ul className="flex flex-wrap gap-x-5 gap-y-2">
               {links.map((link) => {
                 const current = navigationCurrent(pathname, link.href);
+                const className = [
+                  "inline-flex min-h-11 items-center gap-2 text-header-text underline-offset-4 decoration-2",
+                  current ? "underline" : "hover:underline",
+                ].join(" ");
+                const content = (
+                  <>
+                    <SectionMark id={link.mark} />
+                    {link.label}
+                  </>
+                );
                 return (
                   <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      aria-current={current}
-                      className={[
-                        "inline-flex min-h-11 items-center gap-2 text-header-text underline-offset-4 decoration-2",
-                        current ? "underline" : "hover:underline",
-                      ].join(" ")}
-                    >
-                      <SectionMark id={link.mark} />
-                      {link.label}
-                    </Link>
+                    {link.href.includes("#") ? (
+                      <a href={link.href} className={className}>
+                        {content}
+                      </a>
+                    ) : (
+                      <Link
+                        href={link.href}
+                        aria-current={current}
+                        className={className}
+                      >
+                        {content}
+                      </Link>
+                    )}
                   </li>
                 );
               })}
             </ul>
           </nav>
+          <CommandPalette />
+          <MotionToggle />
           <a
             href="#top"
             className="inline-flex min-h-11 items-center text-header-text underline underline-offset-4 print:hidden"

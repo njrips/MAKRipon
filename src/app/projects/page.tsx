@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/content/PageIntro";
-import { ProjectList } from "@/components/content/ProjectList";
+import { ProjectFilter } from "@/components/content/ProjectFilter";
 import { RecordOutline } from "@/components/content/RecordOutline";
 import { Main } from "@/components/layout/Main";
 import { site } from "@/content/site";
@@ -17,11 +17,11 @@ export default function ProjectsPage() {
       <PageIntro
         eyebrow="Case studies"
         title="Engineering work"
-        lede="This index lists only records that are approved for publication. Empty means nothing has cleared that bar yet."
+        lede="These studies repeat the career record. They do not add outcomes, client metrics, or decisions that were never written down."
         mark="work"
       />
       <div className="field-grid mx-auto w-full max-w-[76rem] px-6 py-10">
-        <ProjectList projects={site.projects} />
+        <ProjectFilter projects={site.projects} districts={site.districts} />
         <RecordOutline
           title="What a published study contains"
           items={[

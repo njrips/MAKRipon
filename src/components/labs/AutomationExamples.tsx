@@ -1,6 +1,7 @@
 import { PageContents } from "@/components/content/PageContents";
 import { SectionMark } from "@/components/content/SectionMark";
 import { ComparisonTables } from "@/components/labs/ComparisonTables";
+import { AutomationControls } from "@/components/labs/LabControls";
 import { NarrowRecords } from "@/components/labs/NarrowRecords";
 import {
   automationExamples,
@@ -66,6 +67,7 @@ export function AutomationExamples() {
           once, and a person can still be required after success. None of these
           statuses is a production reliability claim.
         </p>
+        <AutomationControls />
         <NarrowRecords rows={recordRows} />
         <ComparisonTables
           caption="Synthetic automation traces with the final status and the number of API attempts."

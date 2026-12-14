@@ -9,5 +9,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: "/projects/_placeholder",
     },
+    sitemap: "https://makripon.com/sitemap.xml",
   };
 }

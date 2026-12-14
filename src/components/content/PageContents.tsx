@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { SectionMark } from "@/components/content/SectionMark";
 
 const homeSections = [
-  { id: "evidence", label: "Verified proof" },
   { id: "work", label: "Engineering work" },
+  { id: "evidence", label: "Evidence ledger" },
   { id: "capabilities", label: "Capability map" },
   { id: "approach", label: "Engineering approach" },
   { id: "experience", label: "Experience" },
@@ -26,7 +26,9 @@ export function PageContents({
     let frame = 0;
 
     const update = () => {
-      const line = Math.max(96, window.innerHeight * 0.28);
+      const header = document.querySelector("body > header");
+      const headerBottom = header?.getBoundingClientRect().bottom ?? 0;
+      const line = Math.max(96, headerBottom + 32);
       const scrolling = document.scrollingElement ?? document.documentElement;
       const atEnd =
         scrolling.scrollTop + window.innerHeight >= scrolling.scrollHeight - 4;

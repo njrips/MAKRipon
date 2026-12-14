@@ -14,7 +14,9 @@ const routes = [
   { href: "/capabilities", label: "Capabilities", mark: "capabilities" },
   { href: "/decisions", label: "Decisions", mark: "decisions" },
   { href: "/labs", label: "Labs", mark: "labs" },
+  { href: "/cv", label: "CV", mark: "cv" },
   { href: "/contact", label: "Contact", mark: "contact" },
+  { href: "/universe", label: "Explore in 3D", mark: "universe" },
 ];
 
 export default function NotFound() {
@@ -23,7 +25,7 @@ export default function NotFound() {
       <PageIntro
         eyebrow="404"
         title="This page is not on the site"
-        lede="The address does not match a published page. Work, experience, capabilities, decisions, labs, and contact are the routes that exist today."
+        lede="The address does not match a published page. Work, experience, capabilities, decisions, labs, CV, contact, and the optional 3D view are the routes that exist today."
       />
       <ul className="mx-auto flex w-full max-w-[76rem] flex-col gap-1 px-6 text-sm sm:flex-row sm:flex-wrap sm:gap-x-6">
         {routes.map((route) => (

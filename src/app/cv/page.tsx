@@ -20,13 +20,19 @@ export default function CvPage() {
       <PageIntro
         eyebrow="Career record"
         title="CV"
-        lede={`${name}, ${role}. This page repeats the verified roles. It is the same record as the experience page.`}
+        lede={`${name}, ${role}. This short record repeats the published roles. The experience page keeps every contribution line.`}
         portrait={portraits.hero}
         mark="cv"
       />
       <div className="field-ledger mx-auto w-full max-w-[76rem] px-6 py-8">
-        <ExperienceList items={site.experience} />
-        <p className="mt-8">
+        <ExperienceList items={site.experience} detail="summary" />
+        <p className="mt-8 flex flex-col gap-2 sm:flex-row sm:gap-6">
+          <a
+            href="/cv.pdf"
+            className="inline-flex min-h-11 items-center text-sm text-ink underline underline-offset-4"
+          >
+            Download CV (PDF)
+          </a>
           <Link
             href="/contact"
             className="inline-flex min-h-11 items-center text-sm text-ink underline underline-offset-4"

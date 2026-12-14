@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ExperienceList } from "@/components/content/ExperienceList";
+import { RoleAnchorScroll } from "@/components/content/RoleAnchorScroll";
 import { PageIntro } from "@/components/content/PageIntro";
 import { RecordOutline } from "@/components/content/RecordOutline";
 import { Main } from "@/components/layout/Main";
@@ -23,6 +24,7 @@ export default function ExperiencePage() {
         portrait={portraits.hero}
         mark="experience"
       />
+      <RoleAnchorScroll />
       <div className="field-ledger mx-auto w-full max-w-[76rem] px-6 py-8">
         <p>
           <Link
@@ -32,7 +34,83 @@ export default function ExperiencePage() {
             Open the CV
           </Link>
         </p>
-        <div className="mt-4">
+        <div className="mt-8">
+          <h2 className="text-lg font-semibold tracking-tight">
+            Technology exposure
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
+            Named in the published roles. This is exposure, not a mastery claim.
+          </p>
+          <ol className="mt-4 divide-y divide-line border-y border-line">
+            {(
+              [
+                ["2008–2010", ["Joomla", "WordPress"]],
+                ["2012–2013", ["PHP", "Zend"]],
+                [
+                  "2014–2015",
+                  [
+                    "CodeIgniter",
+                    "jQuery",
+                    "Ruby on Rails",
+                    "Android",
+                    "Node.js",
+                    "ExtJS",
+                    "Symfony",
+                    "Yii",
+                    "Proteus",
+                    "C",
+                  ],
+                ],
+                [
+                  "2015–2021",
+                  [
+                    "Node.js",
+                    "Express",
+                    "JavaScript",
+                    "ExtJS",
+                    "Laravel",
+                    "Bootstrap",
+                    "CodeIgniter",
+                    "HTML",
+                    "CSS",
+                    "Android",
+                  ],
+                ],
+                [
+                  "2021–Open",
+                  [
+                    "Laravel",
+                    "Shopify",
+                    "Intelligems",
+                    "Google Tag Manager",
+                    "Google Analytics 4",
+                    "Google Optimize",
+                    "VWO",
+                    "Convert",
+                  ],
+                ],
+              ] as const
+            ).map(([period, tools]) => (
+              <li
+                key={period}
+                className="grid gap-3 py-4 sm:grid-cols-[7rem_minmax(0,1fr)] sm:items-start"
+              >
+                <p className="font-mono text-xs text-muted">{period}</p>
+                <ul className="flex flex-wrap gap-2">
+                  {tools.map((tool) => (
+                    <li
+                      key={tool}
+                      className="border border-line px-2 py-1 font-mono text-xs text-muted"
+                    >
+                      {tool}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="mt-8">
           <ExperienceList items={site.experience} />
         </div>
         {site.experience.length === 0 ? (

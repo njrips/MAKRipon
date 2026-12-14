@@ -1,6 +1,7 @@
 import { PageContents } from "@/components/content/PageContents";
 import { SectionMark } from "@/components/content/SectionMark";
 import { ComparisonTables } from "@/components/labs/ComparisonTables";
+import { ArchitectureControls } from "@/components/labs/LabControls";
 import { NarrowRecords } from "@/components/labs/NarrowRecords";
 import {
   capacityExamples,
@@ -11,6 +12,63 @@ const sections = [
   { id: "examples", label: "Worked examples" },
   { id: "assumptions", label: "Assumptions" },
 ] as const;
+
+function CapacityFlow() {
+  const nodes = ["Arrivals", "Cache", "Workers", "Queue or reject"];
+  return (
+    <figure className="mt-6 max-w-2xl">
+      <svg
+        viewBox="0 0 640 96"
+        role="img"
+        className="w-full"
+        aria-labelledby="capacity-flow-title capacity-flow-desc"
+      >
+        <title id="capacity-flow-title">Synthetic capacity path</title>
+        <desc id="capacity-flow-desc">
+          Arrivals that miss the cache reach the workers. Demand above capacity
+          waits in a queue, or is rejected when service is synchronous.
+        </desc>
+        {nodes.map((label, index) => {
+          const x = 16 + index * 160;
+          return (
+            <g key={label}>
+              {index > 0 ? (
+                <path
+                  d={`M${x - 28} 48 H${x}`}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                />
+              ) : null}
+              <rect
+                x={x}
+                y="16"
+                width="132"
+                height="64"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+              />
+              <text
+                x={x + 66}
+                y="52"
+                textAnchor="middle"
+                fill="currentColor"
+                fontSize="13"
+              >
+                {label}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+      <figcaption className="mt-2 text-sm text-muted">
+        Synthetic path for the constant-rate model. Cache hits never reach the
+        workers.
+      </figcaption>
+    </figure>
+  );
+}
 
 function rate(value: number) {
   return `${value} /s`;
@@ -70,6 +128,8 @@ export function ArchitectureExamples() {
           Synthetic data. These rows are worked examples of a constant-rate
           model. They are not measurements from a production system.
         </p>
+        <CapacityFlow />
+        <ArchitectureControls />
         <NarrowRecords rows={recordRows} />
         <ComparisonTables
           caption="Synthetic architecture examples with arrivals, capacity, throughput, queue growth, and rejected demand, in units per second."

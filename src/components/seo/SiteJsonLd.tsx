@@ -13,7 +13,19 @@ export function PersonJsonLd() {
     "@type": "Person",
     name,
     jobTitle: role,
-    email: contact,
+    email: `mailto:${contact}`,
+    url: "https://makripon.com/",
+    image: "https://makripon.com/portraits/hero.jpg",
+    knowsAbout: [
+      "Backend systems",
+      "ERP",
+      "A/B testing",
+      "Laravel",
+      "Node.js",
+      "E-commerce",
+      "Shopify",
+    ],
+    sameAs: [],
   };
 
   return (
@@ -30,6 +42,7 @@ export function SiteJsonLd() {
     "@type": "WebSite",
     name: site.profile.name ?? "Profile",
     description: site.profile.promise,
+    url: "https://makripon.com/",
     inLanguage: "en",
   };
 

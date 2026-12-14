@@ -14,7 +14,200 @@ export const site: SiteContent = {
     promiseStatus: "working-copy",
     contact: "njrips@gmail.com",
   },
-  projects: [],
+  projects: [
+    {
+      id: "apparel-erp",
+      slug: "apparel-erp",
+      title: "Apparel ERP",
+      summary:
+        "An apparel ERP with store and inventory, accounts and commercial, and a visual planning board for order lines.",
+      visibility: "public",
+      period: { start: "2015-09", end: "2021-07" },
+      context: "Software and IT for JCL Group.",
+      role: "Assistant Manager (Software & IT), JCL Group",
+      contribution: [
+        "Built an apparel ERP, including store and inventory, accounts and commercial, and a visual planning board for order lines.",
+      ],
+      solution:
+        "An apparel ERP covering store and inventory, accounts and commercial, and a visual planning board for order lines.",
+      architecture:
+        "The published record names Node.js, Express, JavaScript, ExtJS, Laravel, Bootstrap, CodeIgniter, HTML, and CSS for this role. It does not publish a separate architecture diagram.",
+      decisionIds: [],
+      validation: [],
+      outcomes: [],
+      lessons: ["No measured outcome from this work is published."],
+      capabilityIds: [],
+      technologyIds: [],
+      principleIds: [],
+      districtIds: ["systems"],
+      assetIds: [],
+    },
+    {
+      id: "doctor-registration",
+      slug: "doctor-registration",
+      title: "Doctor registration and certification",
+      summary:
+        "A doctor registration and certification system for the Bangladesh Medical and Dental Council.",
+      visibility: "public",
+      period: { start: "2012-07", end: "2013-12" },
+      context: "Programming at Insert Technologies.",
+      role: "Programmer, Insert Technologies",
+      contribution: [
+        "Built the Bangladesh Medical and Dental Council doctor registration and certification system with Zend.",
+      ],
+      solution:
+        "The Bangladesh Medical and Dental Council doctor registration and certification system, built with Zend.",
+      architecture:
+        "The published record names Zend for this system. It does not publish a separate architecture diagram.",
+      decisionIds: [],
+      validation: [],
+      outcomes: [],
+      lessons: ["No measured outcome from this work is published."],
+      capabilityIds: [],
+      technologyIds: [],
+      principleIds: [],
+      districtIds: ["systems", "product"],
+      assetIds: [],
+    },
+    {
+      id: "wubbleyou-experiments",
+      slug: "wubbleyou-experiments",
+      title: "A/B tests for Wubbleyou",
+      summary: "JavaScript A/B tests with Google Optimize, VWO, and Convert.",
+      visibility: "public",
+      period: { start: "2021-08" },
+      context: "Software engineering at EchoLogyx.",
+      role: "Software Engineer, EchoLogyx LTD",
+      contribution: [
+        "JavaScript A/B tests with Google Optimize, VWO, and Convert.",
+        "Showed new employees how those A/B testing tools were used.",
+      ],
+      solution:
+        "JavaScript A/B tests with Google Optimize, VWO, and Convert, and training for new employees on those tools.",
+      architecture:
+        "The published record names JavaScript tests in Google Optimize, VWO, and Convert. It does not publish a separate architecture diagram.",
+      decisionIds: [],
+      validation: [],
+      outcomes: [],
+      lessons: ["No measured outcome from this work is published."],
+      capabilityIds: [],
+      technologyIds: [],
+      principleIds: [],
+      districtIds: ["commerce"],
+      assetIds: [],
+    },
+    {
+      id: "splitbase-client-experiments",
+      slug: "splitbase-client-experiments",
+      title: "Experiments for SplitBase clients",
+      summary:
+        "Shopify storefront work and experiment implementation for SplitBase clients. Client stores and measured results are not published.",
+      visibility: "public",
+      period: { start: "2021-08" },
+      context: "Software engineering at EchoLogyx for SplitBase clients.",
+      role: "Software Engineer, EchoLogyx LTD",
+      contribution: [
+        "Built and changed Shopify themes, apps, product pages, carts, bundles, discounts, and integrations for SplitBase clients.",
+        "Reviewed whether a requested price, shipping, content, or cart experiment was feasible on the store and the testing tool before building it.",
+        "Implemented experiments with Intelligems, including variations that needed custom storefront code.",
+        "Checked experiment tracking in Google Tag Manager and Google Analytics 4 after storefront changes.",
+      ],
+      solution:
+        "Feasible experiments were implemented on the Shopify storefront. Requests the testing tool could not support were identified before build.",
+      architecture:
+        "The work uses Shopify themes and apps, Intelligems, Google Tag Manager, and Google Analytics 4. The EchoLogyx role also names Google Optimize, VWO, and Convert. Client store names and measured results are not published, and this record has no architecture diagram.",
+      decisionIds: [],
+      validation: [],
+      outcomes: [],
+      lessons: ["No measured outcome from this work is published."],
+      capabilityIds: [],
+      technologyIds: [],
+      principleIds: [],
+      districtIds: ["commerce"],
+      assetIds: [],
+    },
+    {
+      id: "hr-access",
+      slug: "hr-access",
+      title: "HR and access control",
+      summary:
+        "An HR system from attendance through salary, and an access-control system with internal mail and a work dashboard.",
+      visibility: "public",
+      period: { start: "2015-09", end: "2021-07" },
+      context: "Software and IT for JCL Group.",
+      role: "Assistant Manager (Software & IT), JCL Group",
+      contribution: [
+        "Built an HR system from attendance through salary, and an access-control system with internal mail and a work dashboard.",
+      ],
+      solution:
+        "An HR system from attendance through salary, plus access control, internal mail, and a work dashboard.",
+      architecture:
+        "The published record places this system in the same role as the apparel ERP. It does not assign a separate stack to the HR system, and it does not publish a diagram.",
+      decisionIds: [],
+      validation: [],
+      outcomes: [],
+      lessons: ["No measured outcome from this work is published."],
+      capabilityIds: [],
+      technologyIds: [],
+      principleIds: [],
+      districtIds: ["systems", "leadership"],
+      assetIds: [],
+    },
+    {
+      id: "compliance-exam",
+      slug: "compliance-exam",
+      title: "Compliance exam platform",
+      summary:
+        "The Green Grade UpSkill compliance exam system, with Ruby on Rails and an Android app.",
+      visibility: "public",
+      period: { start: "2014-04", end: "2015-08" },
+      context: "Senior software development at SoltechBD.",
+      role: "Senior Software Developer, SoltechBD",
+      contribution: [
+        "Built the Green Grade UpSkill compliance exam system with Ruby on Rails and an Android app.",
+      ],
+      solution:
+        "The Green Grade UpSkill compliance exam system, built with Ruby on Rails and an Android app.",
+      architecture:
+        "The published record names Ruby on Rails and an Android app for this system. It does not publish a separate architecture diagram.",
+      decisionIds: [],
+      validation: [],
+      outcomes: [],
+      lessons: ["No measured outcome from this work is published."],
+      capabilityIds: [],
+      technologyIds: [],
+      principleIds: [],
+      districtIds: ["product"],
+      assetIds: [],
+    },
+    {
+      id: "sazoo",
+      slug: "sazoo",
+      title: "Sazoo shoe store",
+      summary:
+        "An online shoe store with 3D product views, built with CodeIgniter and jQuery. The record does not say whether the store is still online.",
+      visibility: "public",
+      period: { start: "2014-01", end: "2014-03" },
+      context: "Software development at Iris Technology Bangladesh.",
+      role: "Software Developer, Iris Technology Bangladesh",
+      contribution: [
+        "Built the Sazoo online shoe store, with 3D product views, using CodeIgniter and jQuery.",
+      ],
+      solution:
+        "The Sazoo online shoe store, with 3D product views, using CodeIgniter and jQuery.",
+      architecture:
+        "The published record names CodeIgniter, jQuery, and 3D product views. It does not say whether the store is still online, and it does not publish a diagram.",
+      decisionIds: [],
+      validation: [],
+      outcomes: [],
+      lessons: ["No measured outcome from this work is published."],
+      capabilityIds: [],
+      technologyIds: [],
+      principleIds: [],
+      districtIds: ["product"],
+      assetIds: [],
+    },
+  ],
   evidence: [],
   experience: [
     {
@@ -25,11 +218,16 @@ export const site: SiteContent = {
       start: "2021-08",
       end: null,
       summary:
-        "Software engineering at EchoLogyx. The November 2022 resume leaves the end date unset.",
+        "Software engineering at EchoLogyx, including work for SplitBase clients.",
       contribution: [
         "Laravel development for Wubbleyou.",
         "JavaScript A/B tests with Google Optimize, VWO, and Convert.",
         "Showed new employees how those A/B testing tools were used.",
+        "Built and changed Shopify themes, apps, product pages, carts, bundles, discounts, and integrations for SplitBase clients.",
+        "Reviewed whether a requested price, shipping, content, or cart experiment was feasible on the store and the testing tool before building it.",
+        "Implemented experiments with Intelligems, including variations that needed custom storefront code.",
+        "Checked experiment tracking in Google Tag Manager and Google Analytics 4 after storefront changes.",
+        "Reviewed requirements and technical limits before development, interviewed developers, and helped new team members understand the projects.",
       ],
     },
     {
@@ -147,13 +345,13 @@ export const site: SiteContent = {
       id: "commerce",
       name: "Commerce & Experimentation",
       summary:
-        "Shopify, e-commerce, conversion work, analytics, and the experimentation lab.",
+        "Shopify, e-commerce, and conversion work in the published record, plus the experimentation lab.",
     },
     {
       id: "automation",
       name: "Automation & Intelligence",
       summary:
-        "Python, automation, integrations, AI-assisted systems, and the workflow lab.",
+        "Automation and integrations in the published record, plus the synthetic workflow lab.",
     },
     {
       id: "leadership",

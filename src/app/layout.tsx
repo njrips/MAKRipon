@@ -26,8 +26,10 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 const brand = site.profile.name ?? "Profile";
+const siteUrl = "https://makripon.com";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: brand,
     template: `%s · ${brand}`,
@@ -41,6 +43,21 @@ export const metadata: Metadata = {
     description: site.profile.promise,
     type: "website",
     locale: "en",
+    url: siteUrl,
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "M.A.K. Ripon, software engineer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: brand,
+    description: site.profile.promise,
+    images: ["/og.png"],
   },
 };
 

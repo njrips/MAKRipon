@@ -9,14 +9,45 @@ import { PageContents } from "@/components/content/PageContents";
 import { SectionMark } from "@/components/content/SectionMark";
 import { ProjectList } from "@/components/content/ProjectList";
 import { PersonJsonLd } from "@/components/seo/SiteJsonLd";
+import { StatusChip } from "@/components/content/StatusChip";
 import { districtActions } from "@/content/districtActions";
+import { districtNotes } from "@/content/districtNotes";
+import { evidenceLedger } from "@/content/ledger";
 import { portraits } from "@/content/portraits";
 import { approach, site } from "@/content/site";
+import {
+  capacityExamples,
+  runCapacity,
+} from "@/features/simulations/architecture/capacity";
+
+const sample = capacityExamples[0];
+const sampleResult = sample ? runCapacity(sample.input, 1) : null;
+
+const featuredSlugs = [
+  "splitbase-client-experiments",
+  "wubbleyou-experiments",
+  "apparel-erp",
+] as const;
+
+const featuredProjects = featuredSlugs.flatMap((slug) => {
+  const project = site.projects.find((item) => item.slug === slug);
+  return project ? [project] : [];
+});
+
+const counts = [
+  site.projects.length > 0
+    ? { label: "Case studies", value: site.projects.length }
+    : null,
+  site.experience.length > 0
+    ? { label: "Roles", value: site.experience.length }
+    : null,
+  site.districts.length > 0
+    ? { label: "Districts", value: site.districts.length }
+    : null,
+].filter((item): item is { label: string; value: number } => item !== null);
 
 export default function Home() {
   const { profile } = site;
-  const promiseLabel =
-    profile.promiseStatus === "working-copy" ? "Working copy" : "Positioning";
 
   return (
     <Main>
@@ -24,8 +55,8 @@ export default function Home() {
       <div className="home-frame mx-auto grid w-full max-w-[76rem] lg:grid-cols-[14rem_minmax(0,1fr)] lg:items-start">
         <section className="site-hero relative lg:col-start-2 lg:row-start-1">
           <div className="site-hero-corners z-10" aria-hidden="true" />
-          <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(16rem,26rem)]">
-            <div className="px-6 pt-16 pb-8 sm:pt-20 lg:px-10 lg:pt-16">
+          <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(16rem,24rem)] lg:items-start">
+            <div className="px-6 pt-10 pb-8 sm:pt-14 lg:px-10 lg:pt-14">
               <p className="font-mono text-xs tracking-widest text-header-text">
                 Personal engineering portfolio
               </p>
@@ -35,62 +66,77 @@ export default function Home() {
               <p className="mt-5 text-lg text-header-text">
                 {profile.role ?? "Role pending verification"}
               </p>
+              <p className="mt-3 max-w-xl text-header-text">
+                The published record covers apparel systems, healthcare
+                administration, retail software, Shopify, and A/B tests.
+              </p>
               <figure className="mt-8 max-w-2xl border-l-2 border-accent pl-5">
                 <blockquote className="text-xl leading-8 text-header-text">
                   {profile.promise}
                 </blockquote>
-                <figcaption className="site-hero-quiet mt-2 text-sm">
-                  {promiseLabel}
-                </figcaption>
               </figure>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-6 grid grid-cols-2 gap-3 sm:flex sm:flex-row sm:flex-wrap">
                 <Link
                   href="/projects"
-                  className="inline-flex min-h-11 items-center justify-center gap-2 bg-accent px-5 text-sm font-medium text-header-text"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 bg-accent px-3 text-center text-sm font-medium text-header-text sm:px-5"
                 >
                   <SectionMark id="work" />
                   View engineering work
                 </Link>
                 <Link
                   href="/universe"
-                  className="inline-flex min-h-11 items-center justify-center gap-2 border border-header-text/40 px-5 text-sm font-medium text-header-text"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 border border-header-text/40 px-3 text-center text-sm font-medium text-header-text sm:px-5"
                 >
                   <SectionMark id="universe" />
-                  Explore the universe
+                  Explore in 3D
                 </Link>
+                {profile.contact ? (
+                  <a
+                    href={`mailto:${profile.contact}`}
+                    className="col-span-2 inline-flex min-h-11 items-center justify-center px-3 text-sm font-medium text-header-text underline underline-offset-4 sm:col-span-1 sm:px-5"
+                  >
+                    {profile.contact}
+                  </a>
+                ) : null}
+                <a
+                  href="/cv.pdf"
+                  className="col-span-2 inline-flex min-h-11 items-center justify-center px-3 text-sm font-medium text-header-text underline underline-offset-4 sm:col-span-1 sm:px-5"
+                >
+                  Download CV
+                </a>
               </div>
-              <dl className="mt-8 grid grid-cols-2 gap-px border border-header-text/20">
-                <div className="p-3">
-                  <dt className="site-hero-quiet text-xs">Case studies</dt>
-                  <dd className="mt-1 font-mono text-lg text-header-text">
-                    {site.projects.length}
-                  </dd>
-                </div>
-                <div className="p-3">
-                  <dt className="site-hero-quiet text-xs">Districts</dt>
-                  <dd className="mt-1 font-mono text-lg text-header-text">
-                    {site.districts.length}
-                  </dd>
-                </div>
-              </dl>
+              {counts.length > 0 ? (
+                <dl
+                  className={[
+                    "mt-8 grid gap-px border border-header-text/20",
+                    counts.length === 3
+                      ? "grid-cols-3"
+                      : counts.length === 2
+                        ? "grid-cols-2"
+                        : "grid-cols-1",
+                  ].join(" ")}
+                >
+                  {counts.map((item) => (
+                    <div key={item.label} className="p-3">
+                      <dt className="site-hero-quiet text-xs">{item.label}</dt>
+                      <dd className="mt-1 font-mono text-lg text-header-text">
+                        {item.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : null}
             </div>
-            <figure className="relative aspect-[3/4] overflow-hidden lg:col-start-2 lg:row-span-2 lg:aspect-auto lg:h-full lg:min-h-[36rem]">
+            <figure className="relative aspect-video max-h-56 overflow-hidden lg:col-start-2 lg:row-start-1 lg:aspect-[3/4] lg:max-h-[32rem]">
               <Image
                 src={portraits.hero.src}
                 alt={portraits.hero.alt}
                 fill
                 priority
-                sizes="(min-width: 1024px) 34rem, 100vw"
+                sizes="(min-width: 1024px) 24rem, 100vw"
                 className="object-cover object-[center_18%]"
               />
             </figure>
-            <div className="district-stage relative px-6 pb-16 lg:col-start-1 lg:px-10">
-              <DistrictMap
-                districts={site.districts}
-                actions={districtActions}
-                variant="stage"
-              />
-            </div>
           </div>
         </section>
         <div className="home-index bg-paper px-6 pt-8 lg:sticky lg:top-[5.5rem] lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-start lg:px-6 lg:pt-16">
@@ -98,44 +144,11 @@ export default function Home() {
         </div>
         <div className="min-w-0 lg:col-start-2">
           <section
-            id="evidence"
-            aria-labelledby="evidence-heading"
-            className="field-ledger border-y border-line"
-          >
-            <div className="px-6 py-10 lg:px-10">
-              <h2
-                id="evidence-heading"
-                className="section-rise flex items-center gap-3 text-lg font-semibold"
-              >
-                <SectionMark id="evidence" />
-                Verified proof
-              </h2>
-              <p className="mt-2 max-w-2xl text-muted">
-                No measured outcomes are published yet. The career record lists
-                the approved roles. Outcome counts stay off until they are
-                checked.
-              </p>
-            </div>
-          </section>
-
-          <section
             id="work"
             aria-labelledby="work-heading"
-            className="relative overflow-hidden"
+            className="border-t border-line"
           >
-            <Image
-              src={portraits.desk.src}
-              alt=""
-              width={portraits.desk.width}
-              height={portraits.desk.height}
-              aria-hidden="true"
-              className="portrait-wash pointer-events-none absolute inset-y-0 right-0 h-full w-[min(100%,28rem)] object-cover opacity-[0.16]"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-paper from-45% via-paper/92 to-paper/55"
-            />
-            <div className="relative px-6 py-16 lg:px-10">
+            <div className="px-6 py-16 lg:px-10 lg:py-24">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <h2
                   id="work-heading"
@@ -152,12 +165,59 @@ export default function Home() {
                 </Link>
               </div>
               <p className="mt-3 max-w-2xl text-muted">
-                Each case study needs a verified role, contribution, and outcome
-                before it can appear.
+                The two EchoLogyx studies, then the apparel ERP. These studies
+                repeat the career record. They do not add outcomes. The index
+                lists every study.
               </p>
               <div className="mt-8">
-                <ProjectList projects={site.projects} heading="h3" />
+                <ProjectList
+                  projects={featuredProjects}
+                  heading="h3"
+                  layout="cards"
+                />
               </div>
+            </div>
+          </section>
+
+          <section className="district-stage site-hero px-6 py-10 lg:px-10">
+            <DistrictMap
+              districts={site.districts}
+              actions={districtActions}
+              variant="stage"
+            />
+          </section>
+
+          <section
+            id="evidence"
+            aria-labelledby="evidence-heading"
+            className="field-ledger border-y border-line"
+          >
+            <div className="px-6 py-10 lg:px-10">
+              <h2
+                id="evidence-heading"
+                className="section-rise flex items-center gap-3 text-lg font-semibold"
+              >
+                <SectionMark id="evidence" />
+                Evidence ledger
+              </h2>
+              <p className="mt-2 max-w-2xl text-muted">
+                No measured outcomes are published. Each line names its source.
+                Outcome counts stay off until they are checked.
+              </p>
+              <ul className="mt-6 max-w-2xl divide-y divide-line border-y border-line">
+                {evidenceLedger.map((item) => (
+                  <li key={item.claim} className="py-4">
+                    <StatusChip>{item.status}</StatusChip>
+                    <p className="mt-2 text-sm leading-6">{item.claim}</p>
+                    <a
+                      href={item.href}
+                      className="mt-1 inline-flex min-h-11 items-center text-sm text-ink underline underline-offset-4"
+                    >
+                      {item.link}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </section>
 
@@ -219,9 +279,19 @@ export default function Home() {
                         {district.name}
                       </Link>
                     </h3>
+                    {districtNotes[district.id] ? (
+                      <p className="relative z-10 mt-2">
+                        <StatusChip>Lab only</StatusChip>
+                      </p>
+                    ) : null}
                     <p className="mt-2 text-sm leading-6 text-muted">
                       {district.summary}
                     </p>
+                    {districtNotes[district.id] ? (
+                      <p className="relative z-10 mt-2 text-sm leading-6 text-muted">
+                        {districtNotes[district.id]}
+                      </p>
+                    ) : null}
                   </li>
                 ))}
               </ol>
@@ -231,21 +301,9 @@ export default function Home() {
           <section
             id="approach"
             aria-labelledby="approach-heading"
-            className="relative overflow-hidden border-t border-line"
+            className="border-t border-line"
           >
-            <Image
-              src={portraits.city.src}
-              alt=""
-              width={portraits.city.width}
-              height={portraits.city.height}
-              aria-hidden="true"
-              className="portrait-wash pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.22]"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-paper/86"
-            />
-            <div className="relative px-6 py-16 lg:px-10">
+            <div className="px-6 py-16 lg:px-10">
               <h2
                 id="approach-heading"
                 className="section-rise flex items-center gap-3 text-2xl font-semibold tracking-tight"
@@ -389,32 +447,41 @@ export default function Home() {
                     </li>
                   </ol>
                 </div>
-                <ul className="space-y-2 text-sm lg:pt-9">
-                  <li>
-                    <Link
-                      href="/labs/architecture"
-                      className="inline-flex min-h-11 items-center text-header-text underline underline-offset-4"
-                    >
-                      Open the synthetic architecture lab
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/labs/experimentation"
-                      className="inline-flex min-h-11 items-center text-header-text underline underline-offset-4"
-                    >
-                      Open the synthetic experimentation lab
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/labs/automation"
-                      className="inline-flex min-h-11 items-center text-header-text underline underline-offset-4"
-                    >
-                      Open the synthetic automation lab
-                    </Link>
-                  </li>
-                </ul>
+                <div className="text-sm lg:pt-9">
+                  {sample && sampleResult?.ok ? (
+                    <p className="site-hero-quiet mb-4 max-w-md leading-6">
+                      {sample.title}. Synthetic. Throughput{" "}
+                      {sampleResult.throughputPerSecond} /s.{" "}
+                      {sampleResult.stable ? "Stable." : "Not stable."}
+                    </p>
+                  ) : null}
+                  <ul className="space-y-2">
+                    <li>
+                      <Link
+                        href="/labs/architecture"
+                        className="inline-flex min-h-11 items-center text-header-text underline underline-offset-4"
+                      >
+                        Open the synthetic architecture lab
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/labs/experimentation"
+                        className="inline-flex min-h-11 items-center text-header-text underline underline-offset-4"
+                      >
+                        Open the synthetic experimentation lab
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/labs/automation"
+                        className="inline-flex min-h-11 items-center text-header-text underline underline-offset-4"
+                      >
+                        Open the synthetic automation lab
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
               </div>
             </div>
           </section>

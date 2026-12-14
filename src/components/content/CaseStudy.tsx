@@ -1,7 +1,13 @@
 import Link from "next/link";
 import { DecisionDetails } from "@/components/content/DecisionDetails";
 import { site } from "@/content/site";
-import { publishedDecisions } from "@/lib/content/publish";
+import {
+  adjacentStudies,
+  publishedDecisions,
+  publishedExperience,
+  stacksNamedIn,
+  studiesForOrganization,
+} from "@/lib/content/publish";
 import type { Project } from "@/schemas/content";
 
 function PeriodLine({
@@ -9,12 +15,13 @@ function PeriodLine({
 }: {
   period: { start?: string; end?: string } | undefined;
 }) {
-  const dates = [period?.start, period?.end].filter((value): value is string =>
-    Boolean(value),
-  );
-  if (dates.length === 0) return null;
+  if (!period?.start && !period?.end) return null;
 
-  return <p className="mt-2 text-sm text-muted">Period: {dates.join(" — ")}</p>;
+  return (
+    <p className="mt-2 text-sm text-muted">
+      Period: {period?.start ?? "Open"} — {period?.end ?? "Open"}
+    </p>
+  );
 }
 
 function RelatedList({
@@ -58,25 +65,46 @@ export function CaseStudy({ project }: { project: Project }) {
     project.districtIds.includes(item.id),
   );
 
-  return (
-    <article className="mx-auto w-full max-w-[76rem] px-6 pb-16">
-      <header className="pt-16">
-        <p className="text-sm font-medium tracking-wide text-accent">
-          Case study
-          {project.visibility === "anonymized" ? " · Anonymized" : ""}
-        </p>
-        <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
-          {project.title}
-        </h1>
-        <p className="mt-4 max-w-2xl text-lg leading-8 text-muted">
-          {project.summary}
-        </p>
-      </header>
+  const stacks = stacksNamedIn(project);
+  const { previous, next } = adjacentStudies(site.projects, project.id);
+  const employer = publishedExperience(site.experience)
+    .filter((item) => project.role.includes(item.organization))
+    .sort((a, b) => b.organization.length - a.organization.length)[0];
+  const related = employer
+    ? studiesForOrganization(site.projects, employer.organization).filter(
+        (item) => item.id !== project.id,
+      )
+    : [];
 
-      <section className="mt-10 max-w-2xl">
+  return (
+    <article className="mx-auto w-full max-w-[76rem] px-6 py-10">
+      {stacks.length > 0 ? (
+        <ul className="flex flex-wrap gap-2">
+          {stacks.map((name) => (
+            <li
+              key={name}
+              className="border border-line px-2 py-1 font-mono text-xs text-muted"
+            >
+              {name}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+
+      <section className={stacks.length > 0 ? "mt-10 max-w-2xl" : "max-w-2xl"}>
         <h2 className="text-lg font-semibold tracking-tight">Context</h2>
         <p className="mt-3 leading-7 text-muted">{project.context}</p>
         <p className="mt-4 text-sm text-muted">Role: {project.role}</p>
+        {employer ? (
+          <p>
+            <Link
+              href={`/experience/#${employer.id}`}
+              className="inline-flex min-h-11 items-center text-sm underline underline-offset-4"
+            >
+              Open this role
+            </Link>
+          </p>
+        ) : null}
         <PeriodLine period={project.period} />
       </section>
 
@@ -194,6 +222,45 @@ export function CaseStudy({ project }: { project: Project }) {
           .filter((item) => project.principleIds.includes(item.id))
           .map((item) => ({ id: item.id, label: item.name }))}
       />
+      {related.length > 0 && employer ? (
+        <RelatedList
+          title={`Other studies for ${employer.organization}`}
+          items={related.map((item) => ({
+            id: item.id,
+            href: `/projects/${item.slug}/`,
+            label: item.title,
+          }))}
+        />
+      ) : null}
+      {previous || next ? (
+        <nav
+          aria-label="Studies"
+          className="mt-12 grid gap-4 border-t border-line pt-8 sm:grid-cols-2"
+        >
+          {previous ? (
+            <Link
+              href={`/projects/${previous.slug}/`}
+              className="inline-flex min-h-11 flex-col justify-center"
+            >
+              <span className="text-xs text-muted">Previous</span>
+              <span className="underline underline-offset-4">
+                {previous.title}
+              </span>
+            </Link>
+          ) : (
+            <span />
+          )}
+          {next ? (
+            <Link
+              href={`/projects/${next.slug}/`}
+              className="inline-flex min-h-11 flex-col justify-center sm:items-end sm:text-right"
+            >
+              <span className="text-xs text-muted">Next</span>
+              <span className="underline underline-offset-4">{next.title}</span>
+            </Link>
+          ) : null}
+        </nav>
+      ) : null}
     </article>
   );
 }

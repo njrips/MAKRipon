@@ -18,13 +18,16 @@ test("recruiter can read the public shell without invented history", async ({
     page.getByRole("link", { name: "M.A.K. Ripon", exact: true }),
   ).toHaveAttribute("aria-current", "page");
   await expect(page.getByRole("heading", { name: "Experience" })).toBeVisible();
-  await expect(page.getByText("EchoLogyx LTD")).toBeVisible();
+  await expect(page.getByText("EchoLogyx LTD", { exact: true })).toBeVisible();
+  await expect(page.getByText("Working copy")).toHaveCount(0);
+  await expect(page.getByText("November 2022")).toHaveCount(0);
+  await expect(page.getByText("Case studies 0")).toHaveCount(0);
   await page.getByRole("link", { name: "View engineering work" }).click();
   await expect(page).toHaveURL(/\/projects\/?$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Engineering work",
   );
-  await expect(page.getByText("No approved case studies yet.")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Apparel ERP" })).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "What a published study contains" }),
   ).toBeVisible();
@@ -192,7 +195,9 @@ test("automation lab keeps a bounded trace", async ({ page }) => {
   await expect(
     page.getByRole("row", { name: /Condition filters the event/ }),
   ).toContainText("Filtered");
-  await expect(page.getByText("The condition matches.")).toBeVisible();
+  await expect(
+    page.locator("#trace").getByText("The condition matches."),
+  ).toBeVisible();
 });
 
 async function openMissingPage(page: Page) {

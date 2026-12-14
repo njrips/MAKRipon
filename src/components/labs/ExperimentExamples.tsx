@@ -1,6 +1,7 @@
 import { PageContents } from "@/components/content/PageContents";
 import { SectionMark } from "@/components/content/SectionMark";
 import { ComparisonTables } from "@/components/labs/ComparisonTables";
+import { SampleSizeControls } from "@/components/labs/LabControls";
 import { NarrowRecords } from "@/components/labs/NarrowRecords";
 import {
   compareProportions,
@@ -132,6 +133,7 @@ export function ExperimentExamples() {
             interpreted.
           </p>
         ) : null}
+        <SampleSizeControls />
         <NarrowRecords rows={recordRows} />
         <ComparisonTables
           caption="Synthetic two-proportion examples with the absolute difference, the 95% Wald interval, the z statistic, the two-sided p-value, and whether a decision is withheld."

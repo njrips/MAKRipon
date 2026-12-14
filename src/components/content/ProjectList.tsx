@@ -1,13 +1,38 @@
 import Link from "next/link";
-import { publishedProjects } from "@/lib/content/publish";
+import { StatusChip } from "@/components/content/StatusChip";
+import { publishedProjects, stacksNamedIn } from "@/lib/content/publish";
 import type { Project } from "@/schemas/content";
+
+function StackNames({
+  project,
+}: {
+  project: { contribution: readonly string[]; solution: string };
+}) {
+  const names = stacksNamedIn(project);
+  if (names.length === 0) return null;
+
+  return (
+    <ul className="mt-3 flex flex-wrap gap-2">
+      {names.map((name) => (
+        <li
+          key={name}
+          className="border border-line px-2 py-1 font-mono text-xs text-muted"
+        >
+          {name}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export function ProjectList({
   projects,
   heading = "h2",
+  layout = "list",
 }: {
   projects: readonly Project[];
   heading?: "h2" | "h3";
+  layout?: "list" | "cards";
 }) {
   const Title = heading;
   const visible = publishedProjects(projects);
@@ -21,11 +46,21 @@ export function ProjectList({
   }
 
   return (
-    <ul className="divide-y divide-line border-y border-line">
+    <ul
+      className={
+        layout === "cards"
+          ? "grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-3"
+          : "divide-y divide-line border-y border-line"
+      }
+    >
       {visible.map((project) => (
         <li
           key={project.id}
-          className="relative py-6 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent"
+          className={
+            layout === "cards"
+              ? "relative bg-paper p-5 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent"
+              : "relative py-6 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent"
+          }
         >
           <Title className="text-xl font-semibold tracking-tight">
             <Link
@@ -35,11 +70,17 @@ export function ProjectList({
               {project.title}
             </Link>
           </Title>
+          {project.outcomes.length === 0 ? (
+            <p className="mt-2">
+              <StatusChip>Self-reported</StatusChip>
+            </p>
+          ) : null}
           {project.visibility === "anonymized" ? (
             <p className="mt-2 text-sm text-muted">Anonymized record</p>
           ) : null}
           <p className="mt-2 max-w-2xl text-muted">{project.summary}</p>
           <p className="mt-3 text-sm text-muted">Role: {project.role}</p>
+          <StackNames project={project} />
         </li>
       ))}
     </ul>

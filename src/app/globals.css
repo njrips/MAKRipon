@@ -52,11 +52,11 @@
 
 html {
   color-scheme: light;
-  /* The sticky header wraps to 165px at 320px wide. Keep jumped targets below it. */
-  scroll-padding-top: 12rem;
+  /* The sticky header wraps to 205px at 320px wide and 117px at 640px. */
+  scroll-padding-top: 14.5rem;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   html {
     scroll-padding-top: 5.5rem;
   }
@@ -66,12 +66,14 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
+  line-height: 1.6;
 }
 
 h1,
 h2,
 h3 {
   font-family: var(--font-display);
+  line-height: 1.15;
   text-wrap: balance;
 }
 
@@ -204,6 +206,15 @@ footer :focus-visible,
   transform: translateY(0.75rem);
 }
 
+dialog.command-palette {
+  margin: auto;
+  color: var(--ink);
+}
+
+dialog.command-palette::backdrop {
+  background: rgb(20 19 17 / 0.72);
+}
+
 section:target > h2,
 section:target > div > h2,
 section:target > div > div > h2,
@@ -215,6 +226,11 @@ li:target > h2 {
 @media print {
   .capability-record[hidden] {
     display: block !important;
+  }
+
+  details.earlier-career::details-content {
+    content-visibility: visible;
+    display: block;
   }
 
   .skip-link,
@@ -344,6 +360,12 @@ li:target > h2 {
       animation-range: entry 16% cover 40%;
     }
   }
+}
+
+html[data-motion="paused"] .section-rise,
+html[data-motion="paused"] .approach-step,
+html[data-motion="paused"] .district-map-node {
+  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

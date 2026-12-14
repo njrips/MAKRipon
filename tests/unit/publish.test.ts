@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
+import { site } from "@/content/site";
 import {
+  adjacentStudies,
   projectStaticParams,
   publishedDecisions,
   publishedExperience,
   publishedProjects,
+  studiesForOrganization,
 } from "@/lib/content/publish";
 import type { Decision, Experience, Project } from "@/schemas/content";
 
@@ -88,5 +91,39 @@ describe("published records", () => {
       ]),
     ).toEqual([{ slug: "sample-system" }]);
     expect(projectStaticParams([])).toEqual([{ slug: "_placeholder" }]);
+  });
+
+  it("walks published studies and keeps private ones out of the sequence", () => {
+    const first = { ...project, id: "first", slug: "first" };
+    const hidden = {
+      ...project,
+      id: "hidden",
+      slug: "hidden",
+      visibility: "private" as const,
+    };
+    const third = { ...project, id: "third", slug: "third" };
+    const sequence = adjacentStudies([first, hidden, third], "hidden");
+    expect(sequence.previous).toBeUndefined();
+    expect(sequence.next).toBeUndefined();
+    expect(adjacentStudies([first, hidden, third], "third").previous?.id).toBe(
+      "first",
+    );
+  });
+
+  it("groups the published JCL studies under that organization", () => {
+    expect(
+      studiesForOrganization(site.projects, "JCL Group").map(
+        (item) => item.slug,
+      ),
+    ).toEqual(["apparel-erp", "hr-access"]);
+  });
+
+  it("keeps SplitBase client stores and commercial figures out of the record", () => {
+    const text = JSON.stringify(site);
+    expect(text).toContain("SplitBase clients");
+    expect(text).not.toMatch(
+      /Merman|Prime Sports|Welcome Kit|Priceify|splitter\.echologyx/,
+    );
+    expect(text).not.toMatch(/\$\d/);
   });
 });

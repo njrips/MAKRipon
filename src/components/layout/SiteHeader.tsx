@@ -22,8 +22,11 @@ const links = [
   { href: "/projects", label: "Work" },
   { href: "/experience", label: "Experience" },
   { href: "/capabilities", label: "Capabilities" },
+  { href: "/labs", label: "Labs" },
+  { href: "/decisions", label: "Decisions" },
   { href: "/cv", label: "CV" },
   { href: "/contact", label: "Contact" },
+  { href: "/universe", label: "Explore in 3D" },
 ];
 
 export function SiteHeader({ brand }: { brand: string }) {

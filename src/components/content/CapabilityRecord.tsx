@@ -4,6 +4,10 @@ import { useEffect, useSyncExternalStore } from "react";
 import type { KeyboardEvent } from "react";
 import Link from "next/link";
 import { DistrictSilhouette } from "@/components/content/DistrictSilhouette";
+import { StatusChip } from "@/components/content/StatusChip";
+import { districtNotes } from "@/content/districtNotes";
+import { site } from "@/content/site";
+import { studiesForDistrict } from "@/lib/content/publish";
 import type { District } from "@/schemas/content";
 
 type DistrictAction = { href: string; label: string };
@@ -109,7 +113,17 @@ export function CapabilityRecord({
                 </h2>
                 <DistrictSilhouette id={district.id} />
               </div>
+              {districtNotes[district.id] ? (
+                <p className="mt-3">
+                  <StatusChip>Lab only</StatusChip>
+                </p>
+              ) : null}
               <p className="mt-3 max-w-xl text-muted">{district.summary}</p>
+              {districtNotes[district.id] ? (
+                <p className="mt-2 max-w-xl text-sm text-muted">
+                  {districtNotes[district.id]}
+                </p>
+              ) : null}
               {action ? (
                 <p className="mt-4">
                   <Link
@@ -120,6 +134,18 @@ export function CapabilityRecord({
                   </Link>
                 </p>
               ) : null}
+              <ul>
+                {studiesForDistrict(site.projects, district.id).map((study) => (
+                  <li key={study.id}>
+                    <Link
+                      href={`/projects/${study.slug}`}
+                      className="inline-flex min-h-11 items-center text-sm text-ink underline underline-offset-4"
+                    >
+                      {study.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </section>
           );
         })}

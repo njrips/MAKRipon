@@ -1,5 +1,10 @@
-import type { District } from "@/schemas/content";
+"use client";
+
+import { useState } from "react";
 import { districtLayouts } from "@/components/content/districtGeometry";
+import { site } from "@/content/site";
+import { studiesForDistrict } from "@/lib/content/publish";
+import type { District } from "@/schemas/content";
 
 type DistrictAction = { href: string; label: string };
 
@@ -44,6 +49,12 @@ export function DistrictMap({
   });
 
   const stage = variant === "stage";
+  const [activeId, setActiveId] = useState(entries[0]?.district.id ?? "");
+  const active =
+    entries.find((entry) => entry.district.id === activeId) ?? entries[0];
+  const evidence = active
+    ? studiesForDistrict(site.projects, active.district.id)[0]
+    : undefined;
 
   return (
     <figure
@@ -123,6 +134,8 @@ export function DistrictMap({
                   ? `${district.name}. Show this record`
                   : `${district.name}. ${action.label}`
               }
+              onFocus={() => setActiveId(district.id)}
+              onMouseEnter={() => setActiveId(district.id)}
             >
               <g transform={`translate(${layout.x} ${layout.y})`}>
                 <path
@@ -143,6 +156,38 @@ export function DistrictMap({
           ))}
         </svg>
       </div>
+      {active ? (
+        <div className={stage ? "mt-4 max-w-md" : "mt-4 max-w-2xl"}>
+          <p
+            className={
+              stage ? "font-medium text-header-text" : "font-medium text-ink"
+            }
+          >
+            {active.district.name}
+          </p>
+          <p
+            className={
+              stage ? "site-hero-quiet mt-1 text-sm" : "mt-1 text-sm text-muted"
+            }
+          >
+            {active.district.summary}
+          </p>
+          <p className="mt-1">
+            <a
+              href={
+                evidence ? `/projects/${evidence.slug}/` : active.action.href
+              }
+              className={
+                stage
+                  ? "inline-flex min-h-11 items-center text-sm text-header-text underline underline-offset-4"
+                  : "inline-flex min-h-11 items-center text-sm text-ink underline underline-offset-4"
+              }
+            >
+              {evidence ? evidence.title : active.action.label}
+            </a>
+          </p>
+        </div>
+      ) : null}
       {stage || linkMode === "record" ? null : (
         <ol className="mt-6 grid gap-2 text-sm sm:grid-cols-2">
           {entries.map(({ district, action }, index) => (
