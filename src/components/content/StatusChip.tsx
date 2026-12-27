@@ -1,6 +1,6 @@
 export function StatusChip({ children }: { children: string }) {
   return (
-    <span className="inline-flex items-center border border-accent px-2 py-1 font-mono text-xs text-accent">
+    <span className="status-chip inline-flex w-fit items-center gap-1.5 rounded-full border border-accent/60 bg-accent/5 px-2.5 py-1 font-mono text-xs text-accent">
       {children}
     </span>
   );

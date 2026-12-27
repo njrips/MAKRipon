@@ -1,5 +1,9 @@
 import type { Decision, Experience, Project } from "@/schemas/content";
 
+export function isEmptyList(items: readonly unknown[]): boolean {
+  return items.length === 0;
+}
+
 export function publishedProjects(projects: readonly Project[]): Project[] {
   return projects.filter((project) => project.visibility !== "private");
 }
@@ -71,6 +75,16 @@ export function studiesForDistrict(
   return publishedProjects(projects).filter((project) =>
     project.districtIds.includes(districtId),
   );
+}
+
+/** Catalog entries named by the published studies in a district. */
+export function catalogForStudies<T extends { id: string }>(
+  studies: readonly Project[],
+  items: readonly T[],
+  key: "capabilityIds" | "technologyIds" | "principleIds",
+) {
+  const ids = new Set(studies.flatMap((study) => study[key]));
+  return items.filter((item) => ids.has(item.id));
 }
 
 /** Static export requires one path. This slug renders the not-found page. */

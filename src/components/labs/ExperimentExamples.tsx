@@ -1,7 +1,11 @@
 import { PageContents } from "@/components/content/PageContents";
 import { SectionMark } from "@/components/content/SectionMark";
 import { ComparisonTables } from "@/components/labs/ComparisonTables";
-import { SampleSizeControls } from "@/components/labs/LabControls";
+import {
+  ExperimentControls,
+  SampleSizeControls,
+} from "@/components/labs/LabControls";
+import { LabNavigation } from "@/components/labs/LabNavigation";
 import { NarrowRecords } from "@/components/labs/NarrowRecords";
 import {
   compareProportions,
@@ -18,6 +22,7 @@ const decisionLabel = {
 } as const;
 
 const sections = [
+  { id: "interactive-planning-section", label: "Interactive labs" },
   { id: "examples", label: "Worked examples" },
   { id: "assumptions", label: "Assumptions" },
 ] as const;
@@ -77,6 +82,20 @@ export function ExperimentExamples() {
     <div className="mx-auto w-full max-w-[76rem] px-6">
       <PageContents sections={sections} />
       <section
+        id="interactive-planning-section"
+        aria-labelledby="interactive-planning-section-heading"
+        className="mt-10"
+      >
+        <h2
+          id="interactive-planning-section-heading"
+          className="text-lg font-semibold tracking-tight"
+        >
+          Interactive labs
+        </h2>
+        <SampleSizeControls />
+        <ExperimentControls />
+      </section>
+      <section
         id="examples"
         aria-labelledby="examples-heading"
         className="mt-10"
@@ -133,7 +152,6 @@ export function ExperimentExamples() {
             interpreted.
           </p>
         ) : null}
-        <SampleSizeControls />
         <NarrowRecords rows={recordRows} />
         <ComparisonTables
           caption="Synthetic two-proportion examples with the absolute difference, the 95% Wald interval, the z statistic, the two-sided p-value, and whether a decision is withheld."
@@ -156,6 +174,7 @@ export function ExperimentExamples() {
             : null}
         </ul>
       </section>
+      <LabNavigation />
     </div>
   );
 }

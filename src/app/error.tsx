@@ -1,12 +1,15 @@
 "use client";
 
+import Link from "next/link";
 import { Main } from "@/components/layout/Main";
 
 export default function Error({
   reset,
+  retry,
 }: {
   error: Error & { digest?: string };
   reset: () => void;
+  retry?: () => void;
 }) {
   return (
     <Main className="mx-auto w-full max-w-[76rem] px-6 py-16">
@@ -17,13 +20,28 @@ export default function Error({
         The page did not finish rendering. Nothing from the failure is shown
         here.
       </p>
-      <button
-        type="button"
-        onClick={() => reset()}
-        className="mt-8 inline-flex min-h-11 items-center border border-line px-5 text-sm font-medium"
-      >
-        Try again
-      </button>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <button
+          type="button"
+          onClick={() => (retry ? retry() : reset())}
+          className="portfolio-button portfolio-button-primary"
+        >
+          Try again
+        </button>
+        <button
+          type="button"
+          onClick={() => window.location.reload()}
+          className="portfolio-button"
+        >
+          Reload page
+        </button>
+        <Link href="/" className="portfolio-button">
+          Go to home
+        </Link>
+        <Link href="/search/" className="portfolio-button">
+          Search the site
+        </Link>
+      </div>
     </Main>
   );
 }

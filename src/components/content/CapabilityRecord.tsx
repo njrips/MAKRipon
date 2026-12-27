@@ -3,6 +3,7 @@
 import { useEffect, useSyncExternalStore } from "react";
 import type { KeyboardEvent } from "react";
 import Link from "next/link";
+import { DistrictCatalog } from "@/components/content/DistrictCatalog";
 import { DistrictSilhouette } from "@/components/content/DistrictSilhouette";
 import { StatusChip } from "@/components/content/StatusChip";
 import { districtNotes } from "@/content/districtNotes";
@@ -14,7 +15,11 @@ type DistrictAction = { href: string; label: string };
 
 function subscribe(onChange: () => void) {
   window.addEventListener("hashchange", onChange);
-  return () => window.removeEventListener("hashchange", onChange);
+  window.addEventListener("popstate", onChange);
+  return () => {
+    window.removeEventListener("hashchange", onChange);
+    window.removeEventListener("popstate", onChange);
+  };
 }
 
 function currentHash() {
@@ -65,12 +70,20 @@ export function CapabilityRecord({
     document.getElementById(`capability-option-${next}`)?.focus();
   }
 
+  if (districts.length === 0) {
+    return (
+      <p className="border border-dashed border-line px-5 py-8 text-sm text-muted">
+        No districts are published yet.
+      </p>
+    );
+  }
+
   return (
     <div className="min-w-0">
       <div
         role="listbox"
         aria-label="Districts"
-        className="grid gap-1"
+        className="universe-options grid gap-2 sm:grid-cols-2"
         onKeyDown={onListKeyDown}
       >
         {districts.map((district) => {
@@ -124,8 +137,16 @@ export function CapabilityRecord({
                   {districtNotes[district.id]}
                 </p>
               ) : null}
+              <p className="mt-4">
+                <Link
+                  href={`/capabilities/${district.id}/`}
+                  className="inline-flex min-h-11 items-center text-sm text-ink underline underline-offset-4"
+                >
+                  Open this district
+                </Link>
+              </p>
               {action ? (
-                <p className="mt-4">
+                <p>
                   <Link
                     href={action.href}
                     className="inline-flex min-h-11 items-center text-sm text-ink underline underline-offset-4"
@@ -138,7 +159,7 @@ export function CapabilityRecord({
                 {studiesForDistrict(site.projects, district.id).map((study) => (
                   <li key={study.id}>
                     <Link
-                      href={`/projects/${study.slug}`}
+                      href={`/projects/${study.slug}/`}
                       className="inline-flex min-h-11 items-center text-sm text-ink underline underline-offset-4"
                     >
                       {study.title}
@@ -146,6 +167,7 @@ export function CapabilityRecord({
                   </li>
                 ))}
               </ul>
+              <DistrictCatalog districtId={district.id} headingLevel={3} />
             </section>
           );
         })}

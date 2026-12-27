@@ -2,6 +2,7 @@ import { PageContents } from "@/components/content/PageContents";
 import { SectionMark } from "@/components/content/SectionMark";
 import { ComparisonTables } from "@/components/labs/ComparisonTables";
 import { AutomationControls } from "@/components/labs/LabControls";
+import { LabNavigation } from "@/components/labs/LabNavigation";
 import { NarrowRecords } from "@/components/labs/NarrowRecords";
 import {
   automationExamples,
@@ -19,6 +20,7 @@ const statusLabel = {
 } as const;
 
 const sections = [
+  { id: "interactive-automation-section", label: "Interactive lab" },
   { id: "examples", label: "Worked examples" },
   { id: "trace", label: "One trace" },
   { id: "assumptions", label: "Assumptions" },
@@ -50,6 +52,19 @@ export function AutomationExamples() {
     <div className="mx-auto w-full max-w-[76rem] px-6">
       <PageContents sections={sections} />
       <section
+        id="interactive-automation-section"
+        aria-labelledby="interactive-automation-section-heading"
+        className="mt-10"
+      >
+        <h2
+          id="interactive-automation-section-heading"
+          className="text-lg font-semibold tracking-tight"
+        >
+          Interactive lab
+        </h2>
+        <AutomationControls />
+      </section>
+      <section
         id="examples"
         aria-labelledby="examples-heading"
         className="mt-10"
@@ -67,7 +82,6 @@ export function AutomationExamples() {
           once, and a person can still be required after success. None of these
           statuses is a production reliability claim.
         </p>
-        <AutomationControls />
         <NarrowRecords rows={recordRows} />
         <ComparisonTables
           caption="Synthetic automation traces with the final status and the number of API attempts."
@@ -112,6 +126,7 @@ export function AutomationExamples() {
             : null}
         </ul>
       </section>
+      <LabNavigation />
     </div>
   );
 }

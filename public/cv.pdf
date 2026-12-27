@@ -1,93 +1,166 @@
 %PDF-1.4
 1 0 obj
-<< /Type /Catalog /Pages 2 0 R >>
+<< /Type /Catalog /Pages 2 0 R /Lang (en) /ViewerPreferences << /DisplayDocTitle true >> /Outlines 15 0 R >>
 endobj
 2 0 obj
-<< /Type /Pages /Count 1 /Kids [3 0 R] >>
+<< /Type /Pages /Count 2 /Kids [7 0 R 11 0 R] >>
 endobj
 3 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
 endobj
 4 0 obj
-<< /Length 2616 >>
-stream
-BT
-/F1 18 Tf
-/F1 18 Tf
-1 0 0 1 54 760 Tm (M.A.K. Ripon) Tj
-/F1 12 Tf
-1 0 0 1 54 732 Tm (Software Engineer) Tj
-/F1 11 Tf
-1 0 0 1 54 716 Tm (njrips@gmail.com) Tj
-1 0 0 1 54 700 Tm (This file repeats the published career record.) Tj
-1 0 0 1 54 684 Tm () Tj
-/F1 12 Tf
-1 0 0 1 54 668 Tm (Software Engineer) Tj
-/F1 11 Tf
-1 0 0 1 54 652 Tm (EchoLogyx LTD  2021-08 to Open) Tj
-1 0 0 1 54 636 Tm (Software engineering at EchoLogyx, including work for SplitBase clients.) Tj
-1 0 0 1 54 620 Tm (- Built and changed Shopify themes, apps, product pages, carts, bundles, discounts,) Tj
-1 0 0 1 54 604 Tm (and integrations for SplitBase clients.) Tj
-1 0 0 1 54 588 Tm (- Reviewed whether a requested price, shipping, content, or cart experiment was) Tj
-1 0 0 1 54 572 Tm (feasible on the store and the testing tool before building it.) Tj
-1 0 0 1 54 556 Tm (- Implemented experiments with Intelligems, including variations that needed custom) Tj
-1 0 0 1 54 540 Tm (storefront code.) Tj
-1 0 0 1 54 524 Tm (- Checked experiment tracking in Google Tag Manager and Google Analytics 4 after) Tj
-1 0 0 1 54 508 Tm (storefront changes.) Tj
-1 0 0 1 54 492 Tm (- Reviewed requirements and technical limits before development, interviewed) Tj
-1 0 0 1 54 476 Tm (developers, and helped new team members understand the projects.) Tj
-1 0 0 1 54 460 Tm () Tj
-/F1 12 Tf
-1 0 0 1 54 444 Tm (Assistant Manager \(Software & IT\)) Tj
-/F1 11 Tf
-1 0 0 1 54 428 Tm (JCL Group  2015-09 to 2021-07) Tj
-1 0 0 1 54 412 Tm (Software and IT for JCL Group.) Tj
-1 0 0 1 54 396 Tm () Tj
-/F1 12 Tf
-1 0 0 1 54 380 Tm (Senior Software Developer) Tj
-/F1 11 Tf
-1 0 0 1 54 364 Tm (SoltechBD  2014-04 to 2015-08) Tj
-1 0 0 1 54 348 Tm (Senior software development at SoltechBD.) Tj
-1 0 0 1 54 332 Tm () Tj
-/F1 12 Tf
-1 0 0 1 54 316 Tm (Software Developer) Tj
-/F1 11 Tf
-1 0 0 1 54 300 Tm (Iris Technology Bangladesh  2014-01 to 2014-03) Tj
-1 0 0 1 54 284 Tm (Software development at Iris Technology Bangladesh.) Tj
-1 0 0 1 54 268 Tm () Tj
-/F1 12 Tf
-1 0 0 1 54 252 Tm (Programmer) Tj
-/F1 11 Tf
-1 0 0 1 54 236 Tm (Insert Technologies  2012-07 to 2013-12) Tj
-1 0 0 1 54 220 Tm (Programming at Insert Technologies.) Tj
-1 0 0 1 54 204 Tm () Tj
-/F1 12 Tf
-1 0 0 1 54 188 Tm (Project Supervisor) Tj
-/F1 11 Tf
-1 0 0 1 54 172 Tm (Intelligent Image Management Ltd.  2012-02 to 2012-06) Tj
-1 0 0 1 54 156 Tm (Project supervision at Intelligent Image Management Ltd.) Tj
-1 0 0 1 54 140 Tm () Tj
-/F1 12 Tf
-1 0 0 1 54 124 Tm (SEO Specialist) Tj
-/F1 11 Tf
-1 0 0 1 54 108 Tm (Egen Solutions  2008-03 to 2010-08) Tj
-1 0 0 1 54 92 Tm (SEO work at Egen Solutions.) Tj
-1 0 0 1 54 76 Tm () Tj
-ET
-endstream
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 5 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+<< /Title (M.A.K. Ripon - Concise CV) /Author (M.A.K. Ripon) /Subject (Software Engineer) >>
+endobj
+6 0 obj
+<< /Length 5005 >>
+stream
+0.10 0.10 0.09 rg BT /F2 24 Tf 1 0 0 1 50 742.00 Tm (M.A.K. Ripon) Tj ET
+0.10 0.10 0.09 rg BT /F2 13 Tf 1 0 0 1 50 712.50 Tm (Software Engineer) Tj ET
+0.04 0.36 0.44 rg BT /F1 10 Tf 1 0 0 1 50 694.00 Tm (njrips@gmail.com) Tj ET
+0.04 0.36 0.44 rg BT /F1 10 Tf 1 0 0 1 50 680.50 Tm (https://makripon.com/) Tj ET
+0.10 0.10 0.09 rg BT /F1 11 Tf 1 0 0 1 50 662.00 Tm (I engineer complex ideas into practical digital systems.) Tj ET
+0.10 0.10 0.09 rg BT /F2 14 Tf 1 0 0 1 50 631.50 Tm (Experience) Tj ET
+0.72 0.70 0.66 RG 0.6 w 50 620.00 m 562 620.00 l S
+0.10 0.10 0.09 rg BT /F2 11.5 Tf 1 0 0 1 50 607.00 Tm (Software Engineer) Tj ET
+0.29 0.27 0.25 rg BT /F1 9.5 Tf 1 0 0 1 50 592.00 Tm (EchoLogyx LTD | 2021-08 to Open) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 50 579.00 Tm (Software engineering at EchoLogyx, including work for SplitBase clients.) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 63 563.50 Tm (Laravel development for Wubbleyou.) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 52 563.50 Tm (-) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 63 549.00 Tm (JavaScript A/B tests with Google Optimize, VWO, and Convert.) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 52 549.00 Tm (-) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 63 534.50 Tm (Showed new employees how those A/B testing tools were used.) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 52 534.50 Tm (-) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 63 520.00 Tm (Built and changed Shopify themes, apps, product pages, carts, bundles, discounts, and integrations for) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 52 520.00 Tm (-) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 63 506.50 Tm (SplitBase clients.) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 63 492.00 Tm (Reviewed whether a requested price, shipping, content, or cart experiment was feasible on the store and the) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 52 492.00 Tm (-) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 63 478.50 Tm (testing tool before building it.) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 63 464.00 Tm (Implemented experiments with Intelligems, including variations that needed custom storefront code.) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 52 464.00 Tm (-) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 63 449.50 Tm (Checked experiment tracking in Google Tag Manager and Google Analytics 4 after storefront changes.) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 52 449.50 Tm (-) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 63 435.00 Tm (Reviewed requirements and technical limits before development, interviewed developers, and helped new team) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 52 435.00 Tm (-) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 63 421.50 Tm (members understand the projects.) Tj ET
+0.10 0.10 0.09 rg BT /F2 11.5 Tf 1 0 0 1 50 399.00 Tm (Assistant Manager \(Software & IT\)) Tj ET
+0.29 0.27 0.25 rg BT /F1 9.5 Tf 1 0 0 1 50 384.00 Tm (JCL Group | 2015-09 to 2021-07) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 50 371.00 Tm (Software and IT for JCL Group.) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 63 355.50 Tm (Built an apparel ERP, including store and inventory, accounts and commercial, and a visual planning board for) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 52 355.50 Tm (-) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 63 342.00 Tm (order lines.) Tj ET
+0.10 0.10 0.09 rg BT /F2 11.5 Tf 1 0 0 1 50 319.50 Tm (Senior Software Developer) Tj ET
+0.29 0.27 0.25 rg BT /F1 9.5 Tf 1 0 0 1 50 304.50 Tm (SoltechBD | 2014-04 to 2015-08) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 50 291.50 Tm (Senior software development at SoltechBD.) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 63 276.00 Tm (Built the Green Grade UpSkill compliance exam system with Ruby on Rails and an Android app.) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 52 276.00 Tm (-) Tj ET
+0.10 0.10 0.09 rg BT /F2 11.5 Tf 1 0 0 1 50 253.50 Tm (Software Developer) Tj ET
+0.29 0.27 0.25 rg BT /F1 9.5 Tf 1 0 0 1 50 238.50 Tm (Iris Technology Bangladesh | 2014-01 to 2014-03) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 50 225.50 Tm (Software development at Iris Technology Bangladesh.) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 63 210.00 Tm (Built the Sazoo online shoe store, with 3D product views, using CodeIgniter and jQuery.) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 52 210.00 Tm (-) Tj ET
+0.10 0.10 0.09 rg BT /F2 11.5 Tf 1 0 0 1 50 187.50 Tm (Programmer) Tj ET
+0.29 0.27 0.25 rg BT /F1 9.5 Tf 1 0 0 1 50 172.50 Tm (Insert Technologies | 2012-07 to 2013-12) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 50 159.50 Tm (Programming at Insert Technologies.) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 63 144.00 Tm (Built the Bangladesh Medical and Dental Council doctor registration and certification system with Zend.) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 52 144.00 Tm (-) Tj ET
+0.29 0.27 0.25 rg BT /F1 8.5 Tf 1 0 0 1 50 32 Tm (M.A.K. Ripon | Concise CV) Tj ET
+0.29 0.27 0.25 rg BT /F1 8.5 Tf 1 0 0 1 500 32 Tm (1 / 2) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 6 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Annots [8 0 R 9 0 R] >>
+endobj
+8 0 obj
+<< /Type /Annot /Subtype /Link /Rect [50 692 129.6 704] /Border [0 0 0] /A << /S /URI /URI (mailto:njrips@gmail.com) >> >>
+endobj
+9 0 obj
+<< /Type /Annot /Subtype /Link /Rect [50 678.5 145.59 690.5] /Border [0 0 0] /A << /S /URI /URI (https://makripon.com/) >> >>
+endobj
+10 0 obj
+<< /Length 2912 >>
+stream
+0.10 0.10 0.09 rg BT /F2 11.5 Tf 1 0 0 1 50 742.00 Tm (Project Supervisor) Tj ET
+0.29 0.27 0.25 rg BT /F1 9.5 Tf 1 0 0 1 50 727.00 Tm (Intelligent Image Management Ltd. | 2012-02 to 2012-06) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 50 714.00 Tm (Project supervision at Intelligent Image Management Ltd.) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 63 698.50 Tm (Checked quality for a Google Street View privacy-blurring project.) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 52 698.50 Tm (-) Tj ET
+0.10 0.10 0.09 rg BT /F2 11.5 Tf 1 0 0 1 50 676.00 Tm (SEO Specialist) Tj ET
+0.29 0.27 0.25 rg BT /F1 9.5 Tf 1 0 0 1 50 661.00 Tm (Egen Solutions | 2008-03 to 2010-08) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 50 648.00 Tm (SEO work at Egen Solutions.) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 63 632.50 Tm (Affiliate marketing, blogging, SEO, and forex monitoring.) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 52 632.50 Tm (-) Tj ET
+0.10 0.10 0.09 rg BT /F2 14 Tf 1 0 0 1 50 598.00 Tm (Case studies) Tj ET
+0.72 0.70 0.66 RG 0.6 w 50 586.50 m 562 586.50 l S
+0.04 0.36 0.44 rg BT /F2 11.5 Tf 1 0 0 1 50 573.50 Tm (Experiments for SplitBase clients) Tj ET
+0.29 0.27 0.25 rg BT /F1 9.5 Tf 1 0 0 1 50 558.50 Tm (2021-08 to Open) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 50 545.50 Tm (Shopify storefront work and experiment implementation for SplitBase clients. Client stores and measured results) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 50 532.00 Tm (are not published.) Tj ET
+0.04 0.36 0.44 rg BT /F2 11.5 Tf 1 0 0 1 50 508.50 Tm (A/B tests for Wubbleyou) Tj ET
+0.29 0.27 0.25 rg BT /F1 9.5 Tf 1 0 0 1 50 493.50 Tm (2021-08 to Open) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 50 480.50 Tm (JavaScript A/B tests with Google Optimize, VWO, and Convert.) Tj ET
+0.04 0.36 0.44 rg BT /F2 11.5 Tf 1 0 0 1 50 457.00 Tm (Apparel ERP) Tj ET
+0.29 0.27 0.25 rg BT /F1 9.5 Tf 1 0 0 1 50 442.00 Tm (2015-09 to 2021-07) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 50 429.00 Tm (An apparel ERP with store and inventory, accounts and commercial, and a visual planning board for order lines.) Tj ET
+0.10 0.10 0.09 rg BT /F2 14 Tf 1 0 0 1 50 393.50 Tm (Technology exposure) Tj ET
+0.72 0.70 0.66 RG 0.6 w 50 382.00 m 562 382.00 l S
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 50 369.00 Tm (Joomla, WordPress, PHP, Zend, CodeIgniter, jQuery, Ruby on Rails, Android, Node.js, ExtJS, Symfony, Yii,) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 50 355.50 Tm (Proteus, C, Express, JavaScript, Laravel, Bootstrap, HTML, CSS, Shopify, Intelligems, Google Tag Manager,) Tj ET
+0.10 0.10 0.09 rg BT /F1 10 Tf 1 0 0 1 50 342.00 Tm (Google Analytics 4, Google Optimize, VWO, Convert) Tj ET
+0.29 0.27 0.25 rg BT /F1 9.5 Tf 1 0 0 1 50 326.50 Tm (Exposure, not a mastery claim.) Tj ET
+0.29 0.27 0.25 rg BT /F1 8.5 Tf 1 0 0 1 50 32 Tm (M.A.K. Ripon | Concise CV) Tj ET
+0.29 0.27 0.25 rg BT /F1 8.5 Tf 1 0 0 1 500 32 Tm (2 / 2) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 10 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Annots [12 0 R 13 0 R 14 0 R] >>
+endobj
+12 0 obj
+<< /Type /Annot /Subtype /Link /Rect [50 571.5 238.25 585] /Border [0 0 0] /A << /S /URI /URI (https://makripon.com/projects/splitbase-client-experiments/) >> >>
+endobj
+13 0 obj
+<< /Type /Annot /Subtype /Link /Rect [50 506.5 188.16 520] /Border [0 0 0] /A << /S /URI /URI (https://makripon.com/projects/wubbleyou-experiments/) >> >>
+endobj
+14 0 obj
+<< /Type /Annot /Subtype /Link /Rect [50 455 124.45 468.5] /Border [0 0 0] /A << /S /URI /URI (https://makripon.com/projects/apparel-erp/) >> >>
+endobj
+15 0 obj
+<< /Type /Outlines /First 16 0 R /Last 18 0 R /Count 3 >>
+endobj
+16 0 obj
+<< /Title (Experience) /Parent 15 0 R /Next 17 0 R /Dest [7 0 R /XYZ 0 647.5 null] >>
+endobj
+17 0 obj
+<< /Title (Case studies) /Parent 15 0 R /Prev 16 0 R /Next 18 0 R /Dest [11 0 R /XYZ 0 614 null] >>
+endobj
+18 0 obj
+<< /Title (Technology exposure) /Parent 15 0 R /Prev 17 0 R /Dest [11 0 R /XYZ 0 409.5 null] >>
 endobj
 xref
-0 6
+0 19
 0000000000 65535 f 
 0000000009 00000 n 
-0000000058 00000 n 
-0000000115 00000 n 
-0000000241 00000 n 
-0000002909 00000 n 
-trailer << /Size 6 /Root 1 0 R >>
+0000000133 00000 n 
+0000000197 00000 n 
+0000000294 00000 n 
+0000000396 00000 n 
+0000000504 00000 n 
+0000005561 00000 n 
+0000005719 00000 n 
+0000005857 00000 n 
+0000005998 00000 n 
+0000008963 00000 n 
+0000009132 00000 n 
+0000009310 00000 n 
+0000009481 00000 n 
+0000009642 00000 n 
+0000009716 00000 n 
+0000009818 00000 n 
+0000009934 00000 n 
+trailer << /Size 19 /Root 1 0 R /Info 5 0 R >>
 startxref
-2979
+10046
 %%EOF

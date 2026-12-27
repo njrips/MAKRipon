@@ -2,10 +2,12 @@ import { describe, expect, it } from "vitest";
 import { site } from "@/content/site";
 import {
   adjacentStudies,
+  catalogForStudies,
   projectStaticParams,
   publishedDecisions,
   publishedExperience,
   publishedProjects,
+  studiesForDistrict,
   studiesForOrganization,
 } from "@/lib/content/publish";
 import type { Decision, Experience, Project } from "@/schemas/content";
@@ -107,6 +109,23 @@ describe("published records", () => {
     expect(sequence.next).toBeUndefined();
     expect(adjacentStudies([first, hidden, third], "third").previous?.id).toBe(
       "first",
+    );
+  });
+
+  it("collects catalog entries named by the studies in a district", () => {
+    const studies = studiesForDistrict(site.projects, "systems");
+    expect(
+      catalogForStudies(studies, site.capabilities, "capabilityIds").map(
+        (item) => item.id,
+      ),
+    ).toEqual(["apparel-erp", "hr-access", "doctor-registration"]);
+    expect(
+      catalogForStudies(studies, site.technologies, "technologyIds").some(
+        (item) => item.id === "laravel",
+      ),
+    ).toBe(true);
+    expect(catalogForStudies(studies, site.principles, "principleIds")).toEqual(
+      [],
     );
   });
 

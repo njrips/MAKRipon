@@ -2,6 +2,7 @@ import { PageContents } from "@/components/content/PageContents";
 import { SectionMark } from "@/components/content/SectionMark";
 import { ComparisonTables } from "@/components/labs/ComparisonTables";
 import { ArchitectureControls } from "@/components/labs/LabControls";
+import { LabNavigation } from "@/components/labs/LabNavigation";
 import { NarrowRecords } from "@/components/labs/NarrowRecords";
 import {
   capacityExamples,
@@ -9,6 +10,7 @@ import {
 } from "@/features/simulations/architecture/capacity";
 
 const sections = [
+  { id: "interactive-architecture-section", label: "Interactive lab" },
   { id: "examples", label: "Worked examples" },
   { id: "assumptions", label: "Assumptions" },
 ] as const;
@@ -113,6 +115,19 @@ export function ArchitectureExamples() {
     <div className="mx-auto w-full max-w-[76rem] px-6">
       <PageContents sections={sections} />
       <section
+        id="interactive-architecture-section"
+        aria-labelledby="interactive-architecture-section-heading"
+        className="mt-10"
+      >
+        <h2
+          id="interactive-architecture-section-heading"
+          className="text-lg font-semibold tracking-tight"
+        >
+          Interactive lab
+        </h2>
+        <ArchitectureControls />
+      </section>
+      <section
         id="examples"
         aria-labelledby="examples-heading"
         className="mt-10"
@@ -129,7 +144,6 @@ export function ArchitectureExamples() {
           model. They are not measurements from a production system.
         </p>
         <CapacityFlow />
-        <ArchitectureControls />
         <NarrowRecords rows={recordRows} />
         <ComparisonTables
           caption="Synthetic architecture examples with arrivals, capacity, throughput, queue growth, and rejected demand, in units per second."
@@ -153,6 +167,7 @@ export function ArchitectureExamples() {
           <li>Units are requests per second.</li>
         </ul>
       </section>
+      <LabNavigation />
     </div>
   );
 }

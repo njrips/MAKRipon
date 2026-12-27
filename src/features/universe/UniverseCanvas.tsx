@@ -44,7 +44,7 @@ function SceneGuards({ onLost }: { onLost: () => void }) {
   const setFrameloop = useThree((state) => state.setFrameloop);
 
   useEffect(() => {
-    renderer.setClearColor("#141311");
+    renderer.setClearColor("#07111f");
     camera.lookAt(...overviewLook);
     invalidate();
 
@@ -182,18 +182,18 @@ function useSolid(selected: boolean) {
   const material = useMemo(() => {
     if (!selected) {
       return new MeshStandardMaterial({
-        color: "#1d4e3a",
+        color: "#0c1828",
         roughness: 0.72,
         metalness: 0.04,
       });
     }
     const node = new MeshStandardNodeMaterial({
-      color: "#1d4e3a",
+      color: "#0c1828",
       roughness: 0.55,
       metalness: 0.08,
     });
     const rim = pow(oneMinus(abs(dot(normalView, positionViewDirection))), 2.2);
-    node.emissiveNode = mix(color("#14382c"), color("#f7f5f0"), rim);
+    node.emissiveNode = mix(color("#1c3148"), color("#5ad4f0"), rim);
     return node;
   }, [selected]);
 
@@ -256,7 +256,7 @@ function DistrictMesh({
         }}
       />
       <lineSegments geometry={edges} scale={selected ? 1.06 : 1}>
-        <lineBasicMaterial color={selected ? "#f7f5f0" : "#d4cfc4"} />
+        <lineBasicMaterial color={selected ? "#e7f0fb" : "#b7c9de"} />
       </lineSegments>
     </group>
   );
@@ -269,7 +269,7 @@ function ContactDisc({ id, selected }: { id: string; selected: boolean }) {
     [selected],
   );
   const material = useMemo(
-    () => new MeshBasicMaterial({ color: "#0e0d0c" }),
+    () => new MeshBasicMaterial({ color: "#050a14" }),
     [],
   );
 
@@ -313,7 +313,7 @@ function CoreLinks({ ids }: { ids: readonly string[] }) {
   const material = useMemo(
     () =>
       new LineBasicMaterial({
-        color: "#d4cfc4",
+        color: "#b7c9de",
         transparent: true,
         opacity: 0.45,
       }),
@@ -336,7 +336,7 @@ function Ground() {
   const material = useMemo(
     () =>
       new MeshStandardMaterial({
-        color: "#0e0d0c",
+        color: "#050a14",
         roughness: 1,
         metalness: 0,
       }),
@@ -384,7 +384,7 @@ export function UniverseCanvas({
     [framed],
   );
   const frame = useRef<HTMLDivElement>(null);
-  const fog = useMemo(() => new Fog("#141311", 8, 22), []);
+  const fog = useMemo(() => new Fog("#07111f", 8, 22), []);
 
   useEffect(() => {
     const canvas = frame.current?.querySelector("canvas");

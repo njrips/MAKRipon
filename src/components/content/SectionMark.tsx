@@ -5,6 +5,8 @@ const marks = {
   approach: "M5 17V7h6v5h8",
   experience: "M8 4v16M8 9h8M8 15h5",
   universe: "M12 8a4 4 0 1 0 0.01 0M12 4v2M18.5 16.5l-1.5-1M5.5 16.5l1.5-1",
+  "universe-map":
+    "M12 8a4 4 0 1 0 0.01 0M12 4v2M18.5 16.5l-1.5-1M5.5 16.5l1.5-1",
   contact: "M5 7h14v10H5zM5 8l7 5 7-5",
   decisions: "M6 5h12v14H6zM9 9h6M9 13h6M9 17h3",
   labs: "M6 6h4v4H6zM14 6h4v4h-4zM10 14h4v4h-4z",

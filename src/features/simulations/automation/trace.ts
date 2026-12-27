@@ -55,6 +55,12 @@ function invalid(input: AutomationInput, seed: number): string | null {
   if (!Number.isInteger(input.maxRetries) || input.maxRetries < 0) {
     return "Retry bound must be a whole number of zero or more.";
   }
+  if (input.maxRetries > 100) {
+    return "Retry bound must be 100 or less.";
+  }
+  if (!Number.isSafeInteger(input.apiFailuresBeforeSuccess)) {
+    return "API failures must be a safe whole number.";
+  }
   return null;
 }
 

@@ -15,7 +15,9 @@ test("recruiter can read the public shell without invented history", async ({
     page.getByText("I engineer complex ideas into practical digital systems."),
   ).toBeVisible();
   await expect(
-    page.getByRole("link", { name: "NEXUS", exact: true }),
+    page
+      .getByRole("banner")
+      .getByRole("link", { name: "M.A.K. Ripon", exact: true }),
   ).toHaveAttribute("aria-current", "page");
   await expect(
     page.getByRole("heading", { name: "My Career Journey" }),
@@ -38,11 +40,19 @@ test("recruiter can read the public shell without invented history", async ({
     .getByRole("navigation", { name: "Primary" })
     .getByRole("link", { name: "About" })
     .click();
+  await expect(page).toHaveURL(/\/about\/?$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "M.A.K. Ripon",
+  );
+  await expect(page.getByText("Software Engineer").first()).toBeVisible();
+  await page.getByRole("link", { name: "Open the career record" }).click();
   await expect(page).toHaveURL(/\/experience\/?$/);
   await expect(
     page.getByRole("heading", { name: "Software Engineer" }),
   ).toBeVisible();
-  await expect(page.getByText("2021-08 — Open")).toBeVisible();
+  await expect(
+    page.locator("#echologyx").getByText("2021-08 — Open"),
+  ).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "What a published role contains" }),
   ).toHaveCount(0);
@@ -52,9 +62,13 @@ test("recruiter can read the public shell without invented history", async ({
     .getByRole("link", { name: "Capabilities", exact: true })
     .click();
   await expect(page).toHaveURL(/\/capabilities\/?$/);
-  await expect(page.getByRole("heading", { name: "Nexus Core" })).toBeVisible();
   await expect(
-    page.getByRole("option", { name: "Systems Architecture" }),
+    page.getByRole("heading", { name: "Engineering Core" }),
+  ).toBeVisible();
+  await expect(
+    page
+      .getByRole("listbox", { name: "Districts" })
+      .getByRole("option", { name: "Systems Architecture" }),
   ).toBeVisible();
 
   await page
@@ -63,7 +77,7 @@ test("recruiter can read the public shell without invented history", async ({
     .click();
   await expect(page).toHaveURL(/\/contact\/?$/);
   await expect(
-    page.getByRole("link", { name: "njrips@gmail.com" }),
+    page.getByRole("main").getByRole("link", { name: "njrips@gmail.com" }),
   ).toHaveAttribute("href", "mailto:njrips@gmail.com");
 });
 
@@ -78,7 +92,9 @@ test("the CV repeats the published roles and leaves private facts off", async ({
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/cv\/?$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("CV");
-  await expect(page.getByText("EchoLogyx LTD")).toBeVisible();
+  await expect(
+    page.locator("main").getByText("EchoLogyx LTD", { exact: true }),
+  ).toBeVisible();
   await expect(page.getByText("2021-08 — Open")).toBeVisible();
   const text = await page.locator("main").innerText();
   expect(text).not.toContain("1911");
@@ -159,7 +175,9 @@ test("architecture lab shows synthetic worked examples", async ({ page }) => {
       name: "Labs",
     }),
   ).toBeVisible();
-  await expect(page.getByText("Synthetic data.")).toBeVisible();
+  await expect(
+    page.locator("#examples").getByText("Synthetic data."),
+  ).toBeVisible();
   await expect(
     page.getByRole("row", { name: /Queue falls behind/ }),
   ).toContainText("No");
@@ -170,7 +188,9 @@ test("experimentation lab withholds an early read", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Experimentation lab",
   );
-  await expect(page.getByText("Synthetic data.")).toBeVisible();
+  await expect(
+    page.locator("#examples").getByText("Synthetic data."),
+  ).toBeVisible();
   await expect(
     page.getByRole("row", { name: /Same counts, read early/ }),
   ).toContainText("Withheld");
@@ -219,6 +239,14 @@ test("unknown addresses explain where to go", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "This page is not on the site",
   );
+  const robots = await page
+    .locator('meta[name="robots"]')
+    .evaluateAll((nodes) =>
+      nodes.map((node) => node.getAttribute("content") ?? ""),
+    );
+  expect(robots.some((value) => value.includes("noindex"))).toBe(true);
+  expect(robots.some((value) => value === "index, follow")).toBe(false);
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
   await page
     .getByRole("navigation", { name: "Primary" })
     .getByRole("link", { name: "Home" })
@@ -277,12 +305,26 @@ test("the district map selects a record before the lab", async ({ page }) => {
   await expect(page).toHaveURL(/\/labs\/architecture\/?$/);
 });
 
+test("district actions keep the trailing-slash canonical form", async ({
+  page,
+}) => {
+  await page.goto("/universe/");
+  const record = page.getByRole("region", { name: "District record" });
+  await expect(
+    record.getByRole("link", { name: "Open the career record" }),
+  ).toHaveAttribute("href", "/experience/");
+  await page.goto("/capabilities/");
+  await expect(
+    page.locator("#core").getByRole("link", { name: "Open the career record" }),
+  ).toHaveAttribute("href", "/experience/");
+});
+
 test("the capability list selects a record from the keyboard", async ({
   page,
 }) => {
   await page.goto("/capabilities/");
   const list = page.getByRole("listbox", { name: "Districts" });
-  await list.getByRole("option", { name: "Nexus Core" }).focus();
+  await list.getByRole("option", { name: "Engineering Core" }).focus();
   await page.keyboard.press("ArrowDown");
   await expect(page).toHaveURL(/\/capabilities\/#systems$/);
   await expect(page.locator("#systems")).toBeVisible();
@@ -301,11 +343,11 @@ test("reduced motion still shows the next page", async ({ page }) => {
     .getByRole("navigation", { name: "Primary" })
     .getByRole("link", { name: "About" })
     .click();
-  await expect(page).toHaveURL(/\/experience\/?$/);
+  await expect(page).toHaveURL(/\/about\/?$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Experience",
+    "M.A.K. Ripon",
   );
-  await expect(page.getByText("EchoLogyx LTD")).toBeVisible();
+  await expect(page.getByText("Software Engineer").first()).toBeVisible();
 });
 
 test("a narrow experience page and architecture lab stay on the screen", async ({
@@ -350,6 +392,14 @@ test("reduced motion leaves district labels fully visible", async ({
 
 test("menus name the current page", async ({ page }) => {
   await page.goto("/projects/");
+  await expect(
+    page.getByRole("banner").getByRole("link", { name: "CV", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page
+      .getByRole("navigation", { name: "Primary" })
+      .getByRole("link", { name: "Experience" }),
+  ).toBeVisible();
   const projects = page
     .getByRole("navigation", { name: "Primary" })
     .getByRole("link", { name: "Projects" });
@@ -415,6 +465,50 @@ test("a lab page lists its sections", async ({ page }) => {
   await expect(assumptions).toHaveAttribute("aria-current", "true");
 });
 
+test("the footer keeps the published email on every page", async ({ page }) => {
+  await page.goto("/experience/");
+  const footer = page.locator("footer");
+  await expect(page.locator("footer")).toHaveCount(1);
+  await expect(footer.getByText("M.A.K. Ripon", { exact: true })).toBeVisible();
+  await expect(
+    footer.getByRole("link", { name: "M.A.K. Ripon", exact: true }),
+  ).toHaveAttribute("href", "/");
+  await expect(
+    footer.getByRole("link", { name: "njrips@gmail.com" }),
+  ).toHaveAttribute("href", "mailto:njrips@gmail.com");
+  await expect(
+    footer.getByRole("navigation", { name: "Footer" }).getByRole("link", {
+      name: "Universe",
+      exact: true,
+    }),
+  ).toHaveAttribute("href", "/universe/");
+  await expect(
+    footer.getByRole("navigation", { name: "Footer" }).getByRole("link", {
+      name: "Experience",
+      exact: true,
+    }),
+  ).toHaveAttribute("aria-current", "page");
+  await expect(
+    footer.getByRole("link", { name: "Download CV", exact: true }),
+  ).toHaveAttribute("href", "/cv.pdf");
+  await expect(
+    footer.locator(
+      'a[href*="linkedin"], a[href*="github"], a[href*="youtube"], a[href*="twitter"], a[href*="x.com"]',
+    ),
+  ).toHaveCount(0);
+  await page.setViewportSize({ width: 320, height: 800 });
+  const overflow = await page.evaluate(
+    () =>
+      document.documentElement.scrollWidth -
+      document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+  const footerHeight = await footer.evaluate(
+    (node) => node.getBoundingClientRect().height,
+  );
+  expect(footerHeight).toBeLessThan(900);
+});
+
 test("an empty contact page points at the published record", async ({
   page,
 }) => {
@@ -452,7 +546,7 @@ test("a narrow lab keeps the decision on the screen", async ({ page }) => {
 });
 
 const districtNames = [
-  "Nexus Core",
+  "Engineering Core",
   "Systems Architecture",
   "Product Engineering",
   "Commerce & Experimentation",
@@ -497,9 +591,12 @@ test("a district hash opens that record", async ({ page }) => {
   await expect(
     record.getByRole("heading", { name: "Systems Architecture" }),
   ).toBeVisible();
+  await expect(
+    record.getByRole("link", { name: "Open this district" }),
+  ).toHaveAttribute("href", /\/capabilities\/systems\/?$/);
   await page.goto("/universe/#missing");
   await expect(
-    record.getByRole("heading", { name: "Nexus Core" }),
+    record.getByRole("heading", { name: "Engineering Core" }),
   ).toBeVisible();
 });
 
@@ -528,7 +625,7 @@ test("reduced motion leaves the universe record readable", async ({ page }) => {
   await page.goto("/universe/");
   const record = page.getByRole("region", { name: "District record" });
   await expect(
-    record.getByRole("heading", { name: "Nexus Core" }),
+    record.getByRole("heading", { name: "Engineering Core" }),
   ).toBeVisible();
   await expect(
     record.getByRole("button", { name: "Hold the camera still" }),
@@ -571,4 +668,239 @@ test("skip link targets the main content", async ({ page }) => {
   const content = page.locator("#content");
   await expect(content).toBeFocused();
   await expect(content).toHaveCSS("outline-style", "solid");
+});
+
+test("new html routes open with trailing slashes", async ({ page }) => {
+  for (const path of [
+    "/about/",
+    "/insights/",
+    "/search/",
+    "/capabilities/systems/",
+  ]) {
+    await page.goto(path);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      new RegExp(`${path.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`),
+    );
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+      "content",
+      new RegExp(`${path.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`),
+    );
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  }
+  await page.goto("/insights/");
+  await expect(
+    page.getByRole("heading", { name: "Evidence ledger" }),
+  ).toBeVisible();
+  await page.goto("/search/");
+  await page.getByLabel("Filter the published catalog").fill("no-such-entry");
+  await expect(page.getByText("No matching entry.")).toBeVisible();
+  await expect(page.getByText("0 matching entries.")).toHaveCount(0);
+  await page.getByLabel("Filter the published catalog").fill("Apparel ERP");
+  await expect(
+    page.getByRole("link", { name: "Apparel ERP Work" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Apparel ERP Capabilities" }),
+  ).toBeVisible();
+  await page.getByLabel("Filter the published catalog").fill("Laravel");
+  await expect(
+    page.getByRole("link", { name: "Laravel Technologies" }),
+  ).toBeVisible();
+  await page.getByLabel("Filter the published catalog").fill("Green Grade");
+  await expect(
+    page.getByRole("link", { name: "Compliance exam Evidence" }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Compliance exam Evidence" }).click();
+  await expect(page).toHaveURL(/\/insights\/#ledger$/);
+  await expect(page.locator("#ledger")).toBeVisible();
+  await page.goto("/search/");
+  await page
+    .getByLabel("Filter the published catalog")
+    .fill("Clarify the problem");
+  await page.getByRole("link", { name: "Understand Approach" }).click();
+  await expect(page).toHaveURL(/\/insights\/#approach$/);
+  await expect(page.locator("#approach")).toBeVisible();
+  await page.goto("/capabilities/systems/");
+  await expect(
+    page.getByRole("link", { name: "Open the architecture lab" }),
+  ).toBeVisible();
+  await page.goto("/about/");
+  const breadcrumb = await page
+    .locator('.page-mast script[type="application/ld+json"]')
+    .evaluate((node) => node.textContent ?? "");
+  expect(breadcrumb).toContain("BreadcrumbList");
+  await page.goto("/");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    "https://makripon.com/",
+  );
+});
+
+async function systemScheme(page: Page) {
+  return page.evaluate(() =>
+    window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light",
+  );
+}
+
+test("an explicit theme choice survives reload", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("header .theme-control button")).toHaveCount(1);
+  await expect(page.locator("footer .theme-control")).toHaveCount(0);
+  const system = await systemScheme(page);
+  const opposite = system === "dark" ? "light" : "dark";
+  const theme = page.getByRole("button", {
+    name:
+      opposite === "dark" ? "Switch to dark theme" : "Switch to light theme",
+  });
+  const box = await theme.boundingBox();
+  expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+  expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
+  await theme.hover();
+  const tip = page.locator(".theme-control").getByRole("tooltip");
+  await expect(tip).toHaveCSS("opacity", "1");
+  await theme.focus();
+  await page.keyboard.press("Escape");
+  await expect(tip).toHaveCSS("opacity", "0");
+  await theme.click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", opposite);
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", opposite);
+  await page.getByRole("button", { name: "Follow the system theme" }).click();
+  await expect(page.locator("html")).not.toHaveAttribute("data-theme", "light");
+  await expect(page.locator("html")).not.toHaveAttribute("data-theme", "dark");
+});
+
+test("reduced motion skips the theme sky animation", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const system = await systemScheme(page);
+  const opposite = system === "dark" ? "light" : "dark";
+  await page
+    .getByRole("button", {
+      name:
+        opposite === "dark" ? "Switch to dark theme" : "Switch to light theme",
+    })
+    .click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", opposite);
+  await expect(page.locator(".theme-sky")).toHaveCount(0);
+});
+
+test("a case study links published technology names", async ({ page }) => {
+  await page.goto("/projects/apparel-erp/");
+  await expect(page.getByRole("heading", { name: "Role" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Constraints" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Alternatives" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Implementation" }),
+  ).toBeVisible();
+  const laravel = page
+    .getByRole("main")
+    .getByRole("link", { name: "Laravel", exact: true });
+  await expect(laravel).toHaveAttribute("href", /\/capabilities\/#laravel$/);
+  await laravel.click();
+  await expect(page).toHaveURL(/\/capabilities\/#laravel$/);
+  await expect(page.locator("#laravel")).toBeVisible();
+});
+
+test("a case study stack chip opens the named technology", async ({ page }) => {
+  await page.goto("/projects/sazoo/");
+  const chip = page
+    .locator("article > ul")
+    .first()
+    .getByRole("link", { name: "CodeIgniter", exact: true });
+  await expect(chip).toHaveAttribute("href", /\/capabilities\/#codeigniter$/);
+  const box = await chip.boundingBox();
+  expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+});
+
+test("a district room lists published capabilities and honest gaps", async ({
+  page,
+}) => {
+  await page.goto("/capabilities/systems/");
+  await expect(
+    page.getByRole("heading", { name: "Related capabilities" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("main").getByRole("link", { name: "Apparel ERP" }),
+  ).toHaveCount(2);
+  await expect(
+    page.getByRole("link", { name: "Laravel", exact: true }),
+  ).toHaveAttribute("href", /\/capabilities\/#laravel$/);
+  await expect(
+    page.getByText(
+      "The published record does not assign a principle to this district.",
+    ),
+  ).toBeVisible();
+  await page.goto("/capabilities/core/");
+  await expect(
+    page.getByRole("link", { name: "Understand", exact: true }),
+  ).toHaveAttribute("href", /\/capabilities\/#understand$/);
+  await page.goto("/about/");
+  const profile = await page
+    .locator('script[type="application/ld+json"]')
+    .evaluateAll((nodes) =>
+      nodes
+        .map((node) => node.textContent ?? "")
+        .find((text) => text.includes("ProfilePage")),
+    );
+  expect(profile).toContain("Software Engineer");
+  expect(profile).not.toContain("knowsAbout");
+  expect(profile).not.toContain("sameAs");
+});
+
+test("the command palette opens a filtered page", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Find a page" }).click();
+  const filter = page.getByRole("combobox", { name: "Filter pages" });
+  await expect(filter).toBeFocused();
+  await expect(filter).toHaveAttribute("aria-expanded", "true");
+  await filter.fill("Laravel");
+  const laravel = page.getByRole("option", { name: "Laravel Technologies" });
+  await expect(laravel).toBeVisible();
+  await laravel.click();
+  await expect(page).toHaveURL(/\/capabilities\/#laravel$/);
+});
+
+test("the home hero clears the wrapped header", async ({ page }) => {
+  for (const width of [320, 502, 640]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+    await expect(page.locator(".hero-stage p").first()).toBeVisible();
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const header = document.querySelector("body > header");
+          const hello = document.querySelector(".hero-stage p");
+          if (!header || !hello) return -1;
+          return (
+            hello.getBoundingClientRect().top -
+            header.getBoundingClientRect().bottom
+          );
+        }),
+      )
+      .toBeGreaterThanOrEqual(8);
+  }
+});
+
+test("a printed home page hides the theme control", async ({ page }) => {
+  await page.goto("/");
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator(".theme-control")).toBeHidden();
+  await expect(page.locator(".hero-world")).toBeHidden();
+  await expect(page.locator(".hero-scrim")).toBeHidden();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCSS(
+    "color",
+    "rgb(26, 25, 22)",
+  );
+  await expect(page.locator(".hero-stage")).toHaveCSS(
+    "background-color",
+    "rgb(255, 255, 255)",
+  );
 });

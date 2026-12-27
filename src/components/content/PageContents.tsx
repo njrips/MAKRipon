@@ -5,10 +5,11 @@ import { SectionMark } from "@/components/content/SectionMark";
 
 const homeSections = [
   { id: "work", label: "Featured Case Studies" },
+  { id: "universe-map", label: "Explore the Engineering Universe" },
   { id: "capabilities", label: "Technical Capabilities" },
   { id: "experience", label: "My Career Journey" },
   { id: "labs", label: "Engineering Labs" },
-  { id: "universe", label: "Step into the NEXUS Universe" },
+  { id: "universe", label: "Step into the Engineering Universe" },
   { id: "evidence", label: "Evidence ledger" },
   { id: "approach", label: "Engineering approach" },
   { id: "contact", label: "Let's Connect" },
@@ -17,9 +18,11 @@ const homeSections = [
 export function PageContents({
   sections = homeSections,
   rail = false,
+  compact = false,
 }: {
   sections?: readonly { id: string; label: string }[];
   rail?: boolean;
+  compact?: boolean;
 }) {
   const [active, setActive] = useState<string | null>(null);
 
@@ -63,38 +66,66 @@ export function PageContents({
     };
   }, [sections]);
 
+  const list = (
+    <ol
+      className={[
+        "mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm",
+        rail ? "lg:flex-col lg:gap-0" : "",
+      ].join(" ")}
+    >
+      {sections.map((section) => {
+        const current = active === section.id;
+        return (
+          <li key={section.id}>
+            <a
+              href={`#${section.id}`}
+              aria-current={current ? "true" : undefined}
+              className={[
+                "inline-flex min-h-11 items-center gap-2 text-ink underline-offset-4 decoration-2",
+                current ? "underline" : "hover:underline",
+              ].join(" ")}
+              onClick={() => setActive(section.id)}
+            >
+              <SectionMark id={section.id} />
+              {section.label}
+            </a>
+          </li>
+        );
+      })}
+    </ol>
+  );
+
+  if (compact) {
+    return (
+      <nav
+        aria-label="On this page"
+        className="page-contents page-contents-compact mt-6 rounded-2xl border border-line/60 bg-paper p-4"
+      >
+        <details className="home-contents-disclosure md:hidden">
+          <summary className="flex min-h-11 cursor-pointer items-center text-sm font-medium">
+            On this page
+          </summary>
+          {list}
+        </details>
+        <div className="hidden md:block">
+          <p className="text-sm font-medium">On this page</p>
+          {list}
+        </div>
+      </nav>
+    );
+  }
+
   return (
     <nav
       aria-label="On this page"
-      className={rail ? "lg:sticky lg:top-[5.5rem]" : "mt-10"}
+      className={
+        rail
+          ? "page-contents page-contents-rail lg:sticky lg:top-[7.5rem] xl:top-[5.5rem]"
+          : "page-contents mt-10"
+      }
     >
       <p className="text-sm font-medium">On this page</p>
-      <ol
-        className={[
-          "mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm",
-          rail ? "lg:flex-col lg:gap-0" : "",
-        ].join(" ")}
-      >
-        {sections.map((section) => {
-          const current = active === section.id;
-          return (
-            <li key={section.id}>
-              <a
-                href={`#${section.id}`}
-                aria-current={current ? "true" : undefined}
-                className={[
-                  "inline-flex min-h-11 items-center gap-2 text-ink underline-offset-4 decoration-2",
-                  current ? "underline" : "hover:underline",
-                ].join(" ")}
-                onClick={() => setActive(section.id)}
-              >
-                <SectionMark id={section.id} />
-                {section.label}
-              </a>
-            </li>
-          );
-        })}
-      </ol>
+      {list}
     </nav>
   );
 }

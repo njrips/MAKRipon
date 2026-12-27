@@ -62,12 +62,12 @@ function StudyLinks({ organization }: { organization: string }) {
   if (studies.length === 0) return null;
 
   return (
-    <ul className="mt-3 pl-6 lg:col-start-2">
+    <ul className="career-studies mt-3 flex flex-wrap gap-x-3 gap-y-2 pl-6 lg:col-start-2">
       {studies.map((study) => (
         <li key={study.id}>
           <Link
-            href={`/projects/${study.slug}`}
-            className="inline-flex min-h-11 items-center text-sm text-ink underline underline-offset-4"
+            href={`/projects/${study.slug}/`}
+            className="career-study-link inline-flex min-h-11 items-center text-sm text-ink underline underline-offset-4"
           >
             {study.title}
           </Link>
@@ -89,7 +89,8 @@ function Role({
   return (
     <li
       id={item.id}
-      className="relative grid grid-cols-1 border-b border-line py-6 lg:grid-cols-[9rem_minmax(0,1fr)] lg:py-8"
+      data-filter-record={item.id}
+      className="career-role relative grid grid-cols-1 border-b border-line py-6 lg:grid-cols-[9rem_minmax(0,1fr)] lg:py-8"
     >
       <span
         aria-hidden="true"
@@ -103,7 +104,7 @@ function Role({
         {item.title}
       </Title>
       <p className="mt-1 pl-6 text-muted lg:col-start-2">{item.organization}</p>
-      <p className="mt-2 pl-6 font-mono text-xs text-muted lg:sticky lg:top-[5.5rem] lg:col-start-1 lg:row-span-5 lg:row-start-1 lg:mt-0 lg:self-start lg:pl-0 lg:pt-1">
+      <p className="mt-2 pl-6 font-mono text-xs text-muted lg:sticky lg:top-[7.5rem] xl:top-[5.5rem] lg:col-start-1 lg:row-span-5 lg:row-start-1 lg:mt-0 lg:self-start lg:pl-0 lg:pt-1">
         {item.start}
         {" — "}
         {item.end ?? "Open"}

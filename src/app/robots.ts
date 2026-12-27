@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: "/projects/_placeholder",
+      disallow: "/projects/_placeholder/",
     },
     sitemap: "https://makripon.com/sitemap.xml",
   };

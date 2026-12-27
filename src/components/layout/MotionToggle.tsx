@@ -2,11 +2,14 @@
 
 import { useEffect, useState } from "react";
 
+export const motionEvent = "nexus:motion-change";
+
 export function MotionToggle() {
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     document.documentElement.dataset.motion = paused ? "paused" : "play";
+    window.dispatchEvent(new Event(motionEvent));
   }, [paused]);
 
   return (

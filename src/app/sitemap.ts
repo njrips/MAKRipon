@@ -8,9 +8,14 @@ export const dynamic = "force-static";
 
 const paths = [
   "/",
+  "/about/",
   "/projects/",
+  "/collection/",
   "/experience/",
   "/capabilities/",
+  "/insights/",
+  "/search/",
+  "/guide/",
   "/labs/",
   "/labs/architecture/",
   "/labs/experimentation/",
@@ -25,7 +30,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const studyPaths = publishedProjects(site.projects).map(
     (project) => `/projects/${project.slug}/`,
   );
-  return [...paths, ...studyPaths].map((path) => ({
+  const districtPaths = site.districts.map(
+    (district) => `/capabilities/${district.id}/`,
+  );
+  return [...paths, ...studyPaths, ...districtPaths].map((path) => ({
     url: `${siteUrl}${path}`,
   }));
 }

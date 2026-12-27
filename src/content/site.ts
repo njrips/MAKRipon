@@ -36,8 +36,18 @@ export const site: SiteContent = {
       validation: [],
       outcomes: [],
       lessons: ["No measured outcome from this work is published."],
-      capabilityIds: [],
-      technologyIds: [],
+      capabilityIds: ["apparel-erp"],
+      technologyIds: [
+        "node-js",
+        "express",
+        "javascript",
+        "extjs",
+        "laravel",
+        "bootstrap",
+        "codeigniter",
+        "html",
+        "css",
+      ],
       principleIds: [],
       districtIds: ["systems"],
       assetIds: [],
@@ -63,8 +73,8 @@ export const site: SiteContent = {
       validation: [],
       outcomes: [],
       lessons: ["No measured outcome from this work is published."],
-      capabilityIds: [],
-      technologyIds: [],
+      capabilityIds: ["doctor-registration"],
+      technologyIds: ["zend"],
       principleIds: [],
       districtIds: ["systems", "product"],
       assetIds: [],
@@ -90,8 +100,8 @@ export const site: SiteContent = {
       validation: [],
       outcomes: [],
       lessons: ["No measured outcome from this work is published."],
-      capabilityIds: [],
-      technologyIds: [],
+      capabilityIds: ["ab-testing"],
+      technologyIds: ["javascript", "google-optimize", "vwo", "convert"],
       principleIds: [],
       districtIds: ["commerce"],
       assetIds: [],
@@ -120,8 +130,13 @@ export const site: SiteContent = {
       validation: [],
       outcomes: [],
       lessons: ["No measured outcome from this work is published."],
-      capabilityIds: [],
-      technologyIds: [],
+      capabilityIds: ["shopify-storefront"],
+      technologyIds: [
+        "shopify",
+        "intelligems",
+        "google-tag-manager",
+        "google-analytics-4",
+      ],
       principleIds: [],
       districtIds: ["commerce"],
       assetIds: [],
@@ -147,7 +162,7 @@ export const site: SiteContent = {
       validation: [],
       outcomes: [],
       lessons: ["No measured outcome from this work is published."],
-      capabilityIds: [],
+      capabilityIds: ["hr-access"],
       technologyIds: [],
       principleIds: [],
       districtIds: ["systems", "leadership"],
@@ -174,8 +189,8 @@ export const site: SiteContent = {
       validation: [],
       outcomes: [],
       lessons: ["No measured outcome from this work is published."],
-      capabilityIds: [],
-      technologyIds: [],
+      capabilityIds: ["compliance-exam"],
+      technologyIds: ["ruby-on-rails", "android"],
       principleIds: [],
       districtIds: ["product"],
       assetIds: [],
@@ -201,8 +216,8 @@ export const site: SiteContent = {
       validation: [],
       outcomes: [],
       lessons: ["No measured outcome from this work is published."],
-      capabilityIds: [],
-      technologyIds: [],
+      capabilityIds: ["online-store"],
+      technologyIds: ["codeigniter", "jquery"],
       principleIds: [],
       districtIds: ["product"],
       assetIds: [],
@@ -319,13 +334,246 @@ export const site: SiteContent = {
     },
   ],
   decisions: [],
-  capabilities: [],
-  technologies: [],
-  principles: [],
+  capabilities: [
+    {
+      id: "apparel-erp",
+      name: "Apparel ERP",
+      summary:
+        "Store and inventory, accounts and commercial, and a visual planning board for order lines, named in the JCL Group record.",
+    },
+    {
+      id: "hr-access",
+      name: "HR and access control",
+      summary:
+        "An HR system from attendance through salary, and access control with internal mail and a work dashboard.",
+    },
+    {
+      id: "shopify-storefront",
+      name: "Shopify storefront work",
+      summary:
+        "Themes, apps, product pages, carts, bundles, discounts, and integrations named for SplitBase clients.",
+    },
+    {
+      id: "ab-testing",
+      name: "A/B testing",
+      summary:
+        "JavaScript A/B tests with Google Optimize, VWO, and Convert, named in the EchoLogyx record.",
+    },
+    {
+      id: "doctor-registration",
+      name: "Doctor registration and certification",
+      summary:
+        "The Bangladesh Medical and Dental Council system named in the Insert Technologies record.",
+    },
+    {
+      id: "compliance-exam",
+      name: "Compliance exam platform",
+      summary: "The Green Grade UpSkill system named in the SoltechBD record.",
+    },
+    {
+      id: "online-store",
+      name: "Online shoe store",
+      summary:
+        "The Sazoo store with 3D product views, named in the Iris Technology record.",
+    },
+  ],
+  technologies: [
+    {
+      id: "joomla",
+      name: "Joomla",
+      summary:
+        "Named in the published career record. Exposure, not a mastery claim.",
+    },
+    {
+      id: "wordpress",
+      name: "WordPress",
+      summary:
+        "Named in the published career record. Exposure, not a mastery claim.",
+    },
+    {
+      id: "php",
+      name: "PHP",
+      summary:
+        "Named in the published career record. Exposure, not a mastery claim.",
+    },
+    {
+      id: "zend",
+      name: "Zend",
+      summary:
+        "Named in the published career record. Exposure, not a mastery claim.",
+    },
+    {
+      id: "codeigniter",
+      name: "CodeIgniter",
+      summary:
+        "Named in the published career record. Exposure, not a mastery claim.",
+    },
+    {
+      id: "jquery",
+      name: "jQuery",
+      summary:
+        "Named in the published career record. Exposure, not a mastery claim.",
+    },
+    {
+      id: "ruby-on-rails",
+      name: "Ruby on Rails",
+      summary:
+        "Named in the published career record. Exposure, not a mastery claim.",
+    },
+    {
+      id: "android",
+      name: "Android",
+      summary:
+        "Named in the published career record. Exposure, not a mastery claim.",
+    },
+    {
+      id: "node-js",
+      name: "Node.js",
+      summary:
+        "Named in the published career record. Exposure, not a mastery claim.",
+    },
+    {
+      id: "extjs",
+      name: "ExtJS",
+      summary:
+        "Named in the published career record. Exposure, not a mastery claim.",
+    },
+    {
+      id: "symfony",
+      name: "Symfony",
+      summary:
+        "Named in the published career record. Exposure, not a mastery claim.",
+    },
+    {
+      id: "yii",
+      name: "Yii",
+      summary:
+        "Named in the published career record. Exposure, not a mastery claim.",
+    },
+    {
+      id: "proteus",
+      name: "Proteus",
+      summary:
+        "Named in the published career record. Exposure, not a mastery claim.",
+    },
+    {
+      id: "c",
+      name: "C",
+      summary:
+        "Named in the published career record. Exposure, not a mastery claim.",
+    },
+    {
+      id: "express",
+      name: "Express",
+      summary:
+        "Named in the published career record. Exposure, not a mastery claim.",
+    },
+    {
+      id: "javascript",
+      name: "JavaScript",
+      summary:
+        "Named in the published career record. Exposure, not a mastery claim.",
+    },
+    {
+      id: "laravel",
+      name: "Laravel",
+      summary:
+        "Named in the published career record. Exposure, not a mastery claim.",
+    },
+    {
+      id: "bootstrap",
+      name: "Bootstrap",
+      summary:
+        "Named in the published career record. Exposure, not a mastery claim.",
+    },
+    {
+      id: "html",
+      name: "HTML",
+      summary:
+        "Named in the published career record. Exposure, not a mastery claim.",
+    },
+    {
+      id: "css",
+      name: "CSS",
+      summary:
+        "Named in the published career record. Exposure, not a mastery claim.",
+    },
+    {
+      id: "shopify",
+      name: "Shopify",
+      summary:
+        "Named in the published career record. Exposure, not a mastery claim.",
+    },
+    {
+      id: "intelligems",
+      name: "Intelligems",
+      summary:
+        "Named in the published career record. Exposure, not a mastery claim.",
+    },
+    {
+      id: "google-tag-manager",
+      name: "Google Tag Manager",
+      summary:
+        "Named in the published career record. Exposure, not a mastery claim.",
+    },
+    {
+      id: "google-analytics-4",
+      name: "Google Analytics 4",
+      summary:
+        "Named in the published career record. Exposure, not a mastery claim.",
+    },
+    {
+      id: "google-optimize",
+      name: "Google Optimize",
+      summary:
+        "Named in the published career record. Exposure, not a mastery claim.",
+    },
+    {
+      id: "vwo",
+      name: "VWO",
+      summary:
+        "Named in the published career record. Exposure, not a mastery claim.",
+    },
+    {
+      id: "convert",
+      name: "Convert",
+      summary:
+        "Named in the published career record. Exposure, not a mastery claim.",
+    },
+  ],
+  principles: [
+    {
+      id: "understand",
+      name: "Understand",
+      summary: "Clarify the problem, the constraints, and who is affected.",
+    },
+    {
+      id: "explore",
+      name: "Explore",
+      summary: "Compare workable options before committing to one design.",
+    },
+    {
+      id: "design",
+      name: "Design",
+      summary: "Choose a structure and record why the alternatives lost.",
+    },
+    {
+      id: "build-and-validate",
+      name: "Build and validate",
+      summary:
+        "Implement the design and check it against the original constraints.",
+    },
+    {
+      id: "learn",
+      name: "Learn",
+      summary:
+        "Keep what held up and change what the evidence did not support.",
+    },
+  ],
   districts: [
     {
       id: "core",
-      name: "Nexus Core",
+      name: "Engineering Core",
       summary:
         "Identity, philosophy, career evolution, and the capability network.",
     },

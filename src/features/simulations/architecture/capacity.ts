@@ -134,3 +134,40 @@ export const capacityExamples: { title: string; input: CapacityInput }[] = [
     },
   },
 ];
+
+/** Minimum worker count for the same synthetic demand and service rate. */
+export function minimumWorkers(input: CapacityInput): number | null {
+  const result = runCapacity(input, 1);
+  if (!result.ok) return null;
+  if (result.originArrivalsPerSecond === 0) return 1;
+  if (input.servicePerWorkerPerSecond === 0) return null;
+  let workers = Math.max(
+    1,
+    Math.ceil(result.originArrivalsPerSecond / input.servicePerWorkerPerSecond),
+  );
+  if (
+    workers * input.servicePerWorkerPerSecond <
+    result.originArrivalsPerSecond
+  )
+    workers += 1;
+  if (
+    workers > 1 &&
+    (workers - 1) * input.servicePerWorkerPerSecond >=
+      result.originArrivalsPerSecond
+  )
+    workers -= 1;
+  return workers;
+}
+
+export function capacitySensitivity(input: CapacityInput) {
+  return [0.5, 1, 1.5, 2, 3].flatMap((factor) => {
+    const scenario = {
+      ...input,
+      arrivalsPerSecond: input.arrivalsPerSecond * factor,
+    };
+    const result = runCapacity(scenario, 1);
+    return result.ok
+      ? [{ factor, scenario, result, workers: minimumWorkers(scenario) }]
+      : [];
+  });
+}

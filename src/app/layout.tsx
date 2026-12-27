@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteJsonLd } from "@/components/seo/SiteJsonLd";
 import { site } from "@/content/site";
+import { themeBootScript } from "@/lib/theme/theme";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -43,7 +44,6 @@ export const metadata: Metadata = {
     description: site.profile.promise,
     type: "website",
     locale: "en",
-    url: siteUrl,
     images: [
       {
         url: "/og.png",
@@ -57,7 +57,12 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: brand,
     description: site.profile.promise,
-    images: ["/og.png"],
+    images: [
+      {
+        url: "/og.png",
+        alt: `${brand}, software engineer`,
+      },
+    ],
   },
 };
 
@@ -66,8 +71,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="en"
       id="top"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable} h-full antialiased`}
     >
+      <head>
+        <meta name="color-scheme" content="light dark" />
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <SiteJsonLd />
         <a href="#content" className="skip-link">
@@ -75,7 +85,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         <SiteHeader brand={brand} />
         {children}
-        <SiteFooter brand={brand} />
+        <SiteFooter brand={brand} year={new Date().getFullYear()} />
       </body>
     </html>
   );

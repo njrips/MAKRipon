@@ -45,6 +45,8 @@ export const projectSchema = z.object({
   contribution: z.array(z.string().min(1)).min(1),
   solution: z.string().min(1),
   architecture: z.string().min(1).optional(),
+  constraints: z.array(z.string().trim().min(1)).optional(),
+  alternatives: z.array(z.string().trim().min(1)).optional(),
   decisionIds: z.array(z.string().min(1)),
   validation: z.array(z.string().min(1)),
   outcomes: z.array(outcomeSchema),
