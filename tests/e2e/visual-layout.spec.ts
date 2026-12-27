@@ -70,7 +70,23 @@ test("reading progress follows scrolling and respects motion preferences", async
   const progress = page.locator(".reading-progress");
   await expect(progress).toHaveAttribute("aria-hidden", "true");
   await expect(progress).toHaveCSS("display", "block");
-  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await new Promise<void>((resolve) =>
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+    );
+  });
+  await expect
+    .poll(async () => {
+      await page.evaluate(() =>
+        window.scrollTo({
+          top: document.documentElement.scrollHeight,
+          behavior: "instant",
+        }),
+      );
+      return progress.isVisible();
+    })
+    .toBe(true);
   await expect(progress).toBeVisible();
   await expect
     .poll(() =>

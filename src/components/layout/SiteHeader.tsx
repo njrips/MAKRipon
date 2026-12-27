@@ -73,6 +73,95 @@ export function SiteHeader({ brand }: { brand: string }) {
   }, []);
 
   useEffect(() => {
+    const header = root.current;
+    const inner = header?.querySelector<HTMLElement>(".site-header-inner");
+    const brandElement = inner?.querySelector<HTMLElement>(".site-brand");
+    const actions = inner?.querySelector<HTMLElement>(".site-header-actions");
+    const list = inner?.querySelector<HTMLElement>(".site-header-nav");
+    const theme = actions?.querySelector<HTMLElement>(".theme-control");
+    if (!header || !inner || !brandElement || !actions || !list) return;
+    const html = document.documentElement;
+
+    const measure = () => {
+      // Measure the default layout before deciding whether to rearrange it.
+      delete header.dataset.stacked;
+      const width = window.innerWidth;
+      const style = getComputedStyle(inner);
+      const available =
+        inner.clientWidth -
+        parseFloat(style.paddingLeft) -
+        parseFloat(style.paddingRight);
+      const gap = parseFloat(style.columnGap) || 0;
+      const brandWidth = brandElement.scrollWidth;
+
+      const items = [...list.children]
+        .map((item) => item.getBoundingClientRect().width)
+        .filter((itemWidth) => itemWidth > 0);
+      const listGap = parseFloat(getComputedStyle(list).columnGap) || 0;
+      const navWidth =
+        items.reduce((sum, itemWidth) => sum + itemWidth, 0) +
+        listGap * Math.max(0, items.length - 1);
+
+      let stacked = false;
+      if (width >= 1180) {
+        stacked =
+          brandWidth +
+            navWidth +
+            actions.getBoundingClientRect().width +
+            gap * 2 >
+          available + 1;
+      } else if (width < 640) {
+        const controls = [
+          theme,
+          actions.querySelector<HTMLElement>(".site-header-cv"),
+          actions.querySelector<HTMLElement>(".site-header-universe"),
+        ].filter((item): item is HTMLElement => Boolean(item));
+        const controlsWidth = controls.reduce(
+          (sum, item) => sum + item.getBoundingClientRect().width,
+          0,
+        );
+        // The brand cannot shrink below its unwrapped content.
+        const text = brandElement.lastElementChild as HTMLElement | null;
+        const icon = brandElement.firstElementChild as HTMLElement | null;
+        let naturalBrand = brandWidth;
+        if (text && icon) {
+          const range = document.createRange();
+          range.selectNodeContents(text);
+          naturalBrand =
+            icon.getBoundingClientRect().width +
+            (parseFloat(getComputedStyle(brandElement).columnGap) || 0) +
+            range.getBoundingClientRect().width;
+        }
+        stacked =
+          naturalBrand + controlsWidth + gap * controls.length > available + 1;
+      }
+
+      if (stacked) header.dataset.stacked = "true";
+      else delete header.dataset.stacked;
+
+      html.style.removeProperty("--measured-header-height");
+      const height = Math.ceil(header.getBoundingClientRect().height);
+      html.style.setProperty("--measured-header-height", `${height + 8}px`);
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(header);
+    observer.observe(inner);
+    observer.observe(brandElement);
+    observer.observe(list);
+    window.addEventListener("resize", measure);
+    document.fonts?.ready.then(measure);
+    document.fonts?.addEventListener("loadingdone", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+      document.fonts?.removeEventListener("loadingdone", measure);
+      html.style.removeProperty("--measured-header-height");
+    };
+  }, [pathname]);
+
+  useEffect(() => {
     if (!isHome) return;
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();

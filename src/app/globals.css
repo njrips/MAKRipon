@@ -129,18 +129,18 @@
 
 html {
   /* The sticky header wraps to 261px at 320px wide and 161px at 640px. */
-  scroll-padding-top: 17rem;
+  scroll-padding-top: max(17rem, var(--measured-header-height, 0px));
 }
 
 @media (min-width: 768px) {
   html {
-    scroll-padding-top: 7.5rem;
+    scroll-padding-top: max(7.5rem, var(--measured-header-height, 0px));
   }
 }
 
 @media (min-width: 1280px) {
   html {
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: max(5.5rem, var(--measured-header-height, 0px));
   }
 }
 
@@ -3307,5 +3307,40 @@ html:not(.js) .reading-list {
     position: static;
     min-width: 0;
     background: white !important;
+  }
+}
+
+/* Adapt the header when its content is wider than the available space. */
+@media screen and (min-width: 1180px) {
+  body > header[data-stacked="true"] .site-header-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 0.25rem;
+  }
+
+  body > header[data-stacked="true"] .site-brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  body > header[data-stacked="true"] .site-header-actions {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  body > header[data-stacked="true"] .site-header-inner > nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: start;
+  }
+}
+
+@media screen and (max-width: 639px) {
+  body > header[data-stacked="true"] .site-brand > span:first-child {
+    display: none;
+  }
+
+  body > header[data-stacked="true"] .site-brand > span:last-child {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }
